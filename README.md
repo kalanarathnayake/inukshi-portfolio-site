@@ -1,10 +1,10 @@
 # Inukshi Senarathne — Portfolio
 
-A one-page portfolio that runs on **GitHub Pages**. All text, numbers, brands and images come from `content.json`, so updating the site never needs code.
+A one-page portfolio that runs on **GitHub Pages**. All text, numbers, brands and images come from `the files in content/`, so updating the site never needs code.
 
 ```
-index.html      the website (reads content.json)
-content.json    everything you can edit
+index.html      the website (reads the files in content/)
+the files in content/    everything you can edit
 .pages.yml      settings for the Pages CMS editor
 images/logos/   brand logos
 images/photos/  your photos (uploads land in images/)
@@ -23,7 +23,7 @@ images/photos/  your photos (uploads land in images/)
 2. Pick the repository. You'll see **Portfolio content** with forms for every section.
 3. Change text, upload photos/logos, then **Save**. Each save is a commit, and GitHub Pages updates the live site in about a minute.
 
-You can also edit `content.json` directly on github.com (open it → pencil icon → **Commit changes**).
+You can also edit `the files in content/` directly on github.com (open it → pencil icon → **Commit changes**).
 
 ## 3. Things to fill in
 
@@ -42,4 +42,4 @@ Empty image slots show a neutral placeholder tile.
 - **Image sizes:** keep photos under ~500 KB each (export at 1200–1600 px wide).
 - **Colours:** set `site.palette` to `latte`, `stone`, `olive`, `pop`, `tropical` or `candy`.
 - **Custom domain:** Settings → Pages → *Custom domain*, then add the DNS records GitHub shows. HTTPS is free.
-- **Preview locally:** run `python3 -m http.server` in this folder and open http://localhost:8000 (opening `index.html` directly won't load `content.json`).
+- **Preview locally:** run `python3 -m http.server` in this folder and open http://localhost:8000 (opening `index.html` directly won't load `the files in content/`).

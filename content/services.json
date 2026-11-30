@@ -1,0 +1,34 @@
+{
+  "niches": [
+    "Fashion",
+    "Food",
+    "Lifestyle",
+    "Travel",
+    "Beauty",
+    "UGC",
+    "Reels",
+    "TikTok"
+  ],
+  "services": {
+    "lede": "I help brands tell their story through engaging content that converts.",
+    "closing": "Organic brand awareness, high-quality visuals or content that connects — I’ve got you covered.",
+    "items": [
+      {
+        "title": "Brand Collaborations",
+        "body": "Your products, showcased through authentic and creative content on my socials."
+      },
+      {
+        "title": "UGC Creation",
+        "body": "Scroll-stopping content for your brand’s social media and ads."
+      },
+      {
+        "title": "Social Media Management",
+        "body": "Strategy, content and engagement to grow your brand online."
+      },
+      {
+        "title": "iPhone Photo & Video",
+        "body": "Aesthetic Reels, TikToks and product shots with pro-level editing."
+      }
+    ]
+  }
+}

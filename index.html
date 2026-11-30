@@ -406,11 +406,12 @@ menuBtn.addEventListener('click', () => {
 });
 links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
 
-fetch('content.json', { cache: 'no-store' })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(render)
+const PARTS = ['profile', 'services', 'work', 'campaign', 'photography', 'brands', 'reviews'];
+Promise.all(PARTS.map(n => fetch(`content/${n}.json`, { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(n + ': ' + r.status); return r.json(); })))
+  .then(parts => render(Object.assign({}, ...parts)))
   .catch(err => {
-    document.getElementById('app').innerHTML = `<section class="sec"><div class="wrap"><h1 class="serif h2">Couldn’t load content.json</h1><p>Open this site through a web server (GitHub Pages, or <code>python3 -m http.server</code> locally), not by double-clicking the file.</p></div></section>`;
+    document.getElementById('app').innerHTML = `<section class="sec"><div class="wrap"><h1 class="serif h2">Couldn’t load the content</h1><p>Open this site through a web server (GitHub Pages, or <code>python3 -m http.server</code> locally), not by double-clicking the file.</p></div></section>`;
     console.error(err);
   });
 </script>

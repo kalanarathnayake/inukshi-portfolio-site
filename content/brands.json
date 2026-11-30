@@ -1,0 +1,40 @@
+{
+  "brands": [
+    {
+      "name": "Fashion Bug",
+      "logo": "images/logos/fashion-bug.png"
+    },
+    {
+      "name": "Zoul Clothing",
+      "logo": "images/logos/zoul-clothing.jpg"
+    },
+    {
+      "name": "The British Store",
+      "logo": "images/logos/the-british-store.png"
+    },
+    {
+      "name": "Airmate",
+      "logo": "images/logos/airmate.png"
+    },
+    {
+      "name": "Tea Avenue",
+      "logo": "images/logos/tea-avenue.jpg"
+    },
+    {
+      "name": "Orionxo",
+      "logo": "images/logos/orionxo.png"
+    },
+    {
+      "name": "Great Wall Restaurant",
+      "logo": "images/logos/great-wall-restaurant.png"
+    },
+    {
+      "name": "Fox Resorts",
+      "logo": "images/logos/fox-resorts.png"
+    },
+    {
+      "name": "Jovees",
+      "logo": "images/logos/jovees.png"
+    }
+  ]
+}
