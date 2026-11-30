@@ -40,6 +40,6 @@ Empty image slots show a neutral placeholder tile.
 
 - **Videos:** don't upload video files to the repo. Link to the reel on Instagram/TikTok and use a screenshot as the thumbnail.
 - **Image sizes:** keep photos under ~500 KB each (export at 1200–1600 px wide).
-- **Colours:** set `site.palette` to `latte`, `stone`, `olive`, `pop`, `tropical` or `candy`.
+- **Colours:** set `site.palette` to `latte`, `stone`, `olive`, `blush`, `sage`, `ocean`, `terracotta`, `lavender`, `pop`, `tropical`, `candy` or `sunset`.
 - **Custom domain:** Settings → Pages → *Custom domain*, then add the DNS records GitHub shows. HTTPS is free.
 - **Preview locally:** run `python3 -m http.server` in this folder and open http://localhost:8000 (opening `index.html` directly won't load `the files in content/`).

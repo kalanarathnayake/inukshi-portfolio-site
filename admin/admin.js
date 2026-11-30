@@ -39,7 +39,7 @@ const SECTIONS = [
       { key: 'tiktok', type: 'handle', label: 'TikTok username', hint: 'Without the @' }
     ]},
     { key: 'site', type: 'group', label: 'Look', fields: [
-      { key: 'palette', type: 'select', label: 'Colour theme', options: ['latte', 'stone', 'olive', 'pop', 'tropical', 'candy'] },
+      { key: 'palette', type: 'select', label: 'Colour theme', options: ['latte', 'stone', 'olive', 'blush', 'sage', 'ocean', 'terracotta', 'lavender', 'pop', 'tropical', 'candy', 'sunset'] },
       { key: 'title', type: 'string', label: 'Browser tab title' }
     ]}
   ]},

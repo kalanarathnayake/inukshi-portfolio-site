@@ -45,7 +45,7 @@ content:
             label: "Colour theme"
             type: select
             options:
-              values: [latte, stone, olive, pop, tropical, candy]
+              values: [latte, stone, olive, blush, sage, ocean, terracotta, lavender, pop, tropical, candy, sunset]
           - { name: title, label: "Browser tab title", type: string }
 
   - name: services
