@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inukshi Senarathne — Content Creator</title>
+<meta name="description" content="Portfolio of Inukshi Senarathne, freelance content creator based in Sri Lanka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#2e2823;--cream:#f8f3ec;--strong:#6f5e4f;--a:#dccbb7;--b:#c8ad90;--c:#ebe1d3;--d:#d3c9bc;--e:#f1e6d6;--sh:#b9a68f;--brand:#e31e24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Geist','Inter',-apple-system,sans-serif;font-size:16px;line-height:1.5;letter-spacing:-0.005em}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.wrap{max-width:1312px;margin:0 auto}
+.sec{padding:clamp(72px,10vw,152px) clamp(20px,5vw,64px)}
+.bt{border-top:2px solid var(--ink)}.bb{border-bottom:2px solid var(--ink)}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid currentColor}
+.h2{margin:0;font-weight:700;font-size:clamp(48px,6.5vw,96px);line-height:.95;letter-spacing:-.03em}
+.hl{font-style:italic;padding:0 .12em;border-radius:12px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px}
+.head>div:first-child{display:flex;flex-direction:column;gap:20px}
+.lede{margin:0;max-width:420px;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;cursor:pointer;transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
+.btn:hover{transform:translate(-2px,-2px)}.btn:active{transform:translate(3px,3px);box-shadow:none!important}
+.dark{background:var(--ink);color:var(--cream)}.light{background:var(--cream);color:var(--ink)}
+.tile{border:2px solid var(--ink);border-radius:22px;overflow:hidden;position:relative;transition:transform 600ms cubic-bezier(.34,1.56,.64,1)}
+a.tile,.tile.lift{display:block}
+.tile:hover{transform:translateY(-6px) rotate(-1deg)}
+.tile>img{width:100%;height:100%;object-fit:cover}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%}
+.ph .mono{font-size:11px}
+.corner{position:absolute;left:14px;bottom:12px;font-size:11px}
+.play{width:60px;height:60px;border-radius:999px;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2px solid var(--ink)}
+.nav{padding:12px clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{text-decoration:none;font-size:30px;font-weight:700;font-style:italic;letter-spacing:-.02em}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.links a{text-decoration:none}
+.menu-btn{display:none;width:44px;height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;padding:0}
+
+/* hero */
+#top{background:var(--a);overflow:hidden}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:64px 72px}
+.hero-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.hero h1{margin:0;font-weight:700;font-size:clamp(68px,12vw,176px);line-height:.86;letter-spacing:-.04em}
+.hero h1 span{font-style:italic;font-weight:600}
+.hero p{margin:0;max-width:520px;font-size:20px;font-weight:500}
+.hero-pic{flex:1 1 340px;min-width:0;max-width:480px;position:relative;padding:24px}
+.portrait{aspect-ratio:4/5;background:var(--cream);border-radius:28px;box-shadow:12px 12px 0 var(--sh);transform:rotate(2deg)}
+.sticker{position:absolute;padding:12px 18px;border-radius:999px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--sh);display:flex;flex-direction:column;line-height:1}
+.sticker .serif{font-size:30px;font-weight:700}.sticker .mono{font-size:11px}
+
+/* marquee */
+.marquee{background:var(--ink);padding:20px 0;overflow:hidden}
+.track{display:flex;width:max-content;animation:marquee 36s linear infinite}
+.track span{white-space:nowrap;font-size:clamp(34px,4.4vw,60px);font-weight:600;font-style:italic;line-height:1.1;padding:0 .4em}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* about */
+.about{display:flex;flex-wrap:wrap;align-items:center;gap:56px 96px}
+.about-pic{flex:1 1 300px;min-width:0;max-width:440px;position:relative;padding:20px}
+.about-pic .tile{aspect-ratio:3/4;background:var(--b);box-shadow:-12px 12px 0 var(--sh);transform:rotate(-2deg)}
+.about-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.about-text p{margin:0;font-size:18px;line-height:1.65;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.stat{padding:22px;border-radius:22px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--sh);display:flex;flex-direction:column;gap:4px}
+.stat .serif{font-size:clamp(34px,4vw,56px);font-weight:700;line-height:1;letter-spacing:-.03em}
+.stat .mono{font-size:11px}
+
+/* services */
+#services{background:var(--strong);color:var(--cream)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{padding:28px;min-height:300px;border-radius:28px;color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--sh);display:flex;flex-direction:column;gap:14px}
+.card .no{font-size:64px;font-weight:700;font-style:italic;line-height:.9}
+.card h3{margin:auto 0 0;font-weight:700;font-size:32px;line-height:1.05}
+.card p{margin:0;font-size:15px;font-weight:500}
+.closing{margin:0;text-align:center;font-style:italic;font-size:clamp(24px,2.8vw,38px);line-height:1.25}
+
+/* work */
+#work{background:var(--d)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--sh);cursor:pointer;font:inherit}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:40px 24px}
+.reels figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.reels .tile{aspect-ratio:9/16;box-shadow:6px 6px 0 var(--sh)}
+.reels figcaption .serif{font-size:28px;font-weight:700;line-height:1.1}
+.badge{position:absolute;left:14px;top:14px;padding:6px 10px;border-radius:999px;background:var(--cream);border:2px solid var(--ink);font-size:11px}
+
+/* campaign */
+#campaign{background:var(--b)}
+.camp{display:flex;flex-wrap:wrap;gap:56px 72px;align-items:center}
+.camp-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.camp h2{margin:0;font-weight:700;font-size:clamp(44px,5vw,80px);line-height:.9;letter-spacing:-.035em}
+.camp h2 em{font-weight:600}
+.camp p{margin:0;font-size:18px;line-height:1.65;max-width:520px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{padding:10px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--cream)}
+.tags span:last-child{background:var(--ink);color:var(--cream)}
+.camp-reels{flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
+.camp-reels .tile{aspect-ratio:9/16;background:var(--ink);box-shadow:6px 6px 0 var(--cream);color:var(--cream)}
+.camp-reels .tile:nth-child(1){transform:rotate(-2deg)}.camp-reels .tile:nth-child(2){transform:rotate(2deg);margin-bottom:48px}
+.camp-reels .tile:nth-child(3){transform:rotate(-1deg);margin-bottom:16px}.camp-reels .tile:nth-child(4){transform:rotate(3deg);margin-bottom:72px}
+.camp-reels .play{background:var(--b);color:var(--ink)}
+
+/* photos */
+.collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:56px;grid-auto-flow:dense;gap:16px}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px}
+.strip .tile{flex:0 0 220px;aspect-ratio:1/1;box-shadow:5px 5px 0 var(--sh)}
+
+/* brands */
+#clients{background:var(--ink);color:var(--cream)}
+.names{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 0}
+.names li{font-size:clamp(28px,3.6vw,52px);font-weight:600;line-height:1.15;letter-spacing:-.015em}
+.names li:nth-child(even){font-style:italic}
+.names li:not(:last-child)::after{content:"•";font-style:normal;color:var(--cream);padding:0 .4em}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.logos div{aspect-ratio:3/2;background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+.logos img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* reviews */
+#love{background:var(--e)}
+.revs{display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
+.revs .tile{flex:0 1 260px;background:var(--cream);box-shadow:6px 6px 0 var(--sh)}
+.revs .tile:nth-child(odd){transform:rotate(-2deg)}.revs .tile:nth-child(even){transform:rotate(2deg)}
+.revs img{height:auto!important}
+
+/* contact */
+#contact{background:var(--c)}
+#contact h2{margin:0;font-weight:700;font-size:clamp(72px,13vw,196px);line-height:.84;letter-spacing:-.045em}
+.contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px}
+
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--a);border-bottom:2px solid var(--ink);flex-direction:column;align-items:stretch;padding:8px 20px 20px;gap:0}
+  .links.open{display:flex}
+  .links a:not(.btn){font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700;text-transform:none;letter-spacing:0;min-height:56px;display:flex;align-items:center;border-bottom:1px solid var(--ink)}
+  .links .btn{margin-top:16px}
+  .sticker{padding:10px 14px}.sticker .serif{font-size:24px}
+  .stats{gap:10px}.stat{padding:14px 10px}
+  .reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  .reels figcaption .serif{font-size:22px}
+  .camp-reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .camp-reels .tile{margin-bottom:0!important}
+  .collage{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:84px;gap:12px}
+  .collage>*{grid-column:span 1!important;grid-row:span 2!important}
+  .collage>*:nth-child(3n+1){grid-column:span 2!important}
+  .strip .tile{flex-basis:160px}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;flex-wrap:wrap;width:auto}.tile,.btn{transition:none}.tile:hover,.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav" aria-label="Main">
+<a href="#top" class="logo serif" id="logo">Inukshi</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+</button>
+<div class="links" id="links">
+<a class="mono" href="#about">About</a>
+<a class="mono" href="#services">Services</a>
+<a class="mono" href="#work">Work</a>
+<a class="mono" href="#photos">Photos</a>
+<a class="mono" href="#clients">Clients</a>
+<a class="mono btn dark" href="#contact" style="min-height:44px;box-shadow:3px 3px 0 var(--a)">Let’s collab</a>
+</div>
+</nav>
+</header>
+<main id="app"></main>
+<footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span></div></footer>
+
+<script>
+const PALETTES = {
+  latte:    { ink:'#2e2823', cream:'#f8f3ec', strong:'#6f5e4f', a:'#dccbb7', b:'#c8ad90', c:'#ebe1d3', d:'#d3c9bc', e:'#f1e6d6', sh:'#b9a68f' },
+  stone:    { ink:'#1f1f1d', cream:'#f6f5f1', strong:'#4a4a46', a:'#d9d6cf', b:'#bdb7ad', c:'#e9e7e1', d:'#cdc9c0', e:'#efece5', sh:'#a9a49a' },
+  olive:    { ink:'#25271f', cream:'#f6f3ea', strong:'#5d6248', a:'#d8d0bc', b:'#bcae8f', c:'#e6e2d2', d:'#cdd0bb', e:'#efe8d6', sh:'#b1a98f' },
+  pop:      { ink:'#1a1033', cream:'#fff4e8', strong:'#2f4bff', a:'#ff4f8b', b:'#ff8a3d', c:'#c9f25d', d:'#c9b6ff', e:'#ffd84d', sh:'#1a1033' },
+  tropical: { ink:'#0b2b26', cream:'#fff8ec', strong:'#0f7a55', a:'#ff7a6b', b:'#ffb703', c:'#7ee0d4', d:'#ffc2d1', e:'#d8f171', sh:'#0b2b26' },
+  candy:    { ink:'#2b1d3a', cream:'#fffaf3', strong:'#6a4cff', a:'#ff9ec7', b:'#ffc59e', c:'#a8f0d1', d:'#b9c3ff', e:'#fff08a', sh:'#2b1d3a' }
+};
+const ICON = {
+  image: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+  play: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>',
+  arrow: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
+  mail: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  ig: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+  tt: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => { u = String(u || '').trim(); return /^(https?:\/\/|mailto:|images\/|\.\/|#)/i.test(u) ? u : ''; };
+const pad = n => String(n).padStart(2, '0');
+const handle = h => String(h || '').trim().replace(/^@/, '');
+
+// image tile: real image if present, otherwise a labelled placeholder
+function tile(src, label, bg, extraClass = '', style = '') {
+  const url = safeUrl(src);
+  const inner = url
+    ? `<img src="${esc(url)}" alt="${esc(label)}" loading="lazy">`
+    : `<div class="ph">${ICON.image}<span class="mono">${esc(label)}</span></div>`;
+  return `<div class="tile ${extraClass}" style="background:${bg};${style}">${inner}</div>`;
+}
+
+function render(d) {
+  const pal = PALETTES[d.site?.palette] || PALETTES.latte;
+  const root = document.documentElement.style;
+  Object.entries(pal).forEach(([k, v]) => root.setProperty('--' + k, v));
+  const brandColor = /^#[0-9a-f]{3,8}$/i.test(d.campaign?.brandColor || '') ? d.campaign.brandColor : 'inherit';
+  root.setProperty('--brand', brandColor);
+  const P = pal, p = d.profile || {}, s = d.stats || {}, c = d.contact || {};
+  const cycle = [P.a, P.c, P.e, P.b, P.cream];
+  document.title = d.site?.title || `${p.firstName} ${p.lastName}`;
+  document.getElementById('logo').textContent = p.firstName || '';
+  document.getElementById('footName').innerHTML = `${esc(p.firstName)}<span style="color:var(--a);font-style:normal">.</span>`;
+  document.getElementById('footNote').textContent = `Content creator — Sri Lanka — © ${new Date().getFullYear()}`;
+
+  const email = String(c.email || '').trim();
+  const collabHref = email ? `mailto:${email}?subject=Collab%20enquiry` : '#contact';
+  const words = (d.niches || []);
+  const mcol = [P.c, P.a, P.e, P.d];
+  const marquee = [...words, ...words, ...words].map((w, i) => `<span class="serif" style="color:${mcol[i % 4]}">${esc(w)} <span style="font-style:normal;color:var(--cream)">•</span></span>`).join('');
+
+  // ---------- work ----------
+  const work = d.work || [];
+  const cats = ['All', ...new Set(work.map(w => w.category).filter(Boolean))];
+
+  // ---------- photos ----------
+  const shapes = [[5,8],[4,5],[3,5],[7,3],[4,6],[4,6],[4,6],[8,4],[4,4]];
+  const photos = (d.photography?.photos || []).map((src, i) => {
+    const [w, h] = shapes[i % shapes.length];
+    return tile(src, `Frame ${pad(i + 1)}`, cycle[i % cycle.length], '', `grid-column:span ${w};grid-row:span ${h}`);
+  }).join('');
+  const products = (d.photography?.products || []).map((src, i) => tile(src, `Product ${pad(i + 1)}`, cycle[(i + 2) % cycle.length])).join('');
+
+  const reelTile = (r, label, bg, cls = '') => {
+    const url = safeUrl(r.link);
+    const thumb = safeUrl(r.thumbnail);
+    const inner = (thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : '') +
+      `<span class="play">${ICON.play}</span>`;
+    const attrs = `class="tile ${cls}" style="background:${bg}"`;
+    return url
+      ? `<a ${attrs} href="${esc(url)}" target="_blank" rel="noopener" aria-label="Watch ${esc(label)}">${inner}</a>`
+      : `<div ${attrs} role="img" aria-label="${esc(label)} (video coming soon)">${inner}</div>`;
+  };
+
+  const camp = d.campaign || {};
+  const showCamp = camp.show !== false && camp.brand;
+  const reviews = (d.reviews?.screenshots || []).filter(Boolean);
+  const showReviews = d.reviews?.show && reviews.length;
+  const showPhotos = d.photography?.show !== false;
+
+  const contactLinks = [
+    email ? `<a class="btn dark serif" href="mailto:${esc(email)}?subject=Collab%20enquiry" style="min-height:64px;font-size:clamp(20px,2.4vw,32px);font-weight:600;box-shadow:6px 6px 0 var(--a);overflow-wrap:anywhere">${ICON.mail}${esc(email)}</a>` : '',
+    handle(c.instagram) ? `<a class="btn light mono" href="https://www.instagram.com/${encodeURIComponent(handle(c.instagram))}/" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">${ICON.ig}Instagram — @${esc(handle(c.instagram))}</a>` : '',
+    handle(c.tiktok) ? `<a class="btn light mono" href="https://www.tiktok.com/@${encodeURIComponent(handle(c.tiktok))}" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">${ICON.tt}TikTok — @${esc(handle(c.tiktok))}</a>` : ''
+  ].join('');
+
+  document.getElementById('app').innerHTML = `
+<section id="top" class="sec">
+ <div class="wrap hero">
+  <div class="hero-text">
+   <span class="mono chip light" style="border-color:var(--ink)">${esc(p.heroLabel)}</span>
+   <h1 class="serif">${esc(p.firstName)}<br><span>${esc(p.lastName)}</span></h1>
+   <p>${esc(p.intro)}</p>
+   <div style="display:flex;flex-wrap:wrap;gap:14px">
+    <a class="btn dark mono" href="${esc(collabHref)}" style="box-shadow:5px 5px 0 var(--cream)">Let’s collab ${ICON.arrow}</a>
+    <a class="btn light mono" href="#work" style="box-shadow:5px 5px 0 var(--sh)">See the work</a>
+   </div>
+  </div>
+  <div class="hero-pic">
+   ${tile(p.heroPhoto, `Portrait of ${p.firstName} ${p.lastName}`, P.cream, 'portrait')}
+   ${s.instagramFollowers ? `<span class="sticker" style="top:0;left:-8px;transform:rotate(-9deg);background:var(--c)"><span class="serif">${esc(s.instagramFollowers)}</span><span class="mono">Instagram</span></span>` : ''}
+   ${s.instagramReach ? `<span class="sticker" style="top:38%;right:-12px;transform:rotate(7deg);background:var(--e)"><span class="serif" style="font-style:italic">${esc(s.instagramReach)}</span><span class="mono">Reach</span></span>` : ''}
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">${marquee}</div></div>
+
+<section id="about" class="sec">
+ <div class="wrap about">
+  <div class="about-pic">
+   ${tile(p.aboutPhoto, `${p.firstName} creating content`, P.b)}
+   <span class="sticker serif" style="top:-6px;right:-6px;transform:rotate(8deg);background:var(--a);font-size:28px;font-weight:700;font-style:italic;padding:10px 20px">hey there!</span>
+  </div>
+  <div class="about-text">
+   <span class="mono chip">01 — About me</span>
+   <h2 class="serif h2">I’m <span class="hl" style="background:var(--c)">${esc(p.firstName)}</span> ${esc(p.lastName)}.</h2>
+   <p>${esc(p.about)}</p>
+   <p>${esc(p.workLine)}</p>
+   <div class="stats">
+    <div class="stat" style="background:var(--a)"><span class="serif">${esc(s.instagramFollowers)}</span><span class="mono">Instagram followers</span></div>
+    <div class="stat" style="background:var(--strong);color:var(--cream)"><span class="serif" style="font-style:italic">${esc(s.instagramReach)}</span><span class="mono">Instagram reach</span></div>
+    <div class="stat" style="background:var(--b)"><span class="serif">${esc(s.tiktokFollowers)}</span><span class="mono">TikTok followers</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="services" class="sec bt bb">
+ <div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+  <div class="head"><div><span class="mono chip">02 — What I offer</span><h2 class="serif h2">Content that <em style="color:var(--c)">converts.</em></h2></div><p class="lede">${esc(d.services?.lede)}</p></div>
+  <div class="cards">${(d.services?.items || []).map((it, i) => `<article class="card" style="background:${[P.a, P.c, P.e, P.d][i % 4]}"><span class="serif no">${pad(i + 1)}</span><h3 class="serif">${esc(it.title)}</h3><p>${esc(it.body)}</p></article>`).join('')}</div>
+  <p class="serif closing">${esc(d.services?.closing)}</p>
+ </div>
+</section>
+
+<section id="work" class="sec">
+ <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+  <div class="head"><div><span class="mono chip">03 — Work</span><h2 class="serif h2">Work <em>highlights</em></h2></div>
+   <div class="tabs" role="group" aria-label="Filter work by category">${cats.map((cat, i) => `<button type="button" class="mono" data-cat="${esc(cat)}" aria-pressed="${i === 0}">${esc(cat)} • ${pad(cat === 'All' ? work.length : work.filter(w => w.category === cat).length)}</button>`).join('')}</div>
+  </div>
+  <div class="reels" id="reels"></div>
+ </div>
+</section>
+
+${showCamp ? `
+<section id="campaign" class="sec bt bb">
+ <div class="wrap camp">
+  <div class="camp-text">
+   <span class="mono chip">04 — Featured campaign</span>
+   <h2 class="serif"><span style="color:var(--brand)">${esc(camp.brand)}</span> <em>${esc(camp.headingEnd)}</em></h2>
+   <p>${esc(camp.description)}</p>
+   <div class="tags">${(camp.tags || []).map(t => `<span class="mono">${esc(t)}</span>`).join('')}</div>
+  </div>
+  <div class="camp-reels">${(camp.reels || []).map(r => reelTile(r, `${camp.brand} ${r.label || 'reel'}`, P.ink)).join('')}</div>
+ </div>
+</section>` : ''}
+
+${showPhotos ? `
+<section id="photos" class="sec">
+ <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+  <div class="head"><div><span class="mono chip">05 — Shot on iPhone</span><h2 class="serif h2"><span class="hl" style="background:var(--e)">Photo</span>graphy</h2></div><p class="lede">${esc(d.photography?.intro)}</p></div>
+  <div class="collage">${photos}</div>
+  ${products ? `<div style="display:flex;flex-direction:column;gap:18px;padding-top:32px;border-top:2px solid var(--ink)">
+   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px">
+    <h3 class="serif" style="margin:0;font-weight:700;font-size:44px;line-height:1">Product <em>portraits</em></h3>
+    ${d.photography?.featuredClient ? `<span class="mono chip" style="background:var(--c)">Featured — ${esc(d.photography.featuredClient)}</span>` : ''}
+   </div>
+   <div class="strip" role="region" aria-label="Product portraits, scrolls sideways" tabindex="0">${products}</div>
+  </div>` : ''}
+ </div>
+</section>` : ''}
+
+<section id="clients" class="sec">
+ <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+  <div style="display:flex;flex-direction:column;gap:20px"><span class="mono chip">06 — Partnered with</span><h2 class="serif h2">Brands I’ve <em style="color:var(--a)">created for.</em></h2></div>
+  <ul class="names serif">${(d.brands || []).map((b, i) => `<li style="color:${[P.a, P.c, P.e, P.d, P.b][i % 5]}">${esc(b.name)}</li>`).join('')}</ul>
+  <div class="logos">${(d.brands || []).filter(b => safeUrl(b.logo)).map(b => `<div><img src="${esc(safeUrl(b.logo))}" alt="${esc(b.name)} logo"></div>`).join('')}</div>
+ </div>
+</section>
+
+${showReviews ? `
+<section id="love" class="sec bb">
+ <div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center"><span class="mono chip" style="align-self:center">07 — Testimonials</span><h2 class="serif h2">Client <span class="hl" style="background:var(--a)">love</span></h2></div>
+  <div class="revs">${reviews.map((src, i) => `<div class="tile"><img src="${esc(safeUrl(src))}" alt="Client review ${i + 1}" loading="lazy"></div>`).join('')}</div>
+ </div>
+</section>` : ''}
+
+<section id="contact" class="sec">
+ <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+  <span class="mono chip">${showReviews ? '08' : '07'} — Contact me</span>
+  <h2 class="serif">Let’s work <em style="font-weight:600">together.</em></h2>
+  <div class="contact-links">${contactLinks || `<span class="mono">Contact details coming soon</span>`}</div>
+ </div>
+</section>`;
+
+  // work grid + tabs
+  const reelBox = document.getElementById('reels');
+  const reelCycle = [P.a, P.c, P.e, P.b];
+  const showCat = cat => {
+    const items = cat === 'All' ? work : work.filter(w => w.category === cat);
+    reelBox.innerHTML = items.map((w, i) => `<figure>${reelTile(w, `${w.client} reel`, reelCycle[i % 4])}<figcaption style="display:flex;flex-direction:column;gap:2px"><span class="mono" style="font-size:11px">Client</span><span class="serif">${esc(w.client)}</span></figcaption></figure>`).join('');
+    reelBox.querySelectorAll('.tile').forEach(t => t.insertAdjacentHTML('beforeend', '<span class="mono badge">Reel</span>'));
+    document.querySelectorAll('.tabs button').forEach(b => {
+      const on = b.dataset.cat === cat;
+      b.setAttribute('aria-pressed', on);
+      b.style.background = on ? 'var(--ink)' : 'var(--cream)';
+      b.style.color = on ? 'var(--cream)' : 'var(--ink)';
+    });
+  };
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => showCat(b.dataset.cat)));
+  showCat('All');
+}
+
+// mobile menu
+const menuBtn = document.getElementById('menuBtn'), links = document.getElementById('links');
+menuBtn.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+fetch('content.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(err => {
+    document.getElementById('app').innerHTML = `<section class="sec"><div class="wrap"><h1 class="serif h2">Couldn’t load content.json</h1><p>Open this site through a web server (GitHub Pages, or <code>python3 -m http.server</code> locally), not by double-clicking the file.</p></div></section>`;
+    console.error(err);
+  });
+</script>
+</body>
+</html>

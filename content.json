@@ -1,0 +1,79 @@
+{
+  "site": {
+    "title": "Inukshi Senarathne — Content Creator",
+    "palette": "latte"
+  },
+  "profile": {
+    "firstName": "Inukshi",
+    "lastName": "Senarathne",
+    "heroLabel": "Freelance content creator • Sri Lanka",
+    "intro": "Corporate professional by day, freelance content creator for brands — bringing ideas to life with creativity and strategy.",
+    "about": "A freelance content creator based in Sri Lanka. Creating content isn’t just what I do — it’s what I love. I help brands tell their story through authentic, scroll-stopping content, bringing ideas to life with creativity and strategy.",
+    "workLine": "I work full-time in the corporate world and create content for brands as a freelancer.",
+    "heroPhoto": "",
+    "aboutPhoto": ""
+  },
+  "stats": {
+    "instagramFollowers": "3.6K+",
+    "instagramReach": "53.3K",
+    "tiktokFollowers": "1K+"
+  },
+  "niches": ["Fashion", "Food", "Lifestyle", "Travel", "Beauty", "UGC", "Reels", "TikTok"],
+  "services": {
+    "lede": "I help brands tell their story through engaging content that converts.",
+    "closing": "Organic brand awareness, high-quality visuals or content that connects — I’ve got you covered.",
+    "items": [
+      { "title": "Brand Collaborations", "body": "Your products, showcased through authentic and creative content on my socials." },
+      { "title": "UGC Creation", "body": "Scroll-stopping content for your brand’s social media and ads." },
+      { "title": "Social Media Management", "body": "Strategy, content and engagement to grow your brand online." },
+      { "title": "iPhone Photo & Video", "body": "Aesthetic Reels, TikToks and product shots with pro-level editing." }
+    ]
+  },
+  "work": [
+    { "client": "Fashion Bug", "category": "Fashion", "link": "", "thumbnail": "" },
+    { "client": "Great Wall Restaurant", "category": "Food", "link": "", "thumbnail": "" },
+    { "client": "Jovees", "category": "Beauty & Care", "link": "", "thumbnail": "" },
+    { "client": "Fox Resorts", "category": "Travel", "link": "", "thumbnail": "" }
+  ],
+  "campaign": {
+    "show": true,
+    "brand": "Fashion Bug",
+    "brandColor": "#e31e24",
+    "headingEnd": "influencer collaboration",
+    "description": "I collaborated with Fashion Bug as an influencer — creating an Instagram Reel and an Instagram Story for their branch opening.",
+    "tags": ["Branch opening", "Influencer", "Reel + Story"],
+    "reels": [
+      { "label": "Reel 01", "link": "", "thumbnail": "" },
+      { "label": "Reel 02", "link": "", "thumbnail": "" },
+      { "label": "Reel 03", "link": "", "thumbnail": "" },
+      { "label": "Reel 04", "link": "", "thumbnail": "" }
+    ]
+  },
+  "photography": {
+    "show": true,
+    "intro": "Aesthetic frames and product shots with pro-level editing.",
+    "photos": ["", "", "", "", "", "", "", "", ""],
+    "featuredClient": "",
+    "products": ["", "", "", "", "", "", "", "", "", ""]
+  },
+  "brands": [
+    { "name": "Fashion Bug", "logo": "images/logos/fashion-bug.png" },
+    { "name": "Zoul Clothing", "logo": "images/logos/zoul-clothing.jpg" },
+    { "name": "The British Store", "logo": "images/logos/the-british-store.png" },
+    { "name": "Airmate", "logo": "images/logos/airmate.png" },
+    { "name": "Tea Avenue", "logo": "images/logos/tea-avenue.jpg" },
+    { "name": "Orionxo", "logo": "images/logos/orionxo.png" },
+    { "name": "Great Wall Restaurant", "logo": "images/logos/great-wall-restaurant.png" },
+    { "name": "Fox Resorts", "logo": "images/logos/fox-resorts.png" },
+    { "name": "Jovees", "logo": "images/logos/jovees.png" }
+  ],
+  "reviews": {
+    "show": false,
+    "screenshots": []
+  },
+  "contact": {
+    "email": "",
+    "instagram": "",
+    "tiktok": ""
+  }
+}

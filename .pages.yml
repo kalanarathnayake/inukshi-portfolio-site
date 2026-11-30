@@ -1,0 +1,122 @@
+# Pages CMS configuration — https://pagescms.org
+# Gives a simple editing screen for content.json and uploads images into /images.
+media:
+  input: images
+  output: images
+
+content:
+  - name: portfolio
+    label: Portfolio content
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: site
+        label: Site
+        type: object
+        fields:
+          - { name: title, label: Browser tab title, type: string }
+          - name: palette
+            label: Colour palette
+            type: select
+            options:
+              values: [latte, stone, olive, pop, tropical, candy]
+
+      - name: profile
+        label: Profile
+        type: object
+        fields:
+          - { name: firstName, label: First name, type: string }
+          - { name: lastName, label: Last name, type: string }
+          - { name: heroLabel, label: Hero label, type: string }
+          - { name: intro, label: Intro line, type: text }
+          - { name: about, label: About me, type: text }
+          - { name: workLine, label: Work line, type: text }
+          - { name: heroPhoto, label: Hero portrait (4:5), type: image }
+          - { name: aboutPhoto, label: About photo (3:4), type: image }
+
+      - name: stats
+        label: Social numbers
+        type: object
+        fields:
+          - { name: instagramFollowers, label: Instagram followers, type: string }
+          - { name: instagramReach, label: Instagram reach, type: string }
+          - { name: tiktokFollowers, label: TikTok followers, type: string }
+
+      - { name: niches, label: Scrolling words, type: string, list: true }
+
+      - name: services
+        label: What I offer
+        type: object
+        fields:
+          - { name: lede, label: Intro, type: text }
+          - { name: closing, label: Closing line, type: text }
+          - name: items
+            label: Services
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: body, label: Description, type: text }
+
+      - name: work
+        label: Work highlights
+        type: object
+        list: true
+        fields:
+          - { name: client, label: Client, type: string }
+          - { name: category, label: Category (e.g. Fashion), type: string }
+          - { name: link, label: Instagram / TikTok link to the reel, type: string }
+          - { name: thumbnail, label: Reel cover image (9:16), type: image }
+
+      - name: campaign
+        label: Featured campaign
+        type: object
+        fields:
+          - { name: show, label: Show this section, type: boolean }
+          - { name: brand, label: Brand name, type: string }
+          - { name: brandColor, label: Brand name colour (hex, e.g. #e31e24), type: string }
+          - { name: headingEnd, label: Heading ending, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: tags, label: Tags, type: string, list: true }
+          - name: reels
+            label: Reels
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: link, label: Instagram / TikTok link, type: string }
+              - { name: thumbnail, label: Cover image (9:16), type: image }
+
+      - name: photography
+        label: Photography
+        type: object
+        fields:
+          - { name: show, label: Show this section, type: boolean }
+          - { name: intro, label: Intro, type: text }
+          - { name: photos, label: Photos, type: image, list: true }
+          - { name: featuredClient, label: Product portraits — featured client, type: string }
+          - { name: products, label: Product portraits, type: image, list: true }
+
+      - name: brands
+        label: Brands I've created for
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Brand name, type: string }
+          - { name: logo, label: Logo, type: image }
+
+      - name: reviews
+        label: Client love
+        type: object
+        fields:
+          - { name: show, label: Show this section, type: boolean }
+          - { name: screenshots, label: Review screenshots, type: image, list: true }
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: email, label: Business email, type: string }
+          - { name: instagram, label: Instagram handle (without @), type: string }
+          - { name: tiktok, label: TikTok handle (without @), type: string }
