@@ -46,7 +46,8 @@ legend{font-weight:700;padding:0 6px}
 .tools button{padding:4px 9px}
 .img{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .img .thumb{width:96px;height:96px;border-radius:10px;border:1px solid var(--line);background:#f1ebe3 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);overflow:hidden}
-.img .thumb img{width:100%;height:100%;object-fit:cover}
+.img .thumb img,.img .thumb video{width:100%;height:100%;object-fit:cover}
+.img .thumb.wide{width:200px;height:112px}
 .imggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .imggrid .item{padding:8px}
 .busy{position:fixed;inset:0;background:rgba(46,40,35,.45);display:flex;align-items:center;justify-content:center;z-index:20}

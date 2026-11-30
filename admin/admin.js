@@ -26,7 +26,9 @@ const SECTIONS = [
       { key: 'about', type: 'text', label: 'About me' },
       { key: 'workLine', type: 'text', label: 'Extra line in About' },
       { key: 'heroPhoto', type: 'image', label: 'Main photo (top of page)', hint: 'Tall portrait photo' },
-      { key: 'aboutPhoto', type: 'image', label: 'About photo', hint: 'Tall portrait photo' }
+      { key: 'aboutPhoto', type: 'image', label: 'About photo', hint: 'Tall portrait photo' },
+      { key: 'heroVideo', type: 'video', label: 'Background video (top of page)', hint: 'Optional. Plays silently on a loop behind your name. MP4, under 25 MB — a short 5–15 second clip works best.' },
+      { key: 'heroVideoOverlay', type: 'select', label: 'Colour over the video', hint: 'Stronger = easier to read the text', options: ['medium', 'light', 'strong'] }
     ]},
     { key: 'stats', type: 'group', label: 'Social numbers', fields: [
       { key: 'instagramFollowers', type: 'string', label: 'Instagram followers', hint: 'e.g. 3.6K+' },
@@ -347,6 +349,8 @@ function field(def, obj) {
     }
     case 'image':
       return el('div', { className: 'item' }, el('strong', { text: def.label }), hint, imagePicker(obj, def.key));
+    case 'video':
+      return el('div', { className: 'item' }, el('strong', { text: def.label }), hint, videoPicker(obj, def.key));
     case 'strings': case 'images': case 'objects':
       return listField(def, obj);
   }
@@ -408,6 +412,44 @@ function imagePicker(holder, key) {
       }
     } });
   return el('div', { className: 'img' }, thumb,
+    el('div', { className: 'tools' },
+      el('button', { type: 'button', text: holder[key] ? 'Replace' : 'Upload', onclick: () => file.click() }),
+      el('button', { type: 'button', text: 'Remove', className: 'danger', onclick: () => { holder[key] = ''; draw(); changed(); } })),
+    file);
+}
+
+// Video: preview + upload + remove. Stored as-is (no re-encoding in the browser).
+const MAX_VIDEO = 25 * 1024 * 1024;
+function videoPicker(holder, key) {
+  const box = el('div', { className: 'thumb wide' });
+  const draw = () => {
+    const p = holder[key];
+    const src = state.previews[p] || (p && /^images\/[\w./-]+\.(mp4|webm)$/i.test(p) ? '../' + p : '');
+    box.replaceChildren(src ? el('video', { src, muted: true, loop: true, autoplay: true, playsInline: true }) : document.createTextNode('No video'));
+  };
+  draw();
+  const file = el('input', { type: 'file', accept: 'video/mp4,video/webm', hidden: true,
+    onchange: async e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      try {
+        if (!['video/mp4', 'video/webm'].includes(f.type)) throw Object.assign(new Error(), { userMessage: 'Please choose an MP4 or WebM video.' });
+        if (f.size > MAX_VIDEO) throw Object.assign(new Error(), { userMessage: `That video is ${(f.size / 1048576).toFixed(0)} MB. Please use one under 25 MB — trim it shorter or export at 1080p.` });
+        busy('Uploading video… this can take a minute');
+        const base = (f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)) || 'video';
+        const path = `images/uploads/${Date.now()}-${base}.${f.type === 'video/webm' ? 'webm' : 'mp4'}`;
+        await putFile(path, bytesToB64(new Uint8Array(await f.arrayBuffer())), `Upload ${path.split('/').pop()}`);
+        state.previews[path] = URL.createObjectURL(f);
+        holder[key] = path;
+        draw();
+        changed();
+        showMsg('appMsg', 'Video uploaded. Press “Save changes” to put it on the site.', true);
+      } catch (err) {
+        showMsg('appMsg', err.userMessage || (err.status ? explain(err) : 'Could not upload that video.'));
+      } finally { busy(); }
+    } });
+  return el('div', { className: 'img' }, box,
     el('div', { className: 'tools' },
       el('button', { type: 'button', text: holder[key] ? 'Replace' : 'Upload', onclick: () => file.click() }),
       el('button', { type: 'button', text: 'Remove', className: 'danger', onclick: () => { holder[key] = ''; draw(); changed(); } })),
