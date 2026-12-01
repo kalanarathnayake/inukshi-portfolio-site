@@ -75,3 +75,10 @@ legend{font-weight:700;padding:0 6px}
   .tools button{min-width:40px}
   .card{padding:20px}
 }
+
+/* focal point picker: whole image shown (contain) so a click maps to image coordinates */
+.img .thumb.focusable{cursor:crosshair;background:#2a2622}
+.focus-frame{position:relative;display:inline-block;max-width:100%;max-height:100%;line-height:0}
+.img .thumb .focus-frame img{width:auto;height:auto;max-width:96px;max-height:96px;object-fit:contain}
+.focus-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;background:#e4572e;box-shadow:0 0 0 1px #000;pointer-events:none}
+@media (max-width:720px){.img .thumb .focus-frame img{max-width:84px;max-height:84px}}

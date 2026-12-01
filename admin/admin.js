@@ -89,9 +89,9 @@ const SECTIONS = [
     { key: 'photography', type: 'group', label: 'Photography', fields: [
       { key: 'show', type: 'bool', label: 'Show this section on the site' },
       { key: 'intro', type: 'text', label: 'Intro' },
-      { key: 'photos', type: 'images', label: 'Photos', addLabel: 'Add photo slot' },
+      { key: 'photos', type: 'images', label: 'Photos', addLabel: 'Add photo slot', focus: true, hint: 'Click a photo to choose which part stays visible when it is cropped on the site.' },
       { key: 'featuredClient', type: 'string', label: 'Product photos — brand name' },
-      { key: 'products', type: 'images', label: 'Product photos', addLabel: 'Add product slot' }
+      { key: 'products', type: 'images', label: 'Product photos', addLabel: 'Add product slot', focus: true }
     ]}
   ]},
   { file: 'brands', title: 'Brands', fields: [
@@ -421,7 +421,7 @@ function listItem(def, arr, i, redraw) {
     return el('div', { className: 'row' }, el('input', { type: 'text', value: arr[i] ?? '', 'aria-label': def.label, oninput: e => { arr[i] = e.target.value; changed(); } }), tools);
   }
   if (def.type === 'images') {
-    return el('div', { className: 'item' }, el('div', { className: 'itembar' }, el('span', { text: `#${i + 1}` }), tools), imagePicker(arr, i));
+    return el('div', { className: 'item' }, el('div', { className: 'itembar' }, el('span', { text: `#${i + 1}` }), tools), imagePicker(arr, i, def.focus));
   }
   if (!arr[i] || typeof arr[i] !== 'object') arr[i] = {};
   return el('div', { className: 'item' },
@@ -430,12 +430,35 @@ function listItem(def, arr, i, redraw) {
 }
 
 // Image: thumbnail + upload + remove. `holder[key]` stores the image path.
-function imagePicker(holder, key) {
-  const thumb = el('div', { className: 'thumb' });
+// withFocus: clicking the thumbnail sets the focal point, saved in photography.json -> focus[path]
+function focusMap() {
+  const d = state.data.photography;
+  if (!d.focus || typeof d.focus !== 'object') d.focus = {};
+  return d.focus;
+}
+function imagePicker(holder, key, withFocus = false) {
+  const thumb = el('div', { className: 'thumb' + (withFocus ? ' focusable' : '') });
   const draw = () => {
     const p = holder[key];
     const src = state.previews[p] || (p && SAFE_URL.test(p) && !/^https?:/i.test(p) ? '../' + p : '');
-    thumb.replaceChildren(src ? el('img', { src, alt: '' }) : document.createTextNode('No image'));
+    if (!src) { thumb.replaceChildren(document.createTextNode('No image')); return; }
+    const img = el('img', { src, alt: '' });
+    if (!withFocus) { thumb.replaceChildren(img); return; }
+    const pos = (state.data.photography.focus || {})[p] || '50% 50%';
+    const [x, y] = pos.split(' ');
+    const dot = el('span', { className: 'focus-dot' });
+    dot.style.left = x; dot.style.top = y;
+    const frame = el('div', { className: 'focus-frame', title: 'Click to set the focal point' }, img, dot);
+    frame.addEventListener('click', e => {
+      const r = img.getBoundingClientRect();
+      const fx = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)));
+      const fy = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)));
+      const m = focusMap();
+      if (fx === 50 && fy === 50) delete m[p]; else m[p] = `${fx}% ${fy}%`;
+      dot.style.left = fx + '%'; dot.style.top = fy + '%';
+      changed();
+    });
+    thumb.replaceChildren(frame);
   };
   draw();
   const file = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: true,
