@@ -68,8 +68,7 @@
             '<div><h2>' + esc(f.ctaTitle || 'Got a brand to grow?') + ' <em>' + esc(f.ctaEm || 'Let’s talk.') + '</em></h2>' +
             '<p>' + esc(f.ctaSub || 'I reply within 24 hours · UGC, reels, brand collabs') + '</p></div></div>' +
           '<div class="ft-actions">' +
-            '<a class="ft-btn solid" href="#contact">Start a project <span class="arr" aria-hidden="true">→</span></a>' +
-            (email ? '<a class="ft-btn line" href="mailto:' + esc(email) + '">' + ico('mail', 16) + 'Email</a>' : '') +
+            '<a class="ft-btn solid mono" href="#contact">Let’s collab <span class="arr" aria-hidden="true">→</span></a>' +
           '</div>' +
         '</div>' +
         '<div class="ft-box">' +

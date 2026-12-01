@@ -45,7 +45,7 @@
   border: 2px solid var(--ft-dark); transition: transform .2s, background .2s, color .2s;
 }
 .ft-btn:hover { transform: translateY(-2px); }
-.ft-btn.solid { background: var(--ft-dark); color: var(--ft-text); box-shadow: -4px 4px 0 var(--ft-shadow); }
+.ft-btn.solid { background: var(--ft-dark); color: var(--ft-text); box-shadow: 4px 4px 0 var(--ft-text); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; font-family: var(--ft-mono); }
 .ft-btn.line { background: var(--ft-text); color: var(--ft-dark); }
 .ft-btn.line:hover { background: var(--ft-dark); color: var(--ft-text); }
 .ft-btn .arr { transition: transform .2s; }
