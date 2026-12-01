@@ -534,6 +534,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <main id="app" tabindex="-1"></main>
 <footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span><button type="button" class="mono cookie-link" id="cookieLink" hidden>Cookie settings</button></div></footer>
 
+<script src="site-hooks.js"></script>
 <script>
 const PALETTES = {
   latte:    { ink:'#2e2823', cream:'#f8f3ec', strong:'#6f5e4f', a:'#dccbb7', b:'#c8ad90', c:'#ebe1d3', d:'#d3c9bc', e:'#f1e6d6', sh:'#b9a68f' },
@@ -966,7 +967,7 @@ function initWhatsApp(href) {
 }
 
 function updatedNote(v) {
-  const m = /^(\d{4})-(\d{2})$/.exec(v || '');
+  const m = /^(\d{4})-(\d{2})(?:-\d{2})?$/.exec(v || '');
   if (!m || +m[2] < 1 || +m[2] > 12) return '';
   const name = new Date(Date.UTC(+m[1], +m[2] - 1, 1)).toLocaleString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   return `<p class="mono statnote">Updated ${esc(name)}</p>`;
@@ -1437,30 +1438,9 @@ lb.addEventListener('touchstart', e => { lbX = e.touches[0].clientX; }, { passiv
 lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 40) lbShow(lbI + (dx < 0 ? 1 : -1)); });
 
 /* ===== Admin preview: ?preview=1 renders the admin's unsaved draft from this browser ===== */
-const PREVIEW_KEY = 'portfolio-admin-preview';
-const IS_PREVIEW = new URLSearchParams(location.search).has('preview');
-function readPreview() {
-  try {
-    const v = JSON.parse(localStorage.getItem(PREVIEW_KEY) || 'null');
-    if (!v || typeof v.data !== 'object') return null;
-    for (const [k, u] of Object.entries(v.previews || {})) if (/^blob:/.test(u)) PREVIEW_IMG[k] = u;
-    return v.data;
-  } catch { return null; }
-}
-if (IS_PREVIEW) {
-  const bar = document.createElement('div');
-  bar.className = 'preview-bar'; bar.setAttribute('role', 'status');
-  bar.textContent = 'Preview of unsaved changes — not live yet. Updates as you edit in the admin.';
-  document.body.prepend(bar);
-  addEventListener('storage', e => { if (e.key === PREVIEW_KEY) { const d = readPreview(); if (d) render(d); } });
-}
-
-const PARTS = ['profile', 'services', 'work', 'casestudies', 'campaign', 'photography', 'brands', 'reviews', 'instagram', 'news'];
-const OPTIONAL = new Set(['instagram', 'news', 'casestudies']);   // the site still works if these files are missing
-Promise.all(PARTS.map(n => fetch(`content/${n}.json`, { cache: 'no-store' })
-  .then(r => { if (!r.ok) { if (OPTIONAL.has(n)) return {}; throw new Error(n + ': ' + r.status); } return r.json(); })
-  .catch(e => { if (OPTIONAL.has(n)) return {}; throw e; })))
-  .then(parts => render((IS_PREVIEW && readPreview()) || Object.assign({}, ...parts)))
+Object.assign(PREVIEW_IMG, SiteHooks.images);
+SiteHooks.load()
+  .then(d => { render(d); SiteHooks.afterRender(d); })
   .catch(err => {
     document.getElementById('app').innerHTML = `<section class="sec"><div class="wrap"><h1 class="serif h2">Couldn’t load the content</h1><p>Open this site through a web server (GitHub Pages, or <code>python3 -m http.server</code> locally), not by double-clicking the file.</p></div></section>`;
     console.error(err);

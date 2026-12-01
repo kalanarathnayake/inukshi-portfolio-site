@@ -1,0 +1,373 @@
+{
+  "site": {
+    "title": "Inukshi Senarathne — Content Creator",
+    "palette": "blush",
+    "gaId": "G-D2M02FESFK"
+  },
+  "profile": {
+    "firstName": "Inukshi",
+    "lastName": "Senarathne",
+    "heroLabel": "Freelance content creator • Sri Lanka",
+    "intro": "A corporate professional with a creative edge, passionate about crafting engaging content, collaborating with brands, and transforming ideas into impactful stories.",
+    "about": "A freelance content creator based in Kandy and Colombo. Creating content isn’t just what I do — it’s what I love. I help brands tell their story through authentic, scroll-stopping content, bringing ideas to life with creativity and strategy.",
+    "workLine": "I balance a full-time corporate career with my passion for freelance content creation, collaborating with brands to create engaging and meaningful content.",
+    "heroPhoto": "images/uploads/1796120472802-etgaw-img-8675.jpg",
+    "aboutPhoto": "images/uploads/1796120050667-txvh3a-0444191c-8d2c-4a75-a5d3-8cdf4e3bfbd8.jpg",
+    "heroVideo": "",
+    "heroVideoOverlay": "medium",
+    "aboutPhotos": [
+      "images/uploads/1796125799862-fgryxa-0444191c-8d2c-4a75-a5d3-8cdf4e3bfbd8.jpg"
+    ]
+  },
+  "stats": {
+    "instagramFollowers": "3.7K+",
+    "instagramReach": "73.7K",
+    "tiktokFollowers": "1K+",
+    "updated": "2026-12"
+  },
+  "contact": {
+    "email": "senarathneinukshi@gmail.com",
+    "instagram": "inukshiiiii",
+    "tiktok": "inukshiiiii",
+    "stamps": [],
+    "emailjsService": "service_3gcl687",
+    "emailjsTemplate": "template_es6ibed",
+    "emailjsKey": "fmIGDwrTypCgAnViu",
+    "linkedin": "https://lk.linkedin.com/in/inukshi-senarathne-281672208",
+    "whatsapp": ""
+  },
+  "sections": {
+    "about": true,
+    "services": true,
+    "work": true,
+    "casestudies": true,
+    "campaign": true,
+    "news": true,
+    "photos": true,
+    "products": true,
+    "clients": true,
+    "reviews": true,
+    "contact": true
+  },
+  "niches": [
+    "Fashion",
+    "Food",
+    "Lifestyle",
+    "Travel",
+    "Beauty",
+    "UGC",
+    "Reels",
+    "TikTok"
+  ],
+  "services": {
+    "lede": "I help brands tell their story through engaging content that converts.",
+    "closing": "Organic brand awareness, high-quality visuals or content that connects — I’ve got you covered.",
+    "items": [
+      {
+        "title": "Brand Collaborations",
+        "body": "Your products, showcased through authentic and creative content on my socials.",
+        "image": "images/uploads/1796134367926-i00vlq-whatsapp-image-2026-12-01-at-19-31-25-2.jpg"
+      },
+      {
+        "title": "UGC Creation",
+        "body": "Scroll-stopping content for your brand’s social media and ads.",
+        "image": "images/uploads/1796134380260-bcvf8g-whatsapp-image-2026-12-01-at-19-31-27.jpg"
+      },
+      {
+        "title": "Social Media Management",
+        "body": "Strategy, content and engagement to grow your brand online.",
+        "image": "images/uploads/1796134390249-hmicaw-whatsapp-image-2026-12-01-at-19-31-26.jpg"
+      },
+      {
+        "title": "iPhone Photo & Video",
+        "body": "Aesthetic Reels, TikToks and product shots with pro-level editing.",
+        "image": "images/uploads/1796134408150-n8sobq-whatsapp-image-2026-12-01-at-19-31-24-1.jpg"
+      }
+    ]
+  },
+  "work": [
+    {
+      "client": "Fashion Bug",
+      "category": "Fashion",
+      "link": "",
+      "thumbnail": "images/uploads/1796112062476-etabrq-coming-soon-vector-17.jpg"
+    },
+    {
+      "client": "Great Wall Restaurant",
+      "category": "Food",
+      "link": "https://www.instagram.com/reel/DWWvf2zDfsh/?bqrl=NDZsbXg5enZ2cDJ0",
+      "thumbnail": "images/uploads/1796042084848-miphjq-img-9786.jpg",
+      "video": "images/uploads/1796112960508-snapgram-io-vtmhiiv538sp.mp4"
+    },
+    {
+      "client": "Jovees",
+      "category": "Beauty & Care",
+      "link": "https://www.instagram.com/reel/DfehF9QNs2E/?dmpr=Y2NreThjcTJucGpu",
+      "thumbnail": "images/uploads/1796042252525-c3wbla-img-9788.jpg",
+      "video": "images/uploads/1796113048607-snapgram-io-eisk9cw3ed7k.mp4"
+    },
+    {
+      "client": "Fox Resorts",
+      "category": "Travel",
+      "link": "https://www.instagram.com/reel/DUU9E_ujXlR/?gwpx=bDh4a2RkNHVidWh3",
+      "thumbnail": "images/uploads/1796042294853-nq1b4a-img-9789.jpg",
+      "video": "images/uploads/1796113135820-snapgram-io-4ekkoystjjgg.mp4"
+    },
+    {
+      "client": "The British Store",
+      "category": "Beauty & Care",
+      "link": "https://www.instagram.com/reel/De6otOUNyKV/?lqvp=YWNieGp5ZWo4OTUx",
+      "thumbnail": "images/uploads/1796110469927-neixzw-img-9814.jpg",
+      "video": "images/uploads/1796113223262-snapgram-io-rdcnilyxe3rq.mp4"
+    },
+    {
+      "client": "Blush and Buff",
+      "category": "Beauty & Care",
+      "link": "https://www.instagram.com/reel/DbqQ0ceNNJQ/?evlk=MWlxdDA4b2ZydjdwNQ==",
+      "thumbnail": "images/uploads/1796110601603-y1xrjg-img-9816.jpg",
+      "video": "images/uploads/1796113190197-snapgram-io-4tx36229d47f.mp4"
+    },
+    {
+      "client": "Zoul Clothing",
+      "category": "",
+      "link": "https://www.instagram.com/reel/DbvbpKvNF13/?jplx=MWdlMHkyZDE0ODY2cg==",
+      "thumbnail": "images/uploads/1796110794144-eb8vzw-img-9799.jpg",
+      "video": "images/uploads/1796113268713-snapgram-io-fjgp0ih2u6k9.mp4"
+    },
+    {
+      "client": "Daily Brew by Tea Avenue ",
+      "category": "Food",
+      "link": "https://www.instagram.com/reel/DbX2ZvjNSnQ/?avpt=MWQxc3ZmOWJ1MXhmdw==",
+      "thumbnail": "images/uploads/1796111013905-vgrshg-img-9817.jpg",
+      "video": "images/uploads/1796113335454-snapgram-io-zt16ioqoldcx.mp4"
+    },
+    {
+      "client": "T- lounge by Dilmah",
+      "category": "Food",
+      "link": "https://www.instagram.com/reel/Daa2XbZN4c6/?dmpr=MTQ1MTViNjNvMm01aw==",
+      "thumbnail": "images/uploads/1796111055562-dmgucg-img-9818.jpg",
+      "video": "images/uploads/1796113365787-snapgram-io-tobjx16rvpv7.mp4"
+    },
+    {
+      "client": "Jewel Ceylon",
+      "category": "Fashion",
+      "link": "https://www.instagram.com/reel/DaW7mo-IReS/?gwpx=bWM0N3B4bjVwNTI2",
+      "thumbnail": "images/uploads/1796111165114-szvpoq-img-9819.jpg",
+      "video": "images/uploads/1796113392760-snapgram-io-eldlfhn4zfjm.mp4"
+    },
+    {
+      "client": "B Classy Lifestyle ",
+      "category": "Fashion",
+      "link": "https://www.instagram.com/reel/DcyizmSNftt/?avpt=ZDIxZXZkZ2VyaHc5",
+      "thumbnail": "images/uploads/1796111487215-dhnnwa-img-9824.jpg",
+      "video": "images/uploads/1796113424930-snapgram-io-djicmh53afmq.mp4"
+    },
+    {
+      "client": "Spring and Sunmer",
+      "category": "",
+      "link": "",
+      "thumbnail": "images/uploads/1796115035096-sl2w0w-img-9823.jpg",
+      "video": "images/uploads/1796118219028-gs84ym.mp4"
+    },
+    {
+      "client": "Manicured nail studio",
+      "category": "Beauty & Care",
+      "link": "https://www.instagram.com/reel/DVbkduSje8X/?hvrq=czg2emtoOWJ0NXln",
+      "thumbnail": "images/uploads/1796115610659-augzwq-img-9832.jpg",
+      "video": "images/uploads/1796115244260-snapgram-io-0kghlcwh83s5.mp4"
+    },
+    {
+      "client": "Yatraa.idn",
+      "category": "Fashion",
+      "link": "https://www.instagram.com/reel/DYumis_NWPx/?hvrq=d3FrOXRvMHF6ZDJ1",
+      "thumbnail": "images/uploads/1796115401927-vemdgq-img-9829.jpg",
+      "video": "images/uploads/1796118240143-j4f6ot.mp4"
+    },
+    {
+      "client": "Cherieluer",
+      "category": "Fashion",
+      "link": "https://www.instagram.com/reel/DXlvasLj4-L/?lqvp=MTJrODJ4eWxmdW11MQ==",
+      "thumbnail": "images/uploads/1796115054234-musma-img-9822.jpg",
+      "video": ""
+    }
+  ],
+  "caseStudies": [],
+  "campaign": {
+    "show": false,
+    "brand": "Fashion Bug",
+    "brandColor": "#e31e24",
+    "headingEnd": "influencer collaboration",
+    "description": "I collaborated with Fashion Bug as an influencer — creating an Instagram Reel and an Instagram Story for their branch opening.",
+    "tags": [
+      "Branch opening",
+      "Influencer",
+      "Reel + Story"
+    ],
+    "reels": [
+      {
+        "label": "Reel 01",
+        "link": "",
+        "thumbnail": ""
+      },
+      {
+        "label": "Reel 02",
+        "link": "",
+        "thumbnail": ""
+      },
+      {
+        "label": "Reel 03",
+        "link": "",
+        "thumbnail": ""
+      },
+      {
+        "label": "Reel 04",
+        "link": "",
+        "thumbnail": ""
+      }
+    ]
+  },
+  "photography": {
+    "show": true,
+    "intro": "Aesthetic frames and product shots with pro-level editing.",
+    "photos": [
+      "images/uploads/1796118807535-5bupgw-img-2583.jpg",
+      "images/uploads/1796118822876-twlxyw-img-9861.jpg",
+      "images/uploads/1796118926761-xv8gxg-img-6072.jpg",
+      "images/uploads/1796118849341-aihmca-img-1330.jpg",
+      "images/uploads/1796118881093-xrmwkq-img-5065.jpg",
+      "images/uploads/1796118899780-ymxvsg-img-8295.jpg",
+      "images/uploads/1796118952730-c0v52w-img-5785.jpg",
+      "images/uploads/1796137176830-ecvefq-img-2597.jpg",
+      "images/uploads/1796137157969-vkhica-img-5744.jpg"
+    ],
+    "featuredClient": "",
+    "products": []
+  },
+  "focus": {
+    "images/uploads/1796118849341-aihmca-img-1330.jpg": "52% 53%",
+    "images/uploads/1796118807535-5bupgw-img-2583.jpg": "55% 56%",
+    "images/uploads/1796118926761-xv8gxg-img-6072.jpg": "72% 86%",
+    "images/uploads/1796118881093-xrmwkq-img-5065.jpg": "52% 38%",
+    "images/uploads/1796118822876-twlxyw-img-9861.jpg": "50% 77%"
+  },
+  "brands": [
+    {
+      "name": "Fashion Bug",
+      "logo": "images/logos/fashion-bug.png"
+    },
+    {
+      "name": "Zoul Clothing",
+      "logo": "images/logos/zoul-clothing.jpg"
+    },
+    {
+      "name": "The British Store",
+      "logo": "images/logos/the-british-store.png"
+    },
+    {
+      "name": "Airmate",
+      "logo": "images/logos/airmate.png"
+    },
+    {
+      "name": "Tea Avenue",
+      "logo": "images/logos/tea-avenue.jpg"
+    },
+    {
+      "name": "Orionxo",
+      "logo": "images/logos/orionxo.png"
+    },
+    {
+      "name": "Great Wall Restaurant",
+      "logo": "images/logos/great-wall-restaurant.png"
+    },
+    {
+      "name": "Fox Resorts",
+      "logo": "images/logos/fox-resorts.png"
+    },
+    {
+      "name": "Jovees",
+      "logo": "images/logos/jovees.png"
+    },
+    {
+      "name": "Blush and Buff",
+      "logo": "images/uploads/1796136158179-nvlgng-img-9879.jpg"
+    },
+    {
+      "name": "Spring and Summer",
+      "logo": "images/uploads/1796136182011-pg01a-img-9881.jpg"
+    },
+    {
+      "name": "Jewel Ceylon",
+      "logo": "images/uploads/1796136216138-1pwurg-img-9880.jpg"
+    },
+    {
+      "name": "Yatraa",
+      "logo": "images/uploads/1796136249745-del4ew-img-9883.jpg"
+    },
+    {
+      "name": "Manicured Nail Studio",
+      "logo": "images/uploads/1796136273864-fr918w-img-9882.jpg"
+    }
+  ],
+  "reviews": {
+    "show": true,
+    "screenshots": [
+      "images/uploads/1796134833489-2n3l3g-img-9875.jpg",
+      "images/uploads/1796135617965-r63lwq-img-9876.jpg"
+    ]
+  },
+  "instagram": {
+    "handle": "inukshiiiii",
+    "name": "INUKSHI",
+    "posts": "356",
+    "followers": "3,708",
+    "following": "1,771",
+    "bio": "~Romanticizing my life while thriving in the 9-5 hustle ♡",
+    "mentions": [
+      "@digitaljunkdrawerofinukshi",
+      "@rulesofthree___"
+    ],
+    "location": "Kandy / Colombo",
+    "link": "linktr.ee/inukshiiiii",
+    "avatar": "images/uploads/1796108171132-ixnqsw-img-8792.jpg",
+    "highlights": [
+      {
+        "label": "♡",
+        "image": "images/instagram/hl-1.jpg"
+      },
+      {
+        "label": "Life Lately",
+        "image": "images/instagram/hl-2.jpg"
+      },
+      {
+        "label": "Alphabet dating",
+        "image": "images/instagram/hl-3.jpg"
+      },
+      {
+        "label": "Self ♡",
+        "image": "images/instagram/hl-4.jpg"
+      }
+    ],
+    "grid": [
+      "images/instagram/post-1.jpg",
+      "images/instagram/post-2.jpg",
+      "images/instagram/post-3.jpg"
+    ],
+    "threads": "inukshiiiii",
+    "views30d": "73.8K",
+    "ownerView": true,
+    "showMore": true
+  },
+  "news": {
+    "show": true,
+    "intro": "Fashion bug Coming soon",
+    "items": [
+      {
+        "date": "December 5th",
+        "title": "",
+        "text": "",
+        "image": "",
+        "link": ""
+      }
+    ]
+  }
+}
