@@ -154,9 +154,14 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 /* peek: the phone slides out a little and back (tab follows its edge) */
 .about-media.peek[data-view="photos"] .view-phone{transform:translateX(64px) rotate(1deg);transition:transform 600ms cubic-bezier(.34,1.56,.64,1)}
 .about-media.peek[data-view="photos"] .ig-tab{left:460px}
+/* closed: the phone and the Instagram tab always stay peeking out from behind the photo (desktop/tablet) */
+@media (min-width:761px){
+  .about-media[data-view="photos"] .view-phone{transform:translateX(64px) rotate(1deg)}
+  .about-media[data-view="photos"] .ig-tab{left:460px}
+}
 @media (hover:hover) and (min-width:761px){
-  .about-media[data-view="photos"]:not(.peek):has(.ig-tab:hover) .view-phone{transform:translateX(34px) rotate(-1deg);transition:transform 450ms cubic-bezier(.34,1.56,.64,1)}
-  .about-media[data-view="photos"]:not(.peek):has(.ig-tab:hover) .ig-tab{left:430px}
+  .about-media[data-view="photos"]:not(.peek):has(.ig-tab:hover) .view-phone{transform:translateX(92px) rotate(3deg);transition:transform 450ms cubic-bezier(.34,1.56,.64,1)}
+  .about-media[data-view="photos"]:not(.peek):has(.ig-tab:hover) .ig-tab{left:490px}
 }
 @media (max-width:760px){
   .ig-tab::after{border-radius:999px;inset:-2px}
@@ -193,8 +198,6 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 @keyframes ig-bob{0%,100%{translate:0 0}50%{translate:0 6px}}
 @media (prefers-reduced-motion:reduce){
   .about-media.cue .ig-tab,.about-media.cue .ig-tab::after{animation:none}
-  .about-media.peek[data-view="photos"] .view-phone{transform:translateX(0) rotate(-4deg) scale(.92)}
-  .about-media.peek[data-view="photos"] .ig-tab{left:396px}
 }
 /* closed: tab sits on top of the pack, overlapping the tilted card edge (354–365px) a little. open: a dark "tongue" tucks under the phone so no gap shows */
 .about-media[data-view="phone"] .ig-tab::before{content:"";position:absolute;left:-2px;right:-2px;top:100%;height:44px;background:var(--ink);pointer-events:none}
