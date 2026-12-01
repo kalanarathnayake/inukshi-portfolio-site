@@ -111,8 +111,15 @@ const SECTIONS = [
       { key: 'show', type: 'bool', label: 'Show this section on the site' },
       { key: 'intro', type: 'text', label: 'Intro' },
       { key: 'photos', type: 'images', label: 'Photos', addLabel: 'Add photo slot', focus: true, hint: 'Click a photo to choose which part stays visible when it is cropped on the site.' },
-      { key: 'featuredClient', type: 'string', label: 'Product photos — brand name' },
-      { key: 'products', type: 'images', label: 'Product photos', addLabel: 'Add product slot', focus: true }
+      { key: 'featuredClient', type: 'string', label: 'Product portraits — featured brand (optional)', hint: 'Small “Featured —” label next to the Product portraits title.', max: 40 },
+      { key: 'products', type: 'objects', label: 'Product portraits', itemLabel: 'Product', addLabel: 'Add product card', hint: 'Photo cards with text on top. Add as many as you like — the row scrolls sideways.', fields: [
+        { key: 'image', type: 'image', label: 'Photo', focus: true, hint: 'Portrait photo (4:5) works best. Click it to choose which part stays visible. Leave empty for a soft placeholder card.' },
+        { key: 'tag', type: 'string', label: 'Tag (small label, top-left)', hint: 'e.g. Fashion', max: 20 },
+        { key: 'brand', type: 'string', label: 'Brand / client', max: 40 },
+        { key: 'title', type: 'string', label: 'Title', hint: 'e.g. Branch opening look', max: 50 },
+        { key: 'note', type: 'text', label: 'One-line note (shows on hover)', max: 90 },
+        { key: 'link', type: 'url', allowHash: true, label: 'Link (optional)', placeholder: 'https://www.instagram.com/p/… or #contact', hint: 'Instagram post, website, or #contact. Without a link, tapping the card opens the photo full size.' }
+      ]}
     ]}
   ]},
   { file: 'brands', title: 'Brands', fields: [
@@ -342,13 +349,23 @@ for (const ev of ['pointerdown', 'keydown', 'scroll']) addEventListener(ev, armI
 const state = { loaded: false, current: 0, data: {}, sha: {}, saved: {}, previews: {} };
 const isDirty = f => JSON.stringify(state.data[f]) !== state.saved[f];
 
+// Older saves stored product photos as a plain list of image paths — turn them into cards.
+function normalizeData(name, data) {
+  if (name === 'photography' && data?.photography && Array.isArray(data.photography.products)) {
+    data.photography.products = data.photography.products
+      .map(x => typeof x === 'string' ? { image: x } : x)
+      .filter(x => x && typeof x === 'object' && (x.image || x.title || x.brand || x.tag || x.note));
+  }
+  return data;
+}
+
 async function openEditor() {
   busy('Loading your content…');
   try {
     const files = await Promise.all(SECTIONS.map(s => getFile(`content/${s.file}.json`)));
     files.forEach((f, i) => {
       const name = SECTIONS[i].file;
-      state.data[name] = JSON.parse(dec.decode(b64ToBytes(f.content)));
+      state.data[name] = normalizeData(name, JSON.parse(dec.decode(b64ToBytes(f.content))));
       state.sha[name] = f.sha;
       state.saved[name] = JSON.stringify(state.data[name]);
     });
@@ -429,7 +446,7 @@ function field(def, obj) {
       return el('label', {}, def.label, hint, sel);
     }
     case 'image':
-      return el('div', { className: 'item' }, el('strong', { text: def.label }), hint, imagePicker(obj, def.key));
+      return el('div', { className: 'item' }, el('strong', { text: def.label }), hint, imagePicker(obj, def.key, !!def.focus));
     case 'video':
       return el('div', { className: 'item' }, el('strong', { text: def.label }), hint, videoPicker(obj, def.key));
     case 'pdf':
@@ -681,7 +698,7 @@ async function restore(s, sha, label) {
   busy('Loading that version…');
   try {
     const f = await gh(`/contents/content/${s.file}.json?ref=${sha}`);
-    state.data[s.file] = JSON.parse(dec.decode(b64ToBytes(f.content)));
+    state.data[s.file] = normalizeData(s.file, JSON.parse(dec.decode(b64ToBytes(f.content))));
     $('history').hidden = true;
     renderSection();
     showMsg('appMsg', `Loaded the version from ${label}. Check it, then press “Save changes” to put it back on the site.`, true);
@@ -708,7 +725,7 @@ function validate(sectionFile) {
       else if (d.type === 'month' && v && !/^\d{4}-\d{2}$/.test(v)) problems.push(`${name}: pick a month`);
       else if (d.key === 'emailjsService' && v && !/^service_\w+$/.test(v.trim())) problems.push(`${name}: should look like service_abc123`);
       else if (d.key === 'emailjsTemplate' && v && !/^template_\w+$/.test(v.trim())) problems.push(`${name}: should look like template_abc123`);
-      else if (d.type === 'url' && v && !/^https:\/\//i.test(v.trim())) problems.push(`${name}: links must start with https://`);
+      else if (d.type === 'url' && v && !(d.allowHash && v.trim() === '#contact') && !/^https:\/\//i.test(v.trim())) problems.push(`${name}: links must start with https://`);
       else if (d.type === 'email' && v && !EMAIL.test(v.trim())) problems.push(`${name}: that doesn’t look like an email address`);
       else if (d.type === 'color' && v && !HEX.test(v.trim())) problems.push(`${name}: use a colour code like #e31e24`);
       else if (d.type === 'handle' && v && !/^[A-Za-z0-9._]{1,30}$/.test(v)) problems.push(`${name}: usernames can only contain letters, numbers, dots and underscores`);
@@ -725,7 +742,7 @@ $('saveBtn').addEventListener('click', async () => {
   busy('Saving…');
   try {
     if (s.file === 'photography') {
-      const ph = state.data.photography, used = new Set([...(ph.photography?.photos || []), ...(ph.photography?.products || [])]);
+      const ph = state.data.photography, used = new Set([...(ph.photography?.photos || []), ...(ph.photography?.products || []).map(x => x?.image)]);
       for (const k of Object.keys(ph.focus || {})) if (!used.has(k)) delete ph.focus[k];
     }
     const json = JSON.stringify(state.data[s.file], null, 2) + '\n';
