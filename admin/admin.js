@@ -45,7 +45,10 @@ const SECTIONS = [
       { key: 'whatsapp', type: 'string', label: 'WhatsApp number', hint: 'With country code, e.g. 94771234567. Shows a floating WhatsApp button. Leave empty to hide it.' },
       { key: 'replyTime', type: 'string', label: 'Reply time on the postcard', hint: 'e.g. 1–2 days' },
       { key: 'stamps', type: 'images', label: 'Postcard stamp photos', hint: 'Up to 3 small photos visitors can pick as their stamp. Leave empty to use your main photos.', addLabel: 'Add stamp' },
-      { key: 'formKey', type: 'string', label: 'Contact form key (Web3Forms)', hint: 'Get a free key at web3forms.com using the email that should receive enquiries, then paste it here. Leave empty to hide the form.' },
+      { key: 'emailjsService', type: 'string', label: 'EmailJS Service ID', hint: 'From emailjs.com → Email Services, looks like service_abc123. Fill all three EmailJS fields to send enquiries through EmailJS.' },
+      { key: 'emailjsTemplate', type: 'string', label: 'EmailJS Template ID', hint: 'From emailjs.com → Email Templates, looks like template_abc123.' },
+      { key: 'emailjsKey', type: 'string', label: 'EmailJS Public Key', hint: 'From emailjs.com → Account → API keys.' },
+      { key: 'formKey', type: 'string', label: 'Old form key (Web3Forms, optional)', hint: 'Get a free key at web3forms.com using the email that should receive enquiries, then paste it here. Leave empty to hide the form.' },
       { key: 'googleProfile', type: 'url', label: 'Google Business Profile link', hint: 'Your profile’s share link (https://g.page/… or https://maps.app.goo.gl/…). Shows a “Google reviews” button.' },
       { key: 'mediaKit', type: 'pdf', label: 'Media kit (PDF)', hint: 'Shows a “Download media kit” button in the Contact section. Leave empty to hide it. Max 10 MB.' },
       { key: 'whatsappMessage', type: 'text', label: 'WhatsApp first message (optional)', hint: 'Text that is pre-filled when someone taps the button.' }
@@ -692,6 +695,8 @@ function validate(sectionFile) {
       if (d.type === 'group') walk(d.fields, v, name);
       else if (d.type === 'objects') (v || []).forEach((it, i) => walk(d.fields, it, `${d.itemLabel || 'Item'} ${i + 1}`));
       else if (d.type === 'month' && v && !/^\d{4}-\d{2}$/.test(v)) problems.push(`${name}: pick a month`);
+      else if (d.key === 'emailjsService' && v && !/^service_\w+$/.test(v.trim())) problems.push(`${name}: should look like service_abc123`);
+      else if (d.key === 'emailjsTemplate' && v && !/^template_\w+$/.test(v.trim())) problems.push(`${name}: should look like template_abc123`);
       else if (d.key === 'formKey' && v && !/^[0-9a-f-]{36}$/i.test(v.trim())) problems.push(`${name}: that doesn’t look like a Web3Forms key`);
       else if (d.type === 'url' && v && !/^https:\/\//i.test(v.trim())) problems.push(`${name}: links must start with https://`);
       else if (d.type === 'email' && v && !EMAIL.test(v.trim())) problems.push(`${name}: that doesn’t look like an email address`);

@@ -942,6 +942,14 @@ function initPostcard(o) {
   const shake = () => { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); };
   let viaEmailApp = false;
   async function deliver(data) {
+    if (o.ejs) {
+      const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ service_id: o.ejs.service, template_id: o.ejs.template, user_id: o.ejs.key,
+          template_params: { name: data.name, email: data.email, brand: data.brand || '-', budget: data.budget || '-', message: data.message || '-',
+            stamp: data.stamp ? new URL(data.stamp, location.href).href : '', sent_at: new Date().toLocaleString('en-GB'), to_email: o.email } }) });
+      if (!r.ok) throw new Error('send failed');
+      return;
+    }
     if (o.formKey) {
       const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: o.formKey, subject: `New collab postcard from ${data.name}`, from_name: 'inukshi.online',
@@ -1083,6 +1091,8 @@ function render(d) {
   const pcPool = [...(c.stamps || []), p.heroPhoto, ...(p.aboutPhotos || []), p.aboutPhoto, ...(d.photography?.photos || [])].map(pcUrl).filter(Boolean);
   const PC = { first: String(p.firstName || '').trim() || 'Inukshi', email, links: contactLinks, reply: String(c.replyTime || '1–2 days'),
     stamps: [...new Set((c.stamps || []).map(pcUrl).filter(Boolean).length ? (c.stamps || []).map(pcUrl).filter(Boolean) : pcPool)].slice(0, 3),
+    ejs: (/^service_\w+$/.test(c.emailjsService || '') && /^template_\w+$/.test(c.emailjsTemplate || '') && /^[\w-]{10,}$/.test(c.emailjsKey || ''))
+      ? { service: c.emailjsService, template: c.emailjsTemplate, key: c.emailjsKey } : null,
     formKey: /^[0-9a-f-]{36}$/i.test(c.formKey || '') ? c.formKey : '', num: showReviews ? '08' : '07' };
 
   const heroVideo = /\.(mp4|webm)$/i.test(p.heroVideo || '') ? safeUrl(p.heroVideo) : '';
