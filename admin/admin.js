@@ -26,7 +26,8 @@ const SECTIONS = [
       { key: 'about', type: 'text', label: 'About me' },
       { key: 'workLine', type: 'text', label: 'Extra line in About' },
       { key: 'heroPhoto', type: 'image', label: 'Main photo (top of page)', hint: 'Tall portrait photo' },
-      { key: 'aboutPhoto', type: 'image', label: 'About photo', hint: 'Tall portrait photo' },
+      { key: 'aboutPhoto', type: 'image', label: 'About photo', hint: 'Tall portrait photo. Used only if the photo stack below is empty.' },
+      { key: 'aboutPhotos', type: 'images', label: 'About photo stack', hint: 'Visitors tap to shuffle through these. First photo is on top. Tall portrait photos (3:4) work best.', addLabel: 'Add photo' },
       { key: 'heroVideo', type: 'video', label: 'Background video (top of page)', hint: 'Optional. Plays silently on a loop behind your name. MP4, under 25 MB — a short 5–15 second clip works best.' },
       { key: 'heroVideoOverlay', type: 'select', label: 'Colour over the video', hint: 'Stronger = easier to read the text', options: ['medium', 'light', 'strong'] }
     ]},

@@ -23,6 +23,7 @@ content:
           - { name: workLine, label: "Extra line in About", type: text }
           - { name: heroPhoto, label: "Main photo (top of page)", type: image, description: "Portrait photo, tall shape" }
           - { name: aboutPhoto, label: "About photo", type: image, description: "Portrait photo, tall shape" }
+          - { name: aboutPhotos, label: "About photo stack (3:4, click to shuffle)", type: image, list: true }
       - name: stats
         label: "Social numbers"
         type: object

@@ -13,7 +13,13 @@
     "heroPhoto": "images/uploads/1796045263431-kqqy5q-img-8792.jpg",
     "aboutPhoto": "images/uploads/1796039401563-gdcna-chatgpt-image-nov-30-2026-05-19-31-pm.png",
     "heroVideo": "",
-    "heroVideoOverlay": "medium"
+    "heroVideoOverlay": "medium",
+    "aboutPhotos": [
+      "images/uploads/1796039401563-gdcna-chatgpt-image-nov-30-2026-05-19-31-pm.png",
+      "images/uploads/1796045263431-kqqy5q-img-8792.jpg",
+      "",
+      ""
+    ]
   },
   "stats": {
     "instagramFollowers": "3.7K+",

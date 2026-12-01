@@ -71,12 +71,42 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 
 /* about */
 .about{display:flex;flex-wrap:wrap;align-items:center;gap:56px 96px}
-.about-pic{flex:1 1 300px;min-width:0;max-width:440px;position:relative;padding:20px}
 .about-pic .tile{aspect-ratio:3/4;background:var(--b);box-shadow:-12px 12px 0 var(--sh);transform:rotate(-2deg)}
+/* ===== About photo card stack ===== */
+.about-pic{flex:1 1 300px;min-width:0;max-width:440px;position:relative;padding:28px 28px 40px}
+.stack{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
+.stack:disabled{cursor:default}
+.stack:focus-visible{outline:3px solid var(--ink);outline-offset:10px;border-radius:28px}
+.stack-card{position:absolute;inset:0;border:2px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--b);
+  box-shadow:-6px 6px 0 var(--sh);will-change:transform;
+  transition:transform 650ms cubic-bezier(.34,1.4,.64,1),box-shadow 650ms ease,filter 650ms ease,opacity 400ms ease}
+.stack-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+.stack-card:nth-child(3n+2){background:var(--a)}
+.stack-card:nth-child(3n){background:var(--e)}
+.stack-card[data-slot="0"]{transform:rotate(-2deg);box-shadow:-12px 12px 0 var(--sh);z-index:4}
+.stack-card[data-slot="1"]{transform:translate(18px,-10px) rotate(4deg);z-index:3;filter:brightness(.97)}
+.stack-card[data-slot="2"]{transform:translate(-16px,-16px) rotate(-7deg);z-index:2;filter:brightness(.94)}
+.stack-card[data-slot="3"]{transform:translate(6px,-22px) rotate(8deg);z-index:1;filter:brightness(.92)}
+.stack-card[data-slot="hidden"]{transform:translate(0,-24px) rotate(0deg) scale(.96);z-index:0;opacity:0}
+.stack-card.leaving{transform:translate(72%,-8%) rotate(16deg)!important;z-index:5!important;
+  transition:transform 380ms cubic-bezier(.4,0,.2,1)}
+.stack:not(:disabled):hover .stack-card[data-slot="0"]{transform:rotate(-3deg) translateY(-6px)}
+.stack:not(:disabled):hover .stack-card[data-slot="1"]{transform:translate(26px,-12px) rotate(6deg)}
+.stack:not(:disabled):hover .stack-card[data-slot="2"]{transform:translate(-24px,-18px) rotate(-9deg)}
+.stack-count{position:absolute;left:24px;bottom:0;z-index:6;display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);font-size:11px;pointer-events:none}
+.about-pic .sticker{z-index:6;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .stack-card,.stack-card.leaving{transition:opacity 200ms ease!important}
+  .stack-card.leaving{transform:rotate(-2deg)!important;opacity:0}
+  .stack:hover .stack-card,.stat:hover{transform:none}
+}
 .about-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .about-text p{margin:0;font-size:18px;line-height:1.65;max-width:620px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
-.stat{padding:22px;border-radius:22px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--sh);display:flex;flex-direction:column;gap:4px}
+.stat{padding:22px;border-radius:22px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--sh);display:flex;flex-direction:column;gap:4px;transition:transform 600ms cubic-bezier(.34,1.56,.64,1)}
+.stat:hover{transform:translateY(-6px) rotate(-1deg)}
+@media (max-width:760px){.stats{gap:10px}.stat{padding:14px 10px}.about-pic .sticker{font-size:24px!important;padding:8px 16px!important}}
 .stat .serif{font-size:clamp(34px,4vw,56px);font-weight:700;line-height:1;letter-spacing:-.03em}
 .stat .mono{font-size:11px}
 
@@ -224,6 +254,67 @@ function tile(src, label, bg, extraClass = '', style = '') {
   return `<div class="tile ${extraClass}" style="background:${bg};${style}">${inner}</div>`;
 }
 
+/* ===== About photo card stack =====
+   cardStack(photos, name) -> HTML string (used inside render())
+   initCardStack()         -> call once after the HTML is in the page */
+function cardStack(photos, name) {
+  // empty entries stay as placeholder cards; an entirely empty list becomes one placeholder
+  let list = (photos || []).map(safeUrl);
+  if (!list.some(Boolean)) list = [''];
+  const cards = list.map((src, i) =>
+    `<div class="stack-card" data-slot="${i < 4 ? i : 'hidden'}" data-i="${i}">
+       ${src
+         ? `<img src="${esc(src)}" alt="${esc(name)} — photo ${i + 1} of ${list.length}" ${i ? 'loading="lazy"' : ''} draggable="false">`
+         : `<div class="ph">${ICON.image}<span class="mono">Photo ${pad(i + 1)}</span></div>`}
+     </div>`).join('');
+  const count = list.length > 1
+    ? `<span class="stack-count mono" aria-hidden="true"><span class="stack-now">1</span> / ${list.length} · tap</span>` : '';
+  return `<button type="button" class="stack" ${list.length > 1 ? '' : 'disabled'}
+            aria-label="Photo 1 of ${list.length}. Show next photo">${cards}</button>${count}`;
+}
+
+function initCardStack() {
+  const stack = document.querySelector('.stack');
+  if (!stack) return;
+  const cards = [...stack.querySelectorAll('.stack-card')];
+  if (cards.length < 2) return;
+  const now = document.querySelector('.stack-now');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let order = cards.map((_, i) => i);   // order[0] = front card
+  let busy = false;
+
+  const layout = () => {
+    order.forEach((cardIdx, slot) => { cards[cardIdx].dataset.slot = slot < 4 ? slot : 'hidden'; });
+    const front = order[0];
+    if (now) now.textContent = front + 1;
+    stack.setAttribute('aria-label', `Photo ${front + 1} of ${cards.length}. Show next photo`);
+  };
+
+  const next = () => {
+    if (busy) return;
+    busy = true;
+    const front = cards[order[0]];
+    front.classList.add('leaving');                 // 1) fly out to the side
+    setTimeout(() => {
+      order.push(order.shift());                    // 2) move it to the back of the pack
+      front.classList.remove('leaving');
+      layout();                                     // 3) everything settles into its new slot
+      setTimeout(() => { busy = false; }, reduce ? 50 : 300);
+    }, reduce ? 150 : 380);
+  };
+
+  stack.addEventListener('click', next);           // also fires for Enter/Space on the button
+
+  let x0 = null;                                   // swipe left/right on phones
+  stack.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stack.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { e.preventDefault(); next(); }
+  });
+  layout();
+}
+
 function render(d) {
   const pal = PALETTES[d.site?.palette] || PALETTES.latte;
   const root = document.documentElement.style;
@@ -306,14 +397,14 @@ function render(d) {
 <section id="about" class="sec">
  <div class="wrap about">
   <div class="about-pic">
-   ${tile(p.aboutPhoto, `${p.firstName} creating content`, P.b)}
+   ${cardStack((p.aboutPhotos && p.aboutPhotos.length) ? p.aboutPhotos : [p.aboutPhoto], p.firstName)}
    <span class="sticker serif" style="top:-6px;right:-6px;transform:rotate(8deg);background:var(--a);font-size:28px;font-weight:700;font-style:italic;padding:10px 20px">hey there!</span>
   </div>
   <div class="about-text">
    <span class="mono chip">01 — About me</span>
    <h2 class="serif h2">I’m <span class="hl" style="background:var(--c)">${esc(p.firstName)}</span> ${esc(p.lastName)}.</h2>
    <p>${esc(p.about)}</p>
-   <p>${esc(p.workLine)}</p>
+   <p>${esc(p.workLine).replace(/\b(corporate|freelancer)\b/gi, '<strong>$1</strong>')}</p>
    <div class="stats">
     <div class="stat" style="background:var(--a)"><span class="serif">${esc(s.instagramFollowers)}</span><span class="mono">Instagram followers</span></div>
     <div class="stat" style="background:var(--strong);color:var(--cream)"><span class="serif" style="font-style:italic">${esc(s.instagramReach)}</span><span class="mono">Instagram reach</span></div>
@@ -408,6 +499,7 @@ ${showReviews ? `
   };
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => showCat(b.dataset.cat)));
   showCat('All');
+  initCardStack();
 }
 
 // mobile menu
