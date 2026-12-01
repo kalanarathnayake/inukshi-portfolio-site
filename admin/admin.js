@@ -52,6 +52,19 @@ const SECTIONS = [
       { key: 'mediaKit', type: 'pdf', label: 'Media kit (PDF)', hint: 'Shows a “Download media kit” button in the Contact section. Leave empty to hide it. Max 10 MB.' },
       { key: 'whatsappMessage', type: 'text', label: 'WhatsApp first message (optional)', hint: 'Text that is pre-filled when someone taps the button.' }
     ]},
+    { key: 'sections', type: 'group', label: 'Sections on the site — switch each one on or off', fields: [
+      { key: 'about', type: 'bool', default: true, label: 'About me' },
+      { key: 'services', type: 'bool', default: true, label: 'Services (“Content that converts”)' },
+      { key: 'work', type: 'bool', default: true, label: 'Work highlights (reels)' },
+      { key: 'casestudies', type: 'bool', default: true, label: 'Case studies' },
+      { key: 'campaign', type: 'bool', default: true, label: 'Campaign spotlight' },
+      { key: 'news', type: 'bool', default: true, label: 'What’s new' },
+      { key: 'photos', type: 'bool', default: true, label: 'Photography' },
+      { key: 'products', type: 'bool', default: true, label: 'Product portraits row (inside Photography)' },
+      { key: 'clients', type: 'bool', default: true, label: 'Brands I’ve worked with' },
+      { key: 'reviews', type: 'bool', default: true, label: 'Client reviews' },
+      { key: 'contact', type: 'bool', default: true, label: 'Contact postcard' }
+    ]},
     { key: 'site', type: 'group', label: 'Look', fields: [
       { key: 'palette', type: 'select', label: 'Colour theme', options: ['latte', 'stone', 'olive', 'blush', 'sage', 'ocean', 'terracotta', 'lavender', 'pop', 'tropical', 'candy', 'sunset'] },
       { key: 'title', type: 'string', label: 'Browser tab title' },
@@ -424,7 +437,7 @@ function field(def, obj) {
     case 'text':
       return el('label', {}, def.label, hint, el('textarea', { value: obj[def.key] ?? '', oninput: e => set(e.target.value) }));
     case 'bool':
-      return el('label', { className: 'check' }, el('input', { type: 'checkbox', checked: !!obj[def.key], onchange: e => set(e.target.checked) }), def.label);
+      return el('label', { className: 'check' }, el('input', { type: 'checkbox', checked: obj[def.key] ?? def.default ?? false, onchange: e => set(e.target.checked) }), def.label);
     case 'select': {
       const sel = el('select', { onchange: e => set(e.target.value) }, def.options.map(o => el('option', { value: o, text: o, selected: o === obj[def.key] })));
       return el('label', {}, def.label, hint, sel);

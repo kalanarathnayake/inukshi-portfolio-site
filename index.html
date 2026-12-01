@@ -844,6 +844,15 @@ function initStripAuto() {
   stripRaf = requestAnimationFrame(step);
 }
 
+/* A link to a section you switched off in the admin would go nowhere, so hide it */
+function hideDeadLinks() {
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    if (!id || id === 'top' || id === 'app') return;
+    a.hidden = !document.getElementById(id);
+  });
+}
+
 /* ===== Structured data for Google (name, photo, social links) ===== */
 function structuredData(d) {
   const p = d.profile || {}, c = d.contact || {}, origin = 'https://inukshi.online/';
@@ -1098,15 +1107,16 @@ function render(d) {
       : `<div ${attrs} role="img" aria-label="${esc(label)} (video coming soon)">${inner}</div>`;
   };
 
+  const on = k => d.sections?.[k] !== false;   // admin “Sections on the site” switches
   const camp = d.campaign || {};
-  const showCamp = camp.show !== false && camp.brand;
+  const showCamp = on('campaign') && camp.show !== false && camp.brand;
   const reviews = (d.reviews?.screenshots || []).filter(Boolean);
-  const showReviews = d.reviews?.show && reviews.length;
-  const showPhotos = d.photography?.show !== false;
+  const showReviews = on('reviews') && d.reviews?.show && reviews.length;
+  const showPhotos = on('photos') && d.photography?.show !== false;
   const news = d.news || {};
   const isoDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !isNaN(Date.parse(v));
   const newsDate = v => isoDay(v) ? new Date(v + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : String(v || '');
-  const newsItems = news.show === false ? [] : (news.items || []).filter(n => n && String(n.title || '').trim())
+  const newsItems = !on('news') || news.show === false ? [] : (news.items || []).filter(n => n && String(n.title || '').trim())
     .map((n, i) => ({ n, i })).sort((a, b) => (isoDay(a.n.date) && isoDay(b.n.date) ? (a.n.date < b.n.date ? 1 : a.n.date > b.n.date ? -1 : 0) : 0) || a.i - b.i).map(x => x.n);
 
   const wa = waLink(c, p.firstName || '');
@@ -1151,7 +1161,7 @@ function render(d) {
 
 <div class="marquee" aria-hidden="true"><div class="track">${marquee}</div></div>
 
-<section id="about" class="sec">
+${on('about') ? `<section id="about" class="sec">
  <div class="wrap about">
   <div class="about-media" data-view="photos">
    ${igPhone(d)}
@@ -1174,9 +1184,9 @@ function render(d) {
    ${updatedNote(s.updated)}
   </div>
  </div>
-</section>
+</section>` : ''}
 
-<section id="services" class="sec bt bb">
+${on('services') ? `<section id="services" class="sec bt bb">
  <div class="wrap" style="display:flex;flex-direction:column;gap:56px">
   <div class="head"><div><span class="mono chip">02 — What I offer</span><h2 class="serif h2">Content that <em style="color:var(--c)">converts.</em></h2></div><p class="lede">${esc(d.services?.lede)}</p></div>
   <div class="cards">${(d.services?.items || []).map((it, i) => {
@@ -1187,18 +1197,18 @@ function render(d) {
   }).join('')}</div>
   <p class="serif closing">${esc(d.services?.closing)}</p>
  </div>
-</section>
+</section>` : ''}
 
-<section id="work" class="sec">
+${on('work') ? `<section id="work" class="sec">
  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
   <div class="head"><div><span class="mono chip">03 — Work</span><h2 class="serif h2">Work <em>highlights</em></h2></div>
    <div class="tabs" role="group" aria-label="Filter work by category">${cats.map((cat, i) => `<button type="button" class="mono" data-cat="${esc(cat)}" aria-pressed="${i === 0}">${esc(cat)} • ${pad(cat === 'All' ? work.length : work.filter(w => w.category === cat).length)}</button>`).join('')}</div>
   </div>
   <div class="reels" id="reels"></div>
  </div>
-</section>
+</section>` : ''}
 
-${caseStudies(d.caseStudies)}
+${on('casestudies') ? caseStudies(d.caseStudies) : ''}
 
 ${showCamp ? `
 <section id="campaign" class="sec bt bb">
@@ -1229,7 +1239,7 @@ ${showPhotos ? `
  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
   <div class="head"><div><span class="mono chip">05 — Shot on iPhone</span><h2 class="serif h2"><span class="hl" style="background:var(--e)">Photo</span>graphy</h2></div><p class="lede">${esc(d.photography?.intro)}</p></div>
   <div class="collage">${photos}</div>
-  ${products ? `<div style="display:flex;flex-direction:column;gap:18px;padding-top:32px;border-top:2px solid var(--ink)">
+  ${products && on('products') ? `<div style="display:flex;flex-direction:column;gap:18px;padding-top:32px;border-top:2px solid var(--ink)">
    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px">
     <h3 class="serif" style="margin:0;font-weight:700;font-size:44px;line-height:1">Product <em>portraits</em></h3>
     ${d.photography?.featuredClient ? `<span class="mono chip" style="background:var(--c)">Featured — ${esc(d.photography.featuredClient)}</span>` : ''}
@@ -1239,13 +1249,13 @@ ${showPhotos ? `
  </div>
 </section>` : ''}
 
-<section id="clients" class="sec">
+${on('clients') ? `<section id="clients" class="sec">
  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
   <div style="display:flex;flex-direction:column;gap:20px"><span class="mono chip">06 — Partnered with</span><h2 class="serif h2">Brands I’ve <em style="color:var(--a)">created for.</em></h2></div>
   <ul class="names serif">${(d.brands || []).map((b, i) => `<li style="color:${[P.a, P.c, P.e, P.d, P.b][i % 5]}">${esc(b.name)}</li>`).join('')}</ul>
   <div class="logos">${(d.brands || []).filter(b => safeUrl(b.logo)).map(b => `<div><img src="${esc(safeUrl(b.logo))}" alt="${esc(b.name)} logo"></div>`).join('')}</div>
  </div>
-</section>
+</section>` : ''}
 
 ${showReviews ? `
 <section id="love" class="sec bb">
@@ -1255,16 +1265,18 @@ ${showReviews ? `
  </div>
 </section>` : ''}
 
-<section id="contact" class="sec">${postcardHTML(c, PC)}
-</section>`;
+${on('contact') ? `<section id="contact" class="sec">${postcardHTML(c, PC)}
+</section>` : ''}`;
 
   initPostcard(PC);
   initStripAuto();
+  hideDeadLinks();
 
   // work grid + tabs
   const reelBox = document.getElementById('reels');
   const reelCycle = [P.a, P.c, P.e, P.b];
   const showCat = cat => {
+    if (!reelBox) return;
     const items = cat === 'All' ? work : work.filter(w => w.category === cat);
     reelBox.innerHTML = items.map((w, i) => `<figure>${reelTile(w, `${w.client} reel`, reelCycle[i % 4])}<figcaption style="display:flex;flex-direction:column;gap:2px"><span class="mono" style="font-size:11px">Client</span><span class="serif">${esc(w.client)}</span></figcaption></figure>`).join('');
     reelBox.querySelectorAll('.tile').forEach(t => t.insertAdjacentHTML('beforeend', '<span class="mono badge">Reel</span>'));
