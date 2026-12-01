@@ -763,6 +763,7 @@ function initAnalytics(rawId) {
     else if (href.startsWith('mailto:')) track('email_click', {});
     else if (href.includes('instagram.com')) track('instagram_link_click', {});
     else if (href.includes('tiktok.com')) track('tiktok_click', {});
+    else if (href.includes('linkedin.com')) track('linkedin_click', {});
     else if (el.classList.contains('stack')) track('photo_stack_tap', {});
   }, true);
 }
@@ -813,6 +814,7 @@ function structuredData(d) {
   const photo = abs((p.aboutPhotos || []).find(x => safeUrl(x)) || p.aboutPhoto || p.heroPhoto);
   const sameAs = [handle(c.instagram) && `https://www.instagram.com/${handle(c.instagram)}/`,
     handle(c.tiktok) && `https://www.tiktok.com/@${handle(c.tiktok)}`,
+    /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/(in|company)\//i.test(c.linkedin || '') && c.linkedin.trim(),
     /^https:\/\//.test(c.googleProfile || '') && c.googleProfile,
     handle(d.instagram?.threads) && `https://www.threads.net/@${handle(d.instagram.threads)}`].filter(Boolean);
   const data = { '@context': 'https://schema.org', '@type': 'Person', name: `${p.firstName || ''} ${p.lastName || ''}`.trim(), url: origin,
@@ -1076,13 +1078,18 @@ function render(d) {
   const showReviews = d.reviews?.show && reviews.length;
   const showPhotos = d.photography?.show !== false;
   const news = d.news || {};
-  const newsItems = news.show === false ? [] : (news.items || []).filter(n => n && String(n.title || '').trim());
+  const isoDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !isNaN(Date.parse(v));
+  const newsDate = v => isoDay(v) ? new Date(v + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : String(v || '');
+  const newsItems = news.show === false ? [] : (news.items || []).filter(n => n && String(n.title || '').trim())
+    .map((n, i) => ({ n, i })).sort((a, b) => (isoDay(a.n.date) && isoDay(b.n.date) ? (a.n.date < b.n.date ? 1 : a.n.date > b.n.date ? -1 : 0) : 0) || a.i - b.i).map(x => x.n);
 
   const wa = waLink(c, p.firstName || '');
+  const LI = /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/(in|company)\/[\w%.\-]+\/?(\?.*)?$/i.test(String(c.linkedin || '').trim()) ? String(c.linkedin).trim() : '';
   const contactLinks = [
     wa ? `<a class="pc-social mono" href="${esc(wa)}" target="_blank" rel="noopener">${WA_ICON.replace('width="28" height="28"', 'width="18" height="18"')}WhatsApp</a>` : '',
     handle(c.instagram) ? `<a class="pc-social mono" href="https://www.instagram.com/${encodeURIComponent(handle(c.instagram))}/" target="_blank" rel="noopener">${ICON.ig}Instagram — @${esc(handle(c.instagram))}</a>` : '',
     /^images\/uploads\/[\w.-]+\.pdf$/.test(c.mediaKit || '') ? `<a class="pc-social mono" id="mediaKit" href="${esc(c.mediaKit)}" target="_blank" rel="noopener" download>↓ Download media kit (PDF)</a>` : '',
+    LI ? `<a class="pc-social mono" href="${esc(LI)}" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.9 2.6 4.9 6V21h-4v-5c0-1.200 0-2.800-1.800-2.800s-2 1.300-2 2.700V21h-4z"/></svg>LinkedIn</a>` : '',
     /^https:\/\/(g\.page|maps\.app\.goo\.gl|www\.google\.com\/maps|goo\.gl\/maps|share\.google)\//.test(c.googleProfile || '') ? `<a class="pc-social mono" href="${esc(c.googleProfile)}" target="_blank" rel="noopener">★ Google reviews</a>` : '',
     handle(c.tiktok) ? `<a class="pc-social mono" href="https://www.tiktok.com/@${encodeURIComponent(handle(c.tiktok))}" target="_blank" rel="noopener">${ICON.tt}TikTok — @${esc(handle(c.tiktok))}</a>` : ''
   ].join('');
@@ -1181,7 +1188,7 @@ ${newsItems.length ? `
   <div class="head"><div><span class="mono chip">Latest</span><h2 class="serif h2">What’s <em>new</em></h2></div>${news.intro ? `<p class="lede">${esc(news.intro)}</p>` : ''}</div>
   <div class="news">${newsItems.map(n => {
     const img = safeUrl(n.image), link = safeUrl(n.link);
-    return `<article>${img ? `<div class="pic"><img src="${esc(img)}" alt="" loading="lazy"></div>` : ''}<div class="body">${n.date ? `<time class="mono">${esc(n.date)}</time>` : ''}<h3 class="serif">${esc(n.title)}</h3>${n.text ? `<p>${esc(n.text)}</p>` : ''}${link ? `<a class="mono more" href="${esc(link)}" target="_blank" rel="noopener">See more ↗</a>` : ''}</div></article>`;
+    return `<article>${img ? `<div class="pic"><img src="${esc(img)}" alt="" loading="lazy"></div>` : ''}<div class="body">${n.date ? `<time class="mono"${isoDay(n.date) ? ` datetime="${esc(n.date)}"` : ''}>${esc(newsDate(n.date))}</time>` : ''}<h3 class="serif">${esc(n.title)}</h3>${n.text ? `<p>${esc(n.text)}</p>` : ''}${link ? `<a class="mono more" href="${esc(link)}" target="_blank" rel="noopener">See more ↗</a>` : ''}</div></article>`;
   }).join('')}</div>
  </div>
 </section>` : ''}

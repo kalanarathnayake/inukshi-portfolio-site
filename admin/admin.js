@@ -42,6 +42,7 @@ const SECTIONS = [
       { key: 'email', type: 'email', label: 'Email' },
       { key: 'instagram', type: 'handle', label: 'Instagram username', hint: 'Without the @' },
       { key: 'tiktok', type: 'handle', label: 'TikTok username', hint: 'Without the @' },
+      { key: 'linkedin', type: 'url', label: 'LinkedIn profile link', hint: 'Your profile address, e.g. https://www.linkedin.com/in/your-name. Shows a LinkedIn button in the Contact section.' },
       { key: 'whatsapp', type: 'string', label: 'WhatsApp number', hint: 'With country code, e.g. 94771234567. Shows a floating WhatsApp button. Leave empty to hide it.' },
       { key: 'replyTime', type: 'string', label: 'Reply time on the postcard', hint: 'e.g. 1–2 days' },
       { key: 'emailjsService', type: 'string', label: 'EmailJS Service ID', hint: 'From emailjs.com → Email Services, looks like service_abc123. Fill all three EmailJS fields to send enquiries through EmailJS.' },
@@ -146,11 +147,11 @@ const SECTIONS = [
   { file: 'news', title: "What's new", fields: [
     { key: 'news', type: 'group', label: "What's new section", fields: [
       { key: 'show', type: 'bool', label: 'Show this section on the site' },
-      { key: 'intro', type: 'text', label: 'Short intro (optional)' },
-      { key: 'items', type: 'objects', label: 'Updates', itemLabel: 'Update', addLabel: 'Add update', hint: 'Newest first — use ↑ ↓ to reorder.', fields: [
-        { key: 'date', type: 'string', label: 'Date', hint: 'e.g. Dec 2026' },
-        { key: 'title', type: 'string', label: 'Title', hint: 'e.g. New collab with Jovees' },
-        { key: 'text', type: 'text', label: 'Short description' },
+      { key: 'intro', type: 'text', label: 'Short intro (optional)', max: 160 },
+      { key: 'items', type: 'objects', label: 'Updates', itemLabel: 'Update', addLabel: 'Add update', requireTitle: true, hint: 'The site shows the newest date first, so the order here doesn’t matter.', fields: [
+        { key: 'date', type: 'date', label: 'Date', hint: 'Pick the day it happened or will happen.' },
+        { key: 'title', type: 'string', label: 'Title', hint: 'e.g. New collab with Jovees (required)', max: 80 },
+        { key: 'text', type: 'text', label: 'Short description', max: 300 },
         { key: 'image', type: 'image', label: 'Photo (optional)' },
         { key: 'link', type: 'url', label: 'Link (optional)', hint: 'e.g. the reel on Instagram' }
       ]}
@@ -407,10 +408,15 @@ function field(def, obj) {
       return el('fieldset', {}, el('legend', { text: def.label }), def.fields.map(f => field(f, obj[def.key])));
     }
     case 'string': case 'url': case 'email': case 'handle': case 'color': {
-      const input = el('input', { type: def.type === 'email' ? 'email' : def.type === 'url' ? 'url' : 'text', value: obj[def.key] ?? '', spellcheck: def.type === 'string',
+      const input = el('input', { type: def.type === 'email' ? 'email' : def.type === 'url' ? 'url' : 'text', value: obj[def.key] ?? '', spellcheck: def.type === 'string', maxLength: def.max || '',
         placeholder: def.type === 'url' ? 'https://www.instagram.com/reel/…' : def.type === 'color' ? '#e31e24' : '',
         oninput: e => set(def.type === 'handle' ? e.target.value.trim().replace(/^@/, '') : e.target.value) });
       return el('label', {}, def.label, hint, input);
+    }
+    case 'date': {
+      const input = el('input', { type: 'date', value: /^\d{4}-\d{2}-\d{2}$/.test(obj[def.key] || '') ? obj[def.key] : '', min: '2020-01-01', max: '2100-12-31', oninput: e => set(e.target.value) });
+      const clear = el('button', { type: 'button', className: 'link', text: 'Clear', onclick: () => { input.value = ''; set(''); } });
+      return el('label', {}, def.label, hint, el('span', { style: 'display:flex;gap:8px;align-items:center' }, input, clear));
     }
     case 'month':
       return el('label', {}, def.label, hint, el('input', { type: 'month', value: obj[def.key] ?? '', oninput: e => set(e.target.value) }));
@@ -692,7 +698,13 @@ function validate(sectionFile) {
       const v = obj?.[d.key];
       const name = where ? `${where} → ${d.label}` : d.label;
       if (d.type === 'group') walk(d.fields, v, name);
-      else if (d.type === 'objects') (v || []).forEach((it, i) => walk(d.fields, it, `${d.itemLabel || 'Item'} ${i + 1}`));
+      else if (d.type === 'objects') (v || []).forEach((it, i) => {
+        const label = `${d.itemLabel || 'Item'} ${i + 1}`;
+        if (d.requireTitle && !String(it?.title || '').trim() && Object.values(it || {}).some(x => String(x || '').trim())) problems.push(`${label}: add a title (or remove the update)`);
+        walk(d.fields, it, label);
+      });
+      else if (typeof v === 'string' && d.max && v.length > d.max) problems.push(`${name}: keep it under ${d.max} characters (now ${v.length})`);
+      else if (d.type === 'date' && v && (!/^\d{4}-\d{2}-\d{2}$/.test(v) || isNaN(Date.parse(v)))) problems.push(`${name}: pick a date from the calendar`);
       else if (d.type === 'month' && v && !/^\d{4}-\d{2}$/.test(v)) problems.push(`${name}: pick a month`);
       else if (d.key === 'emailjsService' && v && !/^service_\w+$/.test(v.trim())) problems.push(`${name}: should look like service_abc123`);
       else if (d.key === 'emailjsTemplate' && v && !/^template_\w+$/.test(v.trim())) problems.push(`${name}: should look like template_abc123`);
