@@ -259,6 +259,12 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 #contact h2{margin:0;font-weight:700;font-size:clamp(72px,13vw,196px);line-height:.84;letter-spacing:-.045em}
 .contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px)}
+/* cookie consent (only shown when analytics is configured) */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;border-radius:20px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:6px 6px 0 var(--sh)}
+.consent p{margin:0;flex:1 1 260px;font-size:14px;line-height:1.5}
+.consent div{display:flex;gap:8px}
+.consent button{min-height:40px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.cookie-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px}
 
 @media (max-width:860px){
@@ -301,7 +307,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </nav>
 </header>
 <main id="app"></main>
-<footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span></div></footer>
+<footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span><button type="button" class="mono cookie-link" id="cookieLink" hidden>Cookie settings</button></div></footer>
 
 <script>
 const PALETTES = {
@@ -469,6 +475,64 @@ function initCardStack() {
     if (Math.abs(dx) > 40) { e.preventDefault(); next(); }
   });
   layout();
+}
+
+/* ===== Google Analytics (GA4) — loads only after the visitor accepts ===== */
+const CONSENT_KEY = 'analytics-consent';
+const getConsent = () => { try { return localStorage.getItem(CONSENT_KEY); } catch { return null; } };
+const setConsent = v => { try { localStorage.setItem(CONSENT_KEY, v); } catch {} };
+const track = (name, params = {}) => { if (window.gtag) window.gtag('event', name, params); };
+
+function loadGA(id) {
+  if (window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', id);
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+  document.head.append(s);
+}
+
+function initAnalytics(rawId) {
+  const id = String(rawId || '').trim().toUpperCase();
+  if (!/^G-[A-Z0-9]{6,14}$/.test(id)) return;            // not configured → no banner, no tracking
+  const link = document.getElementById('cookieLink');
+  const banner = () => {
+    if (document.querySelector('.consent')) return;
+    const box = document.createElement('div');
+    box.className = 'consent';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie consent');
+    box.innerHTML = '<p>This site uses cookies (Google Analytics) to count visits and see which work people enjoy. No ads, no selling data.</p>'
+      + '<div><button type="button" class="mono light" data-c="no">Decline</button><button type="button" class="mono dark" data-c="yes">Accept</button></div>';
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button[data-c]'); if (!b) return;
+      setConsent(b.dataset.c); box.remove();
+      if (b.dataset.c === 'yes') loadGA(id);
+      else if (window.gtag) location.reload();          // turn tracking off for this visit too
+    });
+    document.body.append(box);
+  };
+  if (link) { link.hidden = false; link.onclick = banner; }
+  const c = getConsent();
+  if (c === 'yes') loadGA(id); else if (c !== 'no') banner();
+
+  // what people click (only sent when the visitor accepted)
+  if (window.__tracking) return; window.__tracking = true;
+  document.addEventListener('click', e => {
+    const el = e.target.closest('a,button'); if (!el) return;
+    const href = el.getAttribute('href') || '';
+    if (el.classList.contains('ig-tab')) track('instagram_tab', { state: el.getAttribute('aria-pressed') === 'true' ? 'open' : 'close' });
+    else if (el.closest('.view-phone')) track('instagram_phone_click', { item: el.textContent.trim().slice(0, 40) || 'profile' });
+    else if (el.matches('#reels a.tile')) track('reel_click', { client: el.closest('figure')?.querySelector('figcaption .serif')?.textContent || '' });
+    else if (el.matches('.camp-reels a.tile')) track('campaign_reel_click', {});
+    else if (href.startsWith('mailto:')) track('email_click', {});
+    else if (href.includes('instagram.com')) track('instagram_link_click', {});
+    else if (href.includes('tiktok.com')) track('tiktok_click', {});
+    else if (el.classList.contains('stack')) track('photo_stack_tap', {});
+  }, true);
 }
 
 /* ===== Reel preview clips: autoplay (muted) only while visible ===== */
@@ -688,6 +752,7 @@ ${showReviews ? `
   initCardStack();
   initMediaSwitch();
   initReelClips();
+  initAnalytics(d.site?.gaId);
 }
 
 // mobile menu

@@ -43,7 +43,8 @@ const SECTIONS = [
     ]},
     { key: 'site', type: 'group', label: 'Look', fields: [
       { key: 'palette', type: 'select', label: 'Colour theme', options: ['latte', 'stone', 'olive', 'blush', 'sage', 'ocean', 'terracotta', 'lavender', 'pop', 'tropical', 'candy', 'sunset'] },
-      { key: 'title', type: 'string', label: 'Browser tab title' }
+      { key: 'title', type: 'string', label: 'Browser tab title' },
+      { key: 'gaId', type: 'string', label: 'Google Analytics ID', hint: 'Looks like G-XXXXXXXXXX. Leave empty to turn analytics (and the cookie banner) off.' }
     ]}
   ]},
   { file: 'services', title: 'Services', fields: [
