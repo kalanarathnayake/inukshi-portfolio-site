@@ -53,6 +53,7 @@ window.ADMIN_SCHEMA = {
         { label: 'About you', fields: [
           { path: 'profile.firstName', type: 'text', label: 'First name', max: 30, required: true },
           { path: 'profile.lastName', type: 'text', label: 'Last name', max: 30 },
+          { path: 'site.logo', type: 'image', kind: 'logo', label: 'Round logo in the top bar', aspect: ['1/1'], hint: 'The small round picture next to your name at the top of every page. A square image works best. Remove it to use the default logo.' },
           { path: 'profile.headerName', type: 'text', label: 'Name in the top bar', max: 24, hint: 'The name next to your logo at the top of every page. Leave empty to use your first name.' },
           { path: 'profile.heroLabel', type: 'text', label: 'Small label above your name', max: 60, hint: 'e.g. Freelance content creator • Sri Lanka' },
           { path: 'profile.intro', type: 'textarea', label: 'Short intro', max: 300, required: true },
@@ -124,7 +125,7 @@ window.ADMIN_SCHEMA = {
               { path: 'category', type: 'text', label: 'Category', max: 30, hint: 'e.g. Fashion — used for the filter buttons' },
               { path: 'link', type: 'url', label: 'Instagram / TikTok link' },
               { path: 'thumbnail', type: 'image', label: 'Cover image', aspect: ['9/16', '1/1', '16/9'] },
-              { path: 'video', type: 'file', accept: 'video/mp4', maxMB: 5, label: 'Preview clip (optional)', hint: 'A short 5–15 second MP4. Keep it under 5 MB so the site stays fast.' },
+              { path: 'video', type: 'file', accept: 'video/mp4', maxMB: 7, label: 'Preview clip (optional)', hint: 'A short 5–15 second MP4. Keep it under 7 MB so the site stays fast.' },
             ] },
         ]},
       ],

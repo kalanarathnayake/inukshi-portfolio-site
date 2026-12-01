@@ -1143,6 +1143,7 @@ function render(d) {
   const P = pal, p = d.profile || {}, s = d.stats || {}, c = d.contact || {};
   const cycle = [P.a, P.c, P.e, P.b, P.cream];
   document.title = d.site?.title || `${p.firstName} ${p.lastName}`;
+  { const li = document.querySelector('.logo-img'); if (li) li.src = PREVIEW_IMG[d.site?.logo] || safeUrl(d.site?.logo) || 'icon-192.png'; }
   document.getElementById('logo').textContent = String(p.headerName || '').trim() || p.firstName || '';
   document.getElementById('footName').innerHTML = `${esc(p.firstName)}<span style="color:var(--a);font-style:normal">.</span>`;
   document.getElementById('footNote').textContent = `Content creator — Sri Lanka — © ${new Date().getFullYear()}`;
