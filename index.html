@@ -32,7 +32,10 @@ img{display:block;max-width:100%}
 .tile{border:2px solid var(--ink);border-radius:22px;overflow:hidden;position:relative;transition:transform 600ms cubic-bezier(.34,1.56,.64,1)}
 a.tile,.tile.lift{display:block}
 .tile:hover{transform:translateY(-6px) rotate(-1deg)}
-.tile>img{width:100%;height:100%;object-fit:cover}
+.tile>img,.tile>video{width:100%;height:100%;object-fit:cover;display:block}
+.tile .play{transition:opacity 300ms ease,transform 300ms ease}
+.tile.playing .play{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+.tile.playing:hover .play,.tile.playing:focus-visible .play{opacity:1;transform:translate(-50%,-50%)}
 .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%}
 .ph .mono{font-size:11px}
 .corner{position:absolute;left:14px;bottom:12px;font-size:11px}
@@ -468,6 +471,26 @@ function initCardStack() {
   layout();
 }
 
+/* ===== Reel preview clips: autoplay (muted) only while visible ===== */
+let clipObserver;
+function initReelClips() {
+  const clips = document.querySelectorAll('video[data-clip]:not([data-watched])');
+  if (!clips.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (reduce || saveData || !('IntersectionObserver' in window)) return; // keep the poster image only
+  clipObserver = clipObserver || new IntersectionObserver(entries => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      const tile = v.closest('.tile');
+      if (isIntersecting) {
+        if (!v.src) v.src = v.dataset.clip;           // load only when first seen
+        const p = v.play(); if (p) p.then(() => tile && tile.classList.add('playing')).catch(() => {});
+      } else { v.pause(); tile && tile.classList.remove('playing'); }
+    });
+  }, { threshold: 0.5 });
+  clips.forEach(v => { v.dataset.watched = '1'; clipObserver.observe(v); });
+}
+
 function render(d) {
   const pal = PALETTES[d.site?.palette] || PALETTES.latte;
   const root = document.documentElement.style;
@@ -502,7 +525,12 @@ function render(d) {
   const reelTile = (r, label, bg, cls = '') => {
     const url = safeUrl(r.link);
     const thumb = safeUrl(r.thumbnail);
-    const inner = (thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : '') +
+    // optional short preview clip (uploaded to the site) — plays muted while on screen
+    const clip = /^images\/[\w./-]+\.(mp4|webm)$/i.test(r.video || '') ? r.video : '';
+    const media = clip
+      ? `<video muted loop playsinline preload="none" data-clip="${esc(clip)}"${thumb ? ` poster="${esc(thumb)}"` : ''} aria-hidden="true"></video>`
+      : (thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : '');
+    const inner = media +
       `<span class="play">${ICON.play}</span>`;
     const attrs = `class="tile ${cls}" style="background:${bg}"`;
     return url
@@ -647,6 +675,7 @@ ${showReviews ? `
     const items = cat === 'All' ? work : work.filter(w => w.category === cat);
     reelBox.innerHTML = items.map((w, i) => `<figure>${reelTile(w, `${w.client} reel`, reelCycle[i % 4])}<figcaption style="display:flex;flex-direction:column;gap:2px"><span class="mono" style="font-size:11px">Client</span><span class="serif">${esc(w.client)}</span></figcaption></figure>`).join('');
     reelBox.querySelectorAll('.tile').forEach(t => t.insertAdjacentHTML('beforeend', '<span class="mono badge">Reel</span>'));
+    initReelClips();
     document.querySelectorAll('.tabs button').forEach(b => {
       const on = b.dataset.cat === cat;
       b.setAttribute('aria-pressed', on);
@@ -658,6 +687,7 @@ ${showReviews ? `
   showCat('All');
   initCardStack();
   initMediaSwitch();
+  initReelClips();
 }
 
 // mobile menu

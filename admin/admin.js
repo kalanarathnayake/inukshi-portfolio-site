@@ -62,7 +62,8 @@ const SECTIONS = [
       { key: 'client', type: 'string', label: 'Brand' },
       { key: 'category', type: 'string', label: 'Category', hint: 'e.g. Fashion, Food, Travel' },
       { key: 'link', type: 'url', label: 'Reel link', hint: 'Paste the Instagram or TikTok link' },
-      { key: 'thumbnail', type: 'image', label: 'Cover image', hint: 'A screenshot of the reel' }
+      { key: 'thumbnail', type: 'image', label: 'Cover image', hint: 'A screenshot of the reel' },
+      { key: 'video', type: 'video', label: 'Preview clip (optional)', hint: 'A short 5–10 second MP4 of the reel. Plays silently on a loop when visitors scroll to Work. Under 25 MB.' }
     ]}
   ]},
   { file: 'campaign', title: 'Featured campaign', fields: [
@@ -75,7 +76,8 @@ const SECTIONS = [
       { key: 'reels', type: 'objects', label: 'Reels', itemLabel: 'Reel', addLabel: 'Add reel', fields: [
         { key: 'label', type: 'string', label: 'Name' },
         { key: 'link', type: 'url', label: 'Reel link', hint: 'Paste the Instagram or TikTok link' },
-        { key: 'thumbnail', type: 'image', label: 'Cover image' }
+        { key: 'thumbnail', type: 'image', label: 'Cover image' },
+        { key: 'video', type: 'video', label: 'Preview clip (optional)', hint: 'Short MP4, plays silently on a loop. Under 25 MB.' }
       ]},
       { key: 'brandColor', type: 'color', label: 'Brand name colour' }
     ]}
