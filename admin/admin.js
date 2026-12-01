@@ -48,7 +48,6 @@ const SECTIONS = [
       { key: 'emailjsService', type: 'string', label: 'EmailJS Service ID', hint: 'From emailjs.com → Email Services, looks like service_abc123. Fill all three EmailJS fields to send enquiries through EmailJS.' },
       { key: 'emailjsTemplate', type: 'string', label: 'EmailJS Template ID', hint: 'From emailjs.com → Email Templates, looks like template_abc123.' },
       { key: 'emailjsKey', type: 'string', label: 'EmailJS Public Key', hint: 'From emailjs.com → Account → API keys.' },
-      { key: 'formKey', type: 'string', label: 'Old form key (Web3Forms, optional)', hint: 'Get a free key at web3forms.com using the email that should receive enquiries, then paste it here. Leave empty to hide the form.' },
       { key: 'googleProfile', type: 'url', label: 'Google Business Profile link', hint: 'Your profile’s share link (https://g.page/… or https://maps.app.goo.gl/…). Shows a “Google reviews” button.' },
       { key: 'mediaKit', type: 'pdf', label: 'Media kit (PDF)', hint: 'Shows a “Download media kit” button in the Contact section. Leave empty to hide it. Max 10 MB.' },
       { key: 'whatsappMessage', type: 'text', label: 'WhatsApp first message (optional)', hint: 'Text that is pre-filled when someone taps the button.' }
@@ -708,7 +707,6 @@ function validate(sectionFile) {
       else if (d.type === 'month' && v && !/^\d{4}-\d{2}$/.test(v)) problems.push(`${name}: pick a month`);
       else if (d.key === 'emailjsService' && v && !/^service_\w+$/.test(v.trim())) problems.push(`${name}: should look like service_abc123`);
       else if (d.key === 'emailjsTemplate' && v && !/^template_\w+$/.test(v.trim())) problems.push(`${name}: should look like template_abc123`);
-      else if (d.key === 'formKey' && v && !/^[0-9a-f-]{36}$/i.test(v.trim())) problems.push(`${name}: that doesn’t look like a Web3Forms key`);
       else if (d.type === 'url' && v && !/^https:\/\//i.test(v.trim())) problems.push(`${name}: links must start with https://`);
       else if (d.type === 'email' && v && !EMAIL.test(v.trim())) problems.push(`${name}: that doesn’t look like an email address`);
       else if (d.type === 'color' && v && !HEX.test(v.trim())) problems.push(`${name}: use a colour code like #e31e24`);

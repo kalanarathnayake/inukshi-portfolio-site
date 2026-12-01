@@ -952,16 +952,6 @@ function initPostcard(o) {
       if (!r.ok) throw new Error('send failed');
       return;
     }
-    if (o.formKey) {
-      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: o.formKey, subject: `New collab postcard from ${data.name}`, from_name: 'inukshi.online',
-          // order = order in the email: who first, then the message
-          name: data.name, email: data.email, brand: data.brand || '-', budget: data.budget || '-', message: data.message || '-',
-          stamp_chosen: data.stamp ? new URL(data.stamp, location.href).href : '-' }) });
-      const out = await r.json().catch(() => ({}));
-      if (!r.ok || out.success === false) throw new Error('send failed');
-      return;
-    }
     viaEmailApp = true;
     const body = `Dear ${o.first},\n\n${data.message}\n\n— ${data.name}\n${data.email}${data.brand ? '\nBrand: ' + data.brand : ''}${data.budget ? '\nBudget: ' + data.budget : ''}`;
     location.href = `mailto:${o.email}?subject=${encodeURIComponent('Collab enquiry from ' + data.name)}&body=${encodeURIComponent(body)}`;
@@ -1098,7 +1088,7 @@ function render(d) {
     stamps: ['icon-512.png'],
     ejs: (/^service_\w+$/.test(c.emailjsService || '') && /^template_\w+$/.test(c.emailjsTemplate || '') && /^[\w-]{10,}$/.test(c.emailjsKey || ''))
       ? { service: c.emailjsService, template: c.emailjsTemplate, key: c.emailjsKey } : null,
-    formKey: /^[0-9a-f-]{36}$/i.test(c.formKey || '') ? c.formKey : '', num: showReviews ? '08' : '07' };
+    num: showReviews ? '08' : '07' };
 
   const heroVideo = /\.(mp4|webm)$/i.test(p.heroVideo || '') ? safeUrl(p.heroVideo) : '';
   const heroTint = { light: .35, medium: .55, strong: .75 }[p.heroVideoOverlay] ?? .55;
