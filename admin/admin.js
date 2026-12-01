@@ -78,8 +78,7 @@ const SECTIONS = [
       { key: 'items', type: 'objects', label: 'Services', itemLabel: 'Service', addLabel: 'Add service', fields: [
         { key: 'title', type: 'string', label: 'Title', max: 40 },
         { key: 'body', type: 'text', label: 'Description', max: 140 },
-        { key: 'image', type: 'image', label: 'Photo (optional)', hint: 'Fills the whole card with the text on top. A portrait photo (4:5) works best.' },
-        { key: 'tag', type: 'string', label: 'Small label on the photo (optional)', hint: 'e.g. Fashion. Leave empty to show the card number (01, 02…).', max: 20 }
+        { key: 'image', type: 'image', label: 'Photo (optional)', hint: 'Shown softly behind the title on the card front. A portrait photo (about 3:4) works best.' },
       ]},
       { key: 'closing', type: 'text', label: 'Closing line' }
     ]}
