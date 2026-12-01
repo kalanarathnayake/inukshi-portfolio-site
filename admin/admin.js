@@ -407,7 +407,7 @@ function field(def, obj) {
       return el('fieldset', {}, el('legend', { text: def.label }), def.fields.map(f => field(f, obj[def.key])));
     }
     case 'string': case 'url': case 'email': case 'handle': case 'color': {
-      const input = el('input', { type: def.type === 'email' ? 'email' : def.type === 'url' ? 'url' : 'text', value: obj[def.key] ?? '', spellcheck: def.type === 'string', maxLength: def.max || '',
+      const input = el('input', { type: def.type === 'email' ? 'email' : def.type === 'url' ? 'url' : 'text', value: obj[def.key] ?? '', spellcheck: def.type === 'string', maxLength: def.max,
         placeholder: def.type === 'url' ? 'https://www.instagram.com/reel/…' : def.type === 'color' ? '#e31e24' : '',
         oninput: e => set(def.type === 'handle' ? e.target.value.trim().replace(/^@/, '') : e.target.value) });
       return el('label', {}, def.label, hint, input);
