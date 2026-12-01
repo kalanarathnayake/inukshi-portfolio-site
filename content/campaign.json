@@ -1,6 +1,6 @@
 {
   "campaign": {
-    "show": true,
+    "show": false,
     "brand": "Fashion Bug",
     "brandColor": "#e31e24",
     "headingEnd": "influencer collaboration",
