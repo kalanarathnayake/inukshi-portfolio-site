@@ -363,14 +363,6 @@
   "news": {
     "show": false,
     "intro": "Fashion bug Coming soon",
-    "items": [
-      {
-        "date": "December 5th",
-        "title": "Fashion Bug",
-        "text": "",
-        "image": "",
-        "link": ""
-      }
-    ]
+    "items": []
   }
 }
