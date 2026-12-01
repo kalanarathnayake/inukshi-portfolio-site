@@ -153,3 +153,32 @@ content:
         fields:
           - { name: show, label: "Show this section on the site", type: boolean }
           - { name: screenshots, label: "Review screenshots", type: image, list: true }
+
+  - name: instagram
+    label: "8. Instagram preview"
+    type: file
+    path: content/instagram.json
+    format: json
+    fields:
+      - name: instagram
+        label: "Instagram preview (About section)"
+        type: object
+        fields:
+          - { name: handle, label: "Instagram username", type: string, description: "Without the @" }
+          - { name: name, label: "Name on the profile", type: string }
+          - { name: posts, label: "Posts", type: string }
+          - { name: followers, label: "Followers", type: string }
+          - { name: following, label: "Following", type: string }
+          - { name: bio, label: "Bio", type: text }
+          - { name: mentions, label: "Mentions in the bio", type: string, list: true }
+          - { name: location, label: "Location", type: string }
+          - { name: link, label: "Link in bio", type: string }
+          - { name: avatar, label: "Profile picture", type: image }
+          - name: highlights
+            label: "Story highlights"
+            type: object
+            list: true
+            fields:
+              - { name: label, label: "Label", type: string }
+              - { name: image, label: "Cover", type: image }
+          - { name: grid, label: "Recent posts", type: image, list: true }

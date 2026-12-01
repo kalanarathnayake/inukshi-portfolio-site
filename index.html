@@ -96,6 +96,81 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 .stack-count{position:absolute;left:24px;bottom:0;z-index:6;display:inline-flex;align-items:center;gap:8px;
   padding:7px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);font-size:11px;pointer-events:none}
 .about-pic .sticker{z-index:6;pointer-events:none}
+/* ===== About: Instagram folder tab (photos <-> phone) ===== */
+.about-media{flex:0 0 600px;max-width:100%;position:relative;height:600px}
+.about-media .about-pic{position:absolute;left:40px;top:80px;width:300px;max-width:none;padding:0;z-index:2;
+  transition:transform 650ms cubic-bezier(.34,1.3,.64,1),opacity 400ms ease}
+.view-photos{position:relative}
+.view-photos .stack-count{bottom:-26px;left:0}
+.view-phone{position:absolute;left:130px;top:24px;width:250px;aspect-ratio:9/19;z-index:1;
+  transform:translateX(0) rotate(-4deg) scale(.92);transition:transform 550ms cubic-bezier(.4,0,.2,1)}
+.about-media[data-view="phone"] .about-pic{transform:translateX(-60px) rotate(-6deg) scale(.94)}
+.about-media[data-view="phone"] .view-phone{transform:translateX(150px) rotate(3deg);transition:transform 750ms cubic-bezier(.34,1.3,.64,1)}
+.ig-tab{position:absolute;left:396px;top:170px;z-index:3;transform:rotate(90deg);transform-origin:left top;
+  display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;white-space:nowrap;cursor:pointer;
+  border:2px solid var(--ink);border-bottom:0;border-radius:16px 16px 0 0;background:var(--a);color:var(--ink);
+  transition:left 650ms cubic-bezier(.34,1.3,.64,1),background-color 300ms ease,color 300ms ease}
+.ig-tab:hover{background:var(--c)}
+.ig-tab:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.about-media[data-view="phone"] .ig-tab{left:562px;z-index:0;background:var(--ink);color:var(--cream)}
+/* closed: tab sits on top of the pack, overlapping the tilted card edge (354–365px) a little. open: a dark "tongue" tucks under the phone so no gap shows */
+.about-media[data-view="phone"] .ig-tab::before{content:"";position:absolute;left:-2px;right:-2px;top:100%;height:44px;background:var(--ink);pointer-events:none}
+@media (max-width:760px){.about-media[data-view="phone"] .ig-tab::before{display:none}}
+.ig-tab svg{transform:rotate(-90deg)}
+.phone{position:relative;height:100%;border-radius:44px;background:var(--ink);padding:10px;box-shadow:-12px 12px 0 var(--sh)}
+.about-media[data-view="phone"] .phone{animation:phone-float 5s ease-in-out 900ms infinite}
+@keyframes phone-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(-1deg)}}
+.phone::before{content:"";position:absolute;top:16px;left:50%;width:34%;height:20px;border-radius:999px;background:var(--ink);transform:translateX(-50%);z-index:3}
+/* phone screen: dark profile view (own colours, independent of the site palette) */
+.screen{--ig-bg:#0c0f14;--ig-fg:#f5f5f5;--ig-mute:#a8adb7;--ig-link:#9db8ff;--ig-chip:#262a31;--ig-blue:#0095f6;
+  height:100%;border-radius:34px;background:var(--ig-bg);color:var(--ig-fg);overflow:hidden;display:flex;flex-direction:column;gap:9px;
+  padding:12px 12px 0;font-family:-apple-system,BlinkMacSystemFont,'Geist',sans-serif;font-size:9.5px;line-height:1.3;letter-spacing:0}
+.screen>*:not(.ig-grid){flex-shrink:0}
+.ig-status{display:flex;justify-content:space-between;align-items:center;padding:0 10px 0 14px;font-size:10px;font-weight:600}
+.ig-status i{display:block;width:18px;height:9px;border:1.2px solid var(--ig-fg);border-radius:3px;position:relative}
+.ig-status i::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:var(--ig-fg);border-radius:1px}
+.ig-top{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;font-weight:700}
+.ig-top span{display:inline-flex;align-items:center;gap:3px}
+.ig-head{display:flex;align-items:center;gap:12px}
+.ig-avatar{flex:0 0 auto;width:62px;height:62px;border-radius:999px;padding:2.5px;border:2px solid #3a3f48}
+.ig-avatar img,.ig-avatar span{width:100%;height:100%;border-radius:999px;object-fit:cover;object-position:50% 20%;display:flex;align-items:center;justify-content:center;background:var(--ig-chip);font-weight:700}
+.ig-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ig-name{font-size:10px;font-weight:600;letter-spacing:.32em}
+.ig-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px}
+.ig-stats b{display:block;font-size:11.5px;font-weight:700}
+.ig-stats span{font-size:8.5px}
+.ig-bio{display:flex;flex-direction:column;gap:1px}
+.ig-bio em{font-style:italic}
+.ig-bio .lk{color:var(--ig-link);text-decoration:none}
+.ig-bio svg{vertical-align:-1px;margin-right:3px}
+.ig-btns{display:grid;grid-template-columns:1fr 1fr 26px;gap:5px}
+.ig-btns a{display:flex;align-items:center;justify-content:center;min-height:26px;border-radius:7px;background:var(--ig-chip);color:var(--ig-fg);font-weight:600;font-size:10px;text-decoration:none}
+.ig-btns a.follow{background:var(--ig-blue)}
+.ig-hl{display:flex;gap:9px;overflow:hidden;margin-right:-12px}
+.ig-hl div{flex:0 0 auto;width:46px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:7.5px;line-height:1.2;white-space:nowrap}
+.ig-hl span{display:block;max-width:52px;overflow:hidden;text-overflow:ellipsis;color:var(--ig-fg)}
+.ig-hl img,.ig-hl i{display:block;width:40px;height:40px;border-radius:999px;object-fit:cover;border:2px solid var(--ig-bg);box-shadow:0 0 0 1.5px #3a3f48;background:var(--ig-chip)}
+.ig-tabs{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;margin:2px -12px 0;border-bottom:1px solid #22262d}
+.ig-tabs span{padding:6px 0;color:var(--ig-mute);display:flex}
+.ig-tabs span:first-child{color:var(--ig-fg);box-shadow:inset 0 -1.5px 0 var(--ig-fg);padding-left:12px;padding-right:12px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5px;margin:-8px -12px 0;flex:1 1 auto;align-content:start;overflow:hidden}
+.ig-grid .post{aspect-ratio:3/4;background:var(--ig-chip);overflow:hidden;opacity:0;transform:scale(.85);transition:opacity 400ms ease,transform 500ms cubic-bezier(.34,1.56,.64,1)}
+.ig-grid .post img{width:100%;height:100%;object-fit:cover;display:block}
+.about-media[data-view="phone"] .ig-grid .post{opacity:1;transform:none;transition-delay:calc(350ms + var(--i) * 45ms)}
+@media (max-width:760px){
+  .about-media{height:auto;padding:24px 0 84px;flex-basis:100%}
+  .about-media .about-pic{position:relative;left:auto;top:auto;width:100%;max-width:340px;margin:0 auto}
+  .view-phone{left:50%;top:0;width:min(68%,240px);opacity:0;visibility:hidden;z-index:3;
+    transform:translateX(-50%) translateY(50px) rotate(6deg) scale(.9);transition:transform 450ms ease,opacity 300ms ease,visibility 0s linear 450ms}
+  .about-media[data-view="phone"] .about-pic{transform:translateX(-30px) rotate(-8deg) scale(.9);opacity:.15}
+  .about-media[data-view="phone"] .view-phone{transform:translateX(-50%);opacity:1;visibility:visible;transition:transform 700ms cubic-bezier(.34,1.3,.64,1),opacity 300ms ease,visibility 0s}
+  .ig-tab,.about-media[data-view="phone"] .ig-tab{left:50%;z-index:3;top:auto;bottom:0;transform:translateX(-50%);border-radius:999px;border-bottom:2px solid var(--ink);box-shadow:4px 4px 0 var(--sh)}
+  .ig-tab svg{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .about-pic,.view-phone,.ig-tab,.ig-grid .post{transition:opacity 200ms ease!important}
+  .about-media[data-view="phone"] .phone{animation:none}
+}
 @media (prefers-reduced-motion:reduce){
   .stack-card,.stack-card.leaving{transition:opacity 200ms ease!important}
   .stack-card.leaving{transform:rotate(-2deg)!important;opacity:0}
@@ -257,6 +332,72 @@ function tile(src, label, bg, extraClass = '', style = '') {
 /* ===== About photo card stack =====
    cardStack(photos, name) -> HTML string (used inside render())
    initCardStack()         -> call once after the HTML is in the page */
+/* ===== About: Instagram phone preview + folder tab ===== */
+function igPhone(d) {
+  const ig = d.instagram || {}, p = d.profile || {}, s = d.stats || {};
+  const user = handle(ig.handle) || handle(d.contact?.instagram);
+  const igUrl = h => `https://www.instagram.com/${encodeURIComponent(handle(h))}/`;
+  const url = user ? igUrl(user) : '';
+  const stat = (v, l) => String(v || '').trim() ? `<div><b>${esc(v)}</b><span>${l}</span></div>` : '';
+  const grid = (ig.grid || []).map(safeUrl).filter(Boolean);
+  const avatar = safeUrl(ig.avatar) || grid[0] || (p.aboutPhotos || []).map(safeUrl).find(Boolean) || safeUrl(p.aboutPhoto);
+  const name = ig.name || `${p.firstName || ''}`.toUpperCase();
+  const posts = grid.length ? grid : Array(6).fill('');
+  // a plain domain/path like "linktr.ee/name" → https link; anything else is shown as text only
+  const linkText = String(ig.link || '').trim().replace(/^https?:\/\//i, '');
+  const linkHref = /^[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(linkText) ? `https://${linkText}` : '';
+  const a = (href, inner, attrs = '') => href
+    ? `<a href="${esc(href)}" target="_blank" rel="noopener" tabindex="-1" ${attrs}>${inner}</a>`
+    : `<a tabindex="-1" aria-disabled="true" ${attrs}>${inner}</a>`;
+  const I = (path, sz = 14) => `<svg aria-hidden="true" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+  const PIN = '<svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="#ff4d4d"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  const LINK = '<svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="2.4" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+  const hl = (ig.highlights || []).map(h => typeof h === 'string' ? { label: h } : (h || {})).filter(h => h.label || h.image);
+  return `
+  <div class="view-phone" aria-hidden="true">
+   <div class="phone"><div class="screen">
+    <div class="ig-status"><span>9:41</span><i></i></div>
+    <div class="ig-top"><span>${esc(user || 'your_handle')} ${I('<path d="m6 9 6 6 6-6"/>', 10)}</span>${I('<path d="M4 7h16M4 12h16M4 17h16"/>')}</div>
+    <div class="ig-head">
+     <div class="ig-avatar">${avatar ? `<img src="${esc(avatar)}" alt="" loading="lazy">` : `<span>${esc((name || '?')[0])}</span>`}</div>
+     <div class="ig-meta">
+      <span class="ig-name">${esc(name)}</span>
+      <div class="ig-stats">${stat(ig.posts, 'posts')}${stat(ig.followers || s.instagramFollowers, 'followers')}${stat(ig.following, 'following')}</div>
+     </div>
+    </div>
+    <div class="ig-bio">
+     ${ig.bio ? `<em>${esc(ig.bio)}</em>` : ''}
+     ${(ig.mentions || []).map(handle).filter(Boolean).map(m => a(igUrl(m), '@' + esc(m), 'class="lk"')).join('')}
+     ${ig.location ? `<span>${PIN}${esc(ig.location)}</span>` : ''}
+     ${linkText ? a(linkHref, LINK + esc(linkText), 'class="lk"') : ''}
+    </div>
+    <div class="ig-btns">
+     ${a(url, 'Follow', 'class="follow"')}${a(url, 'Message')}${a(url, I('<circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/>'), 'aria-label="Open profile"')}
+    </div>
+    <div class="ig-hl">${hl.map(h => `<div>${safeUrl(h.image) ? `<img src="${esc(safeUrl(h.image))}" alt="" loading="lazy">` : '<i></i>'}<span>${esc(h.label)}</span></div>`).join('')}</div>
+    <div class="ig-tabs"><span>${I('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>')}</span><span>${I('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4z"/>')}</span><span>${I('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>')}</span><span>${I('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M7 20a5 5 0 0 1 10 0"/>')}</span></div>
+    <div class="ig-grid">${posts.map((src, i) => `<div class="post" style="--i:${i}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ''}</div>`).join('')}</div>
+   </div></div>
+  </div>`;
+}
+
+function initMediaSwitch() {
+  const media = document.querySelector('.about-media');
+  if (!media) return;
+  const phone = media.querySelector('.view-phone');
+  const tab = media.querySelector('.ig-tab');
+  const text = tab.querySelector('.ig-tab-text');
+  tab.addEventListener('click', () => {
+    const on = media.dataset.view !== 'phone';
+    media.dataset.view = on ? 'phone' : 'photos';
+    tab.setAttribute('aria-pressed', on);
+    tab.setAttribute('aria-label', on ? 'Back to photos' : 'Show Instagram profile');
+    text.textContent = on ? 'Back to photos' : 'Instagram ↗';
+    phone.setAttribute('aria-hidden', !on);
+    phone.querySelectorAll('a[href]').forEach(a => { a.tabIndex = on ? 0 : -1; });
+  });
+}
+
 function cardStack(photos, name) {
   // empty entries stay as placeholder cards; an entirely empty list becomes one placeholder
   let list = (photos || []).map(safeUrl);
@@ -396,9 +537,13 @@ function render(d) {
 
 <section id="about" class="sec">
  <div class="wrap about">
-  <div class="about-pic">
-   ${cardStack((p.aboutPhotos && p.aboutPhotos.length) ? p.aboutPhotos : [p.aboutPhoto], p.firstName)}
-   <span class="sticker serif" style="top:-6px;right:-6px;transform:rotate(8deg);background:var(--a);font-size:28px;font-weight:700;font-style:italic;padding:10px 20px">hey there!</span>
+  <div class="about-media" data-view="photos">
+   ${igPhone(d)}
+   <div class="about-pic"><div class="view-photos">
+    ${cardStack((p.aboutPhotos && p.aboutPhotos.length) ? p.aboutPhotos : [p.aboutPhoto], p.firstName)}
+    <span class="sticker serif" style="top:-30px;right:-24px;transform:rotate(8deg);background:var(--a);font-size:28px;font-weight:700;font-style:italic;padding:10px 20px">hey there!</span>
+   </div></div>
+   <button type="button" class="ig-tab mono" aria-pressed="false" aria-label="Show Instagram profile"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span class="ig-tab-text">Instagram ↗</span></button>
   </div>
   <div class="about-text">
    <span class="mono chip">01 — About me</span>
@@ -500,6 +645,7 @@ ${showReviews ? `
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => showCat(b.dataset.cat)));
   showCat('All');
   initCardStack();
+  initMediaSwitch();
 }
 
 // mobile menu
@@ -511,7 +657,7 @@ menuBtn.addEventListener('click', () => {
 });
 links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
 
-const PARTS = ['profile', 'services', 'work', 'campaign', 'photography', 'brands', 'reviews'];
+const PARTS = ['profile', 'services', 'work', 'campaign', 'photography', 'brands', 'reviews', 'instagram'];
 Promise.all(PARTS.map(n => fetch(`content/${n}.json`, { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error(n + ': ' + r.status); return r.json(); })))
   .then(parts => {

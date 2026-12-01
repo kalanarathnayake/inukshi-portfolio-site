@@ -1,0 +1,40 @@
+{
+  "instagram": {
+    "handle": "inukshiiiii",
+    "name": "INUKSHI",
+    "posts": "356",
+    "followers": "3,708",
+    "following": "1,771",
+    "bio": "~Romanticizing my life while thriving in the 9-5 hustle ♡",
+    "mentions": [
+      "@digitaljunkdrawerofinukshi",
+      "@rulesofthree___"
+    ],
+    "location": "Kandy / Colombo",
+    "link": "linktr.ee/inukshiiiii",
+    "avatar": "images/instagram/avatar.jpg",
+    "highlights": [
+      {
+        "label": "♡",
+        "image": "images/instagram/hl-1.jpg"
+      },
+      {
+        "label": "Life Lately",
+        "image": "images/instagram/hl-2.jpg"
+      },
+      {
+        "label": "Alphabet dating",
+        "image": "images/instagram/hl-3.jpg"
+      },
+      {
+        "label": "Self ♡",
+        "image": "images/instagram/hl-4.jpg"
+      }
+    ],
+    "grid": [
+      "images/instagram/post-1.jpg",
+      "images/instagram/post-2.jpg",
+      "images/instagram/post-3.jpg"
+    ]
+  }
+}

@@ -95,6 +95,25 @@ const SECTIONS = [
       { key: 'logo', type: 'image', label: 'Logo' }
     ]}
   ]},
+  { file: 'instagram', title: 'Instagram', fields: [
+    { key: 'instagram', type: 'group', label: 'Instagram preview (phone in the About section)', fields: [
+      { key: 'handle', type: 'handle', label: 'Instagram username', hint: 'Without the @. Leave empty to use the one from Profile & Contact.' },
+      { key: 'name', type: 'string', label: 'Name on the profile', hint: 'e.g. INUKSHI' },
+      { key: 'posts', type: 'string', label: 'Posts', hint: 'Leave empty to hide' },
+      { key: 'followers', type: 'string', label: 'Followers', hint: 'Leave empty to use the number from Social numbers' },
+      { key: 'following', type: 'string', label: 'Following', hint: 'Leave empty to hide' },
+      { key: 'bio', type: 'text', label: 'Bio' },
+      { key: 'mentions', type: 'strings', label: 'Mentions in the bio', hint: 'Other accounts, e.g. @rulesofthree___', addLabel: 'Add mention' },
+      { key: 'location', type: 'string', label: 'Location', hint: 'e.g. Kandy / Colombo' },
+      { key: 'link', type: 'string', label: 'Link in bio', hint: 'e.g. linktr.ee/yourname' },
+      { key: 'avatar', type: 'image', label: 'Profile picture', hint: 'Leave empty to use the first recent post.' },
+      { key: 'highlights', type: 'objects', label: 'Story highlights', itemLabel: 'Highlight', addLabel: 'Add highlight', fields: [
+        { key: 'label', type: 'string', label: 'Label' },
+        { key: 'image', type: 'image', label: 'Cover' }
+      ]},
+      { key: 'grid', type: 'images', label: 'Recent posts', hint: 'Screenshots of your latest posts, newest first.', addLabel: 'Add post' }
+    ]}
+  ]},
   { file: 'reviews', title: 'Reviews', fields: [
     { key: 'reviews', type: 'group', label: 'Client reviews', fields: [
       { key: 'show', type: 'bool', label: 'Show this section on the site' },
