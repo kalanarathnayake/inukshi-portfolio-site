@@ -303,7 +303,8 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 
 /* photos */
 .collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:56px;grid-auto-flow:dense;gap:16px}
-.strip{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:22px 18px 28px 12px;margin:-18px -12px -10px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
 .strip .tile{flex:0 0 220px;aspect-ratio:1/1;box-shadow:5px 5px 0 var(--sh)}
 
 /* brands */
