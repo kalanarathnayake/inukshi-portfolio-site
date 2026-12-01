@@ -257,7 +257,7 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 
 /* services */
 #services{background:var(--strong);color:var(--cream)}
-#services{overflow:hidden;--sv-ink:#2e1f24;--sv-cream:#fdf3f1;--sv-pink:#f2c4cf;--sv-shadow:#c99aa6;--sv-deep:color-mix(in srgb,var(--strong) 72%,#2e1f24);--sv-img-opacity:.82}
+#services{overflow:hidden;--sv-ink:#2e1f24;--sv-cream:#fdf3f1;--sv-pink:#f2c4cf;--sv-shadow:#c99aa6;--sv-deep:color-mix(in srgb,var(--strong) 72%,#2e1f24);--sv-img-opacity:.82;--sv-veil:.16}
 /* fanned service cards: deal in on scroll, flip on tap */
 .sv-fan{position:relative;height:500px;margin-top:10px}
 .sv-card{--x:0px;--y:0px;--r:0deg;--s:1;position:absolute;left:50%;top:30px;width:290px;height:400px;margin-left:-145px;transform-origin:50% 110%;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));transition:transform 650ms cubic-bezier(.34,1.4,.64,1),opacity 500ms ease;transition-delay:var(--d,0ms);perspective:1400px}
@@ -265,9 +265,10 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 .sv-card.is-flipped .sv-flip{transform:rotateY(180deg)}
 .sv-face{position:absolute;inset:0;border:2px solid var(--sv-ink);border-radius:26px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:8px 8px 0 var(--sv-shadow)}
 .sv-front{background:var(--sv-deep);color:var(--sv-cream)}
-.sv-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--sv-img-opacity);transition:opacity 400ms ease,transform 900ms cubic-bezier(.2,.8,.2,1);-webkit-user-drag:none}
+.sv-front::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(255,255,255,var(--sv-veil))}
+.sv-front img{z-index:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--sv-img-opacity);transition:opacity 400ms ease,transform 900ms cubic-bezier(.2,.8,.2,1);-webkit-user-drag:none}
 .sv-card:hover .sv-front img{opacity:calc(var(--sv-img-opacity) + .1);transform:scale(1.04)}
-.sv-front::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,20,30,0) 40%,rgba(46,20,30,.8) 100%)}
+.sv-front::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(46,20,30,0) 40%,rgba(46,20,30,.8) 100%)}
 .sv-num{position:absolute;top:16px;left:16px;z-index:2;padding:6px 12px;border-radius:999px;background:var(--sv-cream);color:var(--sv-ink);border:2px solid var(--sv-ink);font-size:12px}
 .sv-tap{position:absolute;top:16px;right:16px;z-index:2;padding:6px 10px;border-radius:999px;background:rgba(253,243,241,.85);color:var(--sv-ink);font-size:10px}
 .sv-name{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;font-size:36px;font-weight:600;font-style:italic;line-height:.95}
@@ -340,10 +341,11 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 
 /* reviews */
 #love{background:var(--e)}
-.revs{display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
+.revs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:32px}
 .revs .tile{flex:0 1 260px;background:var(--cream);box-shadow:6px 6px 0 var(--sh)}
 .revs .tile:nth-child(odd){transform:rotate(-2deg)}.revs .tile:nth-child(even){transform:rotate(2deg)}
-.revs img{height:auto!important}
+.revs .tile{height:auto;align-self:flex-start}
+.revs img{height:auto!important;object-fit:contain}
 
 /* contact */
 /* postcard look: always a mocha table with a cream card, in light and dark mode */
