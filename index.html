@@ -386,6 +386,7 @@ footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px
 .consent button{min-height:40px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);font:inherit;font-size:12px;cursor:pointer}
 .cookie-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px}
+.dev-credit{margin:16px 0 0;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 
 /* iPad mini portrait / narrow windows: give the About photo block its own row, centred */
 @media (min-width:761px) and (max-width:1024px){.about-media{flex-basis:100%;max-width:600px;margin:0 auto}}
@@ -540,7 +541,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </header>
 <main id="app" tabindex="-1"></main>
 <button type="button" class="to-top" id="toTop" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span><button type="button" class="mono cookie-link" id="cookieLink" hidden>Cookie settings</button></div></footer>
+<footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span><button type="button" class="mono cookie-link" id="cookieLink" hidden>Cookie settings</button></div><p class="mono dev-credit">Developed by KGRDevelopmentS</p></footer>
 
 <script src="site-hooks.js"></script>
 <script>
