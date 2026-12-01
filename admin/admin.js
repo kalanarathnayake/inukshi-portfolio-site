@@ -107,6 +107,10 @@ const SECTIONS = [
       { key: 'location', type: 'string', label: 'Location', hint: 'e.g. Kandy / Colombo' },
       { key: 'link', type: 'string', label: 'Link in bio', hint: 'e.g. linktr.ee/yourname' },
       { key: 'avatar', type: 'image', label: 'Profile picture', hint: 'Leave empty to use the first recent post.' },
+      { key: 'showMore', type: 'bool', label: 'Show “… more” instead of the location line' },
+      { key: 'threads', type: 'handle', label: 'Threads username', hint: 'Shows a Threads chip. Leave empty to hide.' },
+      { key: 'ownerView', type: 'bool', label: 'Show as my own profile (Edit / Share profile, dashboard, + New)', hint: 'Untick to show Follow / Message, like a visitor sees it.' },
+      { key: 'views30d', type: 'string', label: 'Views in the last 30 days', hint: 'Shown in the “Your dashboard” card (own-profile view only). Leave empty to hide.' },
       { key: 'highlights', type: 'objects', label: 'Story highlights', itemLabel: 'Highlight', addLabel: 'Add highlight', fields: [
         { key: 'label', type: 'string', label: 'Label' },
         { key: 'image', type: 'image', label: 'Cover' }
