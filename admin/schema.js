@@ -125,7 +125,7 @@ window.ADMIN_SCHEMA = {
               { path: 'category', type: 'text', label: 'Category', max: 30, hint: 'e.g. Fashion — used for the filter buttons' },
               { path: 'link', type: 'url', label: 'Instagram / TikTok link' },
               { path: 'thumbnail', type: 'image', label: 'Cover image', aspect: ['9/16', '1/1', '16/9'] },
-              { path: 'video', type: 'file', accept: 'video/mp4', maxMB: 7, label: 'Preview clip (optional)', hint: 'A short 5–15 second MP4. Keep it under 7 MB so the site stays fast.' },
+              { path: 'video', type: 'file', accept: 'video/mp4', maxMB: 10, label: 'Preview clip (optional)', hint: 'A short 5–15 second MP4. Keep it under 10 MB so the site stays fast.' },
             ] },
         ]},
       ],
