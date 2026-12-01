@@ -6,6 +6,9 @@
 <title>Inukshi Senarathne — Content Creator</title>
 <meta name="description" content="Freelance content creator in Sri Lanka — UGC, Reels and brand collaborations for fashion, food, beauty and travel. See my work and let’s collab.">
 <link rel="canonical" href="https://inukshi.online/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- link previews (WhatsApp, Instagram, LinkedIn, Facebook, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inukshi Senarathne">
@@ -592,7 +595,8 @@ function render(d) {
   const marquee = [...words, ...words, ...words].map((w, i) => `<span class="serif" style="color:${mcol[i % 4]}">${esc(w)} <span style="font-style:normal;color:var(--cream)">•</span></span>`).join('');
 
   // ---------- work ----------
-  const work = d.work || [];
+  // tidy categories so "Fashion " and "Fashion" count as one filter
+  const work = (d.work || []).map(w => ({ ...w, category: String(w.category || '').trim().replace(/\s+/g, ' ') }));
   const cats = ['All', ...new Set(work.map(w => w.category).filter(Boolean))];
 
   // ---------- photos ----------
