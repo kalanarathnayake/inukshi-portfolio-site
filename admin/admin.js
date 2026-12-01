@@ -42,13 +42,13 @@ const SECTIONS = [
       { key: 'email', type: 'email', label: 'Email' },
       { key: 'instagram', type: 'handle', label: 'Instagram username', hint: 'Without the @' },
       { key: 'tiktok', type: 'handle', label: 'TikTok username', hint: 'Without the @' },
-      { key: 'linkedin', type: 'url', label: 'LinkedIn profile link', hint: 'Your profile address, e.g. https://www.linkedin.com/in/your-name. Shows a LinkedIn button in the Contact section.' },
+      { key: 'linkedin', type: 'url', placeholder: 'https://www.linkedin.com/in/your-name', label: 'LinkedIn profile link', hint: 'Your profile address, e.g. https://www.linkedin.com/in/your-name. Shows a LinkedIn button in the Contact section.' },
       { key: 'whatsapp', type: 'string', label: 'WhatsApp number', hint: 'With country code, e.g. 94771234567. Shows a floating WhatsApp button. Leave empty to hide it.' },
       { key: 'replyTime', type: 'string', label: 'Reply time on the postcard', hint: 'e.g. 1–2 days' },
       { key: 'emailjsService', type: 'string', label: 'EmailJS Service ID', hint: 'From emailjs.com → Email Services, looks like service_abc123. Fill all three EmailJS fields to send enquiries through EmailJS.' },
       { key: 'emailjsTemplate', type: 'string', label: 'EmailJS Template ID', hint: 'From emailjs.com → Email Templates, looks like template_abc123.' },
       { key: 'emailjsKey', type: 'string', label: 'EmailJS Public Key', hint: 'From emailjs.com → Account → API keys.' },
-      { key: 'googleProfile', type: 'url', label: 'Google Business Profile link', hint: 'Your profile’s share link (https://g.page/… or https://maps.app.goo.gl/…). Shows a “Google reviews” button.' },
+      { key: 'googleProfile', type: 'url', placeholder: 'https://g.page/…', label: 'Google Business Profile link', hint: 'Your profile’s share link (https://g.page/… or https://maps.app.goo.gl/…). Shows a “Google reviews” button.' },
       { key: 'mediaKit', type: 'pdf', label: 'Media kit (PDF)', hint: 'Shows a “Download media kit” button in the Contact section. Leave empty to hide it. Max 10 MB.' },
       { key: 'whatsappMessage', type: 'text', label: 'WhatsApp first message (optional)', hint: 'Text that is pre-filled when someone taps the button.' }
     ]},
@@ -408,7 +408,7 @@ function field(def, obj) {
     }
     case 'string': case 'url': case 'email': case 'handle': case 'color': {
       const input = el('input', { type: def.type === 'email' ? 'email' : def.type === 'url' ? 'url' : 'text', value: obj[def.key] ?? '', spellcheck: def.type === 'string', maxLength: def.max,
-        placeholder: def.type === 'url' ? 'https://www.instagram.com/reel/…' : def.type === 'color' ? '#e31e24' : '',
+        placeholder: def.placeholder || (def.type === 'url' ? 'https://www.instagram.com/reel/…' : def.type === 'color' ? '#e31e24' : ''),
         oninput: e => set(def.type === 'handle' ? e.target.value.trim().replace(/^@/, '') : e.target.value) });
       return el('label', {}, def.label, hint, input);
     }
