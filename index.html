@@ -1016,7 +1016,6 @@ function render(d) {
   document.getElementById('footNote').textContent = `Content creator — Sri Lanka — © ${new Date().getFullYear()}`;
 
   const email = String(c.email || '').trim();
-  const collabHref = email ? `mailto:${email}?subject=Collab%20enquiry` : '#contact';
   const words = (d.niches || []);
   const mcol = [P.c, P.a, P.e, P.d];
   const marquee = [...words, ...words, ...words].map((w, i) => `<span class="serif" style="color:${mcol[i % 4]}">${esc(w)} <span style="font-style:normal;color:var(--cream)">•</span></span>`).join('');
@@ -1101,7 +1100,7 @@ function render(d) {
    <h1 class="serif">${esc(p.firstName)}<br><span>${esc(p.lastName)}</span></h1>
    <p>${esc(p.intro)}</p>
    <div style="display:flex;flex-wrap:wrap;gap:14px">
-    <a class="btn dark mono" href="${esc(collabHref)}" style="box-shadow:5px 5px 0 var(--cream)">Let’s collab ${ICON.arrow}</a>
+    <a class="btn dark mono" href="#contact" style="box-shadow:5px 5px 0 var(--cream)">Let’s collab ${ICON.arrow}</a>
     <a class="btn light mono" href="#work" style="box-shadow:5px 5px 0 var(--sh)">See the work</a>
    </div>
   </div>
