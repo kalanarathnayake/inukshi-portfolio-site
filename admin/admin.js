@@ -880,6 +880,7 @@ function fieldEl(f, base = '') {
     case 'image': return imageEl(f, path, id);
     case 'images': return imagesEl(f, path, id);
     case 'file': return fileEl(f, path, id);
+    case 'videoview': return videoViewEl(f, path, id);
     case 'list': return listEl(f, path, id);
     default: return textEl(f, path, id);
   }
@@ -1094,6 +1095,40 @@ function fileEl(f, path, id) {
     : h('button', { type: 'button', class: 'drop', id, dataset: { fk: id }, onclick: pick }, ic('upload', 's22'), 'Upload ' + (f.accept && f.accept.includes('pdf') ? 'PDF' : f.accept && f.accept.includes('video') ? 'video' : 'file'), h('small', { text: 'Up to ' + (f.maxMB || 10) + ' MB' }));
   if (!v) dropTarget(body, async ([file]) => { try { const p = await addFileUpload(file, f); setVal(path, p, { rerender: true }); } catch (e) { toast(e.message, { type: 'err' }); } });
   return h('div', { class: 'field' + (isChanged(path) ? ' changed' : ''), dataset: { path } }, h('div', { class: 'field-top' }, h('span', { class: 'field-label', text: f.label })), f.hint ? h('span', { class: 'hint', text: f.hint }) : null, body);
+}
+
+/* ------------------------------------------------------------------ video view (which part of the video stays visible) */
+function videoViewEl(f, path, id) {
+  const vp = get(st.data, f.videoPath);
+  const wrap = h('div', { class: 'field' + (isChanged(path) ? ' changed' : ''), dataset: { path } }, h('div', { class: 'field-top' }, h('span', { class: 'field-label', text: f.label })));
+  if (f.hint) wrap.append(h('span', { class: 'hint', text: f.hint }));
+  if (!vp) { wrap.append(h('span', { class: 'hint', text: 'Upload a background video above, then choose its view here.' })); return wrap; }
+  let pos = (get(st.data, path) || '50% 50%').split(' ').map(parseFloat); if (pos.length < 2 || pos.some(isNaN)) pos = [50, 50];
+  const src = srcFor(vp);
+  const vid = h('video', { src, muted: true, playsinline: true, preload: 'auto', 'aria-hidden': 'true', tabindex: '-1' }); vid.muted = true;
+  const dot = h('div', { class: 'focus-dot' });
+  const pick = h('div', { class: 'vfocus-pick', role: 'slider', tabindex: '0', id, dataset: { fk: id }, 'aria-label': f.label + '. Use arrow keys to move.' }, vid, dot);
+  const cv = h('video', { src, muted: true, loop: true, autoplay: true, playsinline: true, 'aria-hidden': 'true', tabindex: '-1' }); cv.muted = true;
+  const crop = h('div', { class: 'vfocus-crop' }, cv); crop.style.aspectRatio = f.shape === 'mobile' ? '9 / 16' : '16 / 9';
+  if (f.shape === 'mobile') crop.classList.add('tall');
+  const css = () => `${Math.round(pos[0])}% ${Math.round(pos[1])}%`;
+  const paint = () => { dot.style.left = pos[0] + '%'; dot.style.top = pos[1] + '%'; cv.style.objectPosition = css(); pick.setAttribute('aria-valuetext', `${Math.round(pos[0])}% across, ${Math.round(pos[1])}% down`); };
+  const commit = () => setVal(path, css() === '50% 50%' ? '' : css(), { key: 'vf-' + path });
+  const fromEvent = e => { const r = vid.getBoundingClientRect(); pos = [Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)), Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100))]; paint(); };
+  let drag = false;
+  pick.addEventListener('pointerdown', e => { drag = true; pick.setPointerCapture(e.pointerId); fromEvent(e); });
+  pick.addEventListener('pointermove', e => { if (drag) fromEvent(e); });
+  pick.addEventListener('pointerup', () => { if (drag) { drag = false; commit(); } });
+  pick.addEventListener('keydown', e => {
+    const step = e.shiftKey ? 10 : 2, k = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (k) { e.preventDefault(); pos = [Math.min(100, Math.max(0, pos[0] + k[0])), Math.min(100, Math.max(0, pos[1] + k[1]))]; paint(); commit(); }
+  });
+  vid.addEventListener('loadedmetadata', () => { if (vid.videoWidth && vid.videoHeight) { pick.style.aspectRatio = vid.videoWidth + ' / ' + vid.videoHeight; if (vid.videoHeight > vid.videoWidth) pick.style.width = 'min(220px, 100%)'; } });
+  vid.addEventListener('loadeddata', () => { try { vid.currentTime = 0.1; } catch {} });
+  const reset = h('button', { type: 'button', class: 'btn sm', onclick: () => { pos = [50, 50]; paint(); commit(); } }, 'Centre it');
+  wrap.append(h('div', { class: 'vfocus' }, h('div', { class: 'vfocus-col' }, h('small', { text: 'Tap the part that must stay visible' }), pick), h('div', { class: 'vfocus-col' }, h('small', { text: f.shape === 'mobile' ? 'How it looks on a phone' : 'How it looks on a computer' }), crop, reset)));
+  paint();
+  return wrap;
 }
 
 /* ------------------------------------------------------------------ focus-point modal */

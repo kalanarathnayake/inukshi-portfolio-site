@@ -430,3 +430,13 @@ a.card { text-decoration: none; }
   .toasts { top: auto; bottom: calc(var(--tab) + 90px); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* video view picker */
+.vfocus { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; margin-top: 8px; }
+.vfocus-col { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.vfocus-col small { color: var(--muted, #7a6470); }
+.vfocus-pick { aspect-ratio: 16 / 9; position: relative; width: min(360px, 100%); border-radius: 14px; overflow: hidden; background: var(--soft); cursor: crosshair; touch-action: none; line-height: 0; }
+.vfocus-pick video { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.vfocus-crop { width: 260px; max-width: 100%; border-radius: 14px; overflow: hidden; background: var(--soft); }
+.vfocus-crop.tall { width: 150px; }
+.vfocus-crop video { width: 100%; height: 100%; object-fit: cover; display: block; }

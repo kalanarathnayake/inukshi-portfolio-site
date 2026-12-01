@@ -64,6 +64,8 @@ window.ADMIN_SCHEMA = {
           { path: 'profile.aboutPhoto', type: 'image', label: 'About photo', aspect: ['3/4'], hint: 'Used only if the photo stack below is empty.' },
           { path: 'profile.aboutPhotos', type: 'images', label: 'About photo stack', aspect: ['3/4'], max: 8, hint: 'Visitors tap to shuffle. Drag to change the order.' },
           { path: 'profile.heroVideo', type: 'file', accept: 'video/mp4', maxMB: 25, label: 'Background video (optional)', hint: 'Plays silently behind your name. MP4, a short 5–15 second clip.' },
+          { path: 'profile.heroVideoFocus', type: 'videoview', shape: 'desktop', videoPath: 'profile.heroVideo', label: 'Video view — computer', hint: 'Choose which part of the video stays in view on a computer or tablet.' },
+          { path: 'profile.heroVideoFocusMobile', type: 'videoview', shape: 'mobile', videoPath: 'profile.heroVideo', label: 'Video view — phone', hint: 'On a phone the screen is tall, so only a slice of the video shows. Choose which slice.' },
           { path: 'profile.heroVideoOverlay', type: 'select', label: 'Colour over the video', options: [['medium', 'Medium'], ['light', 'Light'], ['strong', 'Strong']], hint: 'Stronger = easier to read the text.' },
         ]},
         { label: 'Numbers', fields: [

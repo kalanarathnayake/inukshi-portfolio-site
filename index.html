@@ -75,7 +75,8 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 /* hero */
 #top{background:var(--a);overflow:hidden;position:relative}
 .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.hero-bg video{width:100%;height:100%;object-fit:cover;display:block}
+.hero-bg video{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--vpos,50% 50%)}
+@media (max-width:760px){.hero-bg video{object-position:var(--vposm,var(--vpos,50% 50%))}}
 .hero-bg::after{content:'';position:absolute;inset:0;background:var(--a);opacity:var(--tint,.55)}
 #top>.hero{position:relative;z-index:1}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:64px 72px}
@@ -1222,10 +1223,11 @@ function render(d) {
     num: showReviews ? '08' : '07' };
 
   const heroVideo = /\.(mp4|webm)$/i.test(p.heroVideo || '') ? safeUrl(p.heroVideo) : '';
+  const vpos = v => /^\d{1,3}% \d{1,3}%$/.test(v || '') ? v : '';
   const heroTint = { light: .35, medium: .55, strong: .75 }[p.heroVideoOverlay] ?? .55;
   document.getElementById('app').innerHTML = `
 <section id="top" class="sec">
- ${heroVideo ? `<div class="hero-bg" style="--tint:${heroTint}" aria-hidden="true"><video src="${esc(heroVideo)}" muted loop playsinline autoplay preload="metadata"></video></div>` : ''}
+ ${heroVideo ? `<div class="hero-bg" style="--tint:${heroTint}${vpos(p.heroVideoFocus) ? ';--vpos:' + vpos(p.heroVideoFocus) : ''}${vpos(p.heroVideoFocusMobile) ? ';--vposm:' + vpos(p.heroVideoFocusMobile) : ''}" aria-hidden="true"><video src="${esc(heroVideo)}" muted loop playsinline autoplay preload="metadata"></video></div>` : ''}
  <div class="wrap hero">
   <div class="hero-text">
    <span class="mono chip light" style="border-color:var(--ink)">${esc(p.heroLabel)}</span>
