@@ -295,40 +295,8 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 
 /* photos */
 .collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:56px;grid-auto-flow:dense;gap:16px}
-/* product portraits: photo cards with text */
-.pp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
-.pp-head h3{margin:0;font-weight:700;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.02em}
-.pp-ctrl{display:flex;align-items:center;gap:12px}
-.pp-count{min-width:64px;text-align:right}
-.pp-arrow{width:48px;height:48px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:3px 3px 0 var(--sh);transition:transform 250ms cubic-bezier(.34,1.56,.64,1),opacity 200ms ease}
-.pp-arrow:hover{transform:translateY(-2px)}
-.pp-arrow:active{transform:translateY(2px);box-shadow:none}
-.pp-arrow[disabled]{opacity:.35;cursor:default;transform:none}
-.pp-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:4px;padding:6px 14px 22px 4px;margin:0 -4px;scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
-.pp-track::-webkit-scrollbar{display:none}
-.pp-track.dragging{cursor:grabbing;scroll-snap-type:none}
-.pp-track.at-end,.pp-track.no-scroll{-webkit-mask-image:none;mask-image:none}
-.pp-card{position:relative;flex:0 0 clamp(240px,24vw,320px);aspect-ratio:4/5;scroll-snap-align:start;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--a);box-shadow:6px 6px 0 var(--sh);text-decoration:none;color:var(--cream);display:block;transition:transform 450ms cubic-bezier(.34,1.56,.64,1),box-shadow 450ms ease}
-.pp-card[data-gallery]{cursor:zoom-in}
-.pp-card:hover,.pp-card:focus-visible{transform:translateY(-8px) rotate(-1deg);box-shadow:10px 14px 0 var(--sh)}
-.pp-card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.pp-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 900ms cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-drag:none;pointer-events:none}
-.pp-card:hover img{transform:scale(1.07)}
-.pp-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,12,16,0) 40%,rgba(25,12,16,.78) 100%);pointer-events:none}
-.pp-tag{position:absolute;top:14px;left:14px;z-index:2;padding:6px 11px;border-radius:999px;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);font-size:10.5px}
-.pp-go{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:999px;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6) rotate(-45deg);transition:opacity 300ms ease,transform 450ms cubic-bezier(.34,1.56,.64,1)}
-.pp-card:hover .pp-go,.pp-card:focus-visible .pp-go{opacity:1;transform:none}
-.pp-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 18px 20px;display:flex;flex-direction:column;gap:4px;transform:translateY(22px);transition:transform 450ms cubic-bezier(.34,1.56,.64,1)}
-.pp-brand{font-size:11px;opacity:.9}
-.pp-title{font-size:28px;font-weight:700;font-style:italic;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
-.pp-note{font-size:14px;line-height:1.4;opacity:0;transition:opacity 350ms ease 80ms;max-height:2.8em;overflow:hidden}
-.pp-card:hover .pp-text,.pp-card:focus-visible .pp-text{transform:none}
-.pp-card:hover .pp-note,.pp-card:focus-visible .pp-note{opacity:.92}
-.pp-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.5}
-.pp-empty+.pp-tag+.pp-text,.pp-card:not(:has(img)) .pp-text{color:var(--ink)}
-.pp-card:not(:has(img))::after{display:none}
-@media (hover:none){.pp-text{transform:none}.pp-note{opacity:.92}.pp-go{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.pp-card,.pp-card img,.pp-text,.pp-go,.pp-arrow{transition:none}.pp-card:hover{transform:none}.pp-card:hover img{transform:none}}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px}
+.strip .tile{flex:0 0 220px;aspect-ratio:1/1;box-shadow:5px 5px 0 var(--sh)}
 
 /* brands */
 #clients{background:var(--ink);color:var(--cream)}
@@ -505,8 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   .collage{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:84px;gap:12px}
   .collage>*{grid-column:span 1!important;grid-row:span 2!important}
   .collage>*:nth-child(3n+1){grid-column:span 2!important}
-  .pp-card{flex-basis:72vw}
-  .pp-title{font-size:24px}
+  .strip .tile{flex-basis:160px}
   .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .card{min-height:0}
 }
@@ -843,50 +810,29 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   if (LAST_DATA) render(LAST_DATA);
 });
 
-/* Product portraits row: arrows, counter, snap, drag, keys, and a gentle auto-advance when there are more cards than fit.
-   Auto-advance pauses on hover, touch, focus, off-screen, an open lightbox, and for reduced-motion users. */
-let ppTimer = 0;
+/* Product strip: drifts sideways by itself when there are more photos than fit; pauses when touched, hovered, focused, off-screen or when the lightbox is open */
+let stripRaf = 0;
 function initStripAuto() {
-  clearInterval(ppTimer);
-  const track = document.querySelector('.pp-track'); if (!track) return;
-  const root = track.closest('div'), prev = document.querySelector('.pp-prev'), next = document.querySelector('.pp-next'), now = document.querySelector('.pp-now');
-  const cards = [...track.children], step = () => (cards[0]?.getBoundingClientRect().width || 300) + 24;
-  const maxLeft = () => track.scrollWidth - track.clientWidth - 2;
-  const update = () => {
-    const max = maxLeft();
-    prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max;
-    track.classList.toggle('at-end', track.scrollLeft >= max); track.classList.toggle('no-scroll', max <= 0);
-    if (max <= 0) { prev.disabled = next.disabled = true; }
-    now.textContent = String(Math.min(cards.length, Math.round(track.scrollLeft / step()) + 1)).padStart(2, '0');
+  cancelAnimationFrame(stripRaf);
+  const strip = document.querySelector('.strip');
+  if (!strip || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let pos = strip.scrollLeft, pausedUntil = 0, visible = true, hold = 0, dir = 1;
+  const pause = ms => { pausedUntil = performance.now() + ms; };
+  ['pointerenter', 'pointerdown', 'touchstart', 'wheel', 'focusin', 'keydown'].forEach(ev => strip.addEventListener(ev, () => pause(ev === 'pointerenter' ? 4000 : 6000), { passive: true }));
+  strip.addEventListener('pointerleave', () => pause(1500));
+  strip.addEventListener('scroll', () => { if (performance.now() < pausedUntil) pos = strip.scrollLeft; }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.2 }).observe(strip);
+  const step = now => {
+    stripRaf = requestAnimationFrame(step);
+    const max = strip.scrollWidth - strip.clientWidth;
+    if (max < 8 || !visible || document.hidden || now < pausedUntil || document.querySelector('dialog[open]')) { pos = strip.scrollLeft; return; }
+    if (hold > now) return;
+    pos += 0.6 * dir;
+    if (pos >= max) { pos = max; dir = -1; hold = now + 1500; }
+    else if (pos <= 0) { pos = 0; dir = 1; hold = now + 1500; }
+    strip.scrollLeft = pos;
   };
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  addEventListener('resize', update);
-  track.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
-  });
-  // drag with a mouse; a drag must not open a card
-  let down = false, x0 = 0, s0 = 0, moved = false;
-  track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = track.scrollLeft; });
-  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; track.classList.add('dragging'); } track.scrollLeft = s0 - dx; });
-  addEventListener('pointerup', () => { if (!down) return; down = false; track.classList.remove('dragging'); track.scrollTo({ left: Math.round(track.scrollLeft / step()) * step(), behavior: 'smooth' }); });
-  track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  update();
-  // auto-advance
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let pausedUntil = 0, visible = true;
-  const pause = ms => { pausedUntil = Date.now() + ms; };
-  ['pointerenter', 'pointerdown', 'touchstart', 'wheel', 'focusin', 'keydown'].forEach(ev => track.addEventListener(ev, () => pause(8000), { passive: true }));
-  [prev, next].forEach(b => b.addEventListener('click', () => pause(8000)));
-  track.addEventListener('pointerleave', () => pause(2500));
-  if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.3 }).observe(track);
-  ppTimer = setInterval(() => {
-    if (!visible || document.hidden || Date.now() < pausedUntil || document.querySelector('dialog[open]') || maxLeft() <= 0) return;
-    if (track.scrollLeft >= maxLeft()) track.scrollTo({ left: 0, behavior: 'smooth' });
-    else track.scrollBy({ left: step(), behavior: 'smooth' });
-  }, 3500);
+  stripRaf = requestAnimationFrame(step);
 }
 
 /* ===== Structured data for Google (name, photo, social links) ===== */
@@ -1111,38 +1057,20 @@ function render(d) {
   const shapes = [[5,8],[4,5],[3,5],[7,3],[4,6],[4,6],[4,6],[8,4],[4,4]];
   const who = [p.firstName, p.lastName].filter(Boolean).join(' ');
   const galPhotos = (d.photography?.photos || []).filter(src => PREVIEW_IMG[src] || safeUrl(src));
-  const prodItems = (d.photography?.products || []).map(x => typeof x === 'string' ? { image: x } : (x || {}))
-    .filter(x => x.image || x.title || x.brand || x.tag || x.note);
-  const galProducts = prodItems.filter(x => PREVIEW_IMG[x.image] || safeUrl(x.image)).map(x => x.image);
+  const galProducts = (d.photography?.products || []).filter(src => PREVIEW_IMG[src] || safeUrl(src));
   const brandName = d.photography?.featuredClient;
   GALLERIES = {
     photos: galPhotos.map((src, i) => ({ src, alt: `Photo ${i + 1} of ${galPhotos.length}${who ? ' by ' + who : ''}` })),
-    products: galProducts.map((src, i) => { const it = prodItems.find(x => x.image === src) || {}; return { src, alt: [it.title, it.brand].filter(Boolean).join(' — ') || `Product photo ${i + 1} of ${galProducts.length}${brandName ? ' for ' + brandName : ''}` }; })
+    products: galProducts.map((src, i) => ({ src, alt: `Product photo ${i + 1} of ${galProducts.length}${brandName ? ' for ' + brandName : ''}` }))
   };
   const photos = (d.photography?.photos || []).map((src, i) => {
     const [w, h] = shapes[i % shapes.length];
     const gi = galPhotos.indexOf(src);
     return tile(src, gi >= 0 ? GALLERIES.photos[gi].alt : `Frame ${pad(i + 1)}`, cycle[i % cycle.length], '', `grid-column:span ${w};grid-row:span ${h}`, gi >= 0 ? ['photos', gi] : null);
   }).join('');
-  const PP_GO = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
-  const products = prodItems.map((it, i) => {
-    const hasImg = !!(PREVIEW_IMG[it.image] || safeUrl(it.image));
-    const link = String(it.link || '').trim();
-    const ext = /^https:\/\//i.test(link), inner = link === '#contact';
-    const gi = hasImg ? galProducts.indexOf(it.image) : -1;
-    const tag = ext || inner ? 'a' : 'article';
-    const attrs = ext ? `href="${esc(link)}" target="_blank" rel="noopener"` : inner ? 'href="#contact"' : (gi >= 0 ? `tabindex="0" role="button" data-gallery="products" data-idx="${gi}"` : 'tabindex="0"');
-    const label = [it.brand, it.title].filter(Boolean).join(' — ') || `Product ${pad(i + 1)}`;
-    return `<${tag} class="pp-card" ${attrs} aria-label="${esc(label)}">
-      ${hasImg ? imgTag(it.image, it.title || label, '(max-width:640px) 72vw, 320px', i > 2) : `<span class="pp-empty">${ICON.image}</span>`}
-      ${it.tag ? `<span class="pp-tag mono">${esc(it.tag)}</span>` : ''}
-      ${ext || inner ? `<span class="pp-go">${PP_GO}</span>` : ''}
-      <div class="pp-text">
-        ${it.brand ? `<span class="pp-brand mono">${esc(it.brand)}</span>` : ''}
-        ${it.title ? `<span class="pp-title serif">${esc(it.title)}</span>` : ''}
-        ${it.note ? `<span class="pp-note">${esc(it.note)}</span>` : ''}
-      </div>
-    </${tag}>`;
+  const products = (d.photography?.products || []).map((src, i) => {
+    const gi = galProducts.indexOf(src);
+    return tile(src, gi >= 0 ? GALLERIES.products[gi].alt : `Product ${pad(i + 1)}`, cycle[(i + 2) % cycle.length], '', '', gi >= 0 ? ['products', gi] : null);
   }).join('');
 
   const reelTile = (r, label, bg, cls = '') => {
@@ -1288,18 +1216,11 @@ ${showPhotos ? `
   <div class="head"><div><span class="mono chip">05 — Shot on iPhone</span><h2 class="serif h2"><span class="hl" style="background:var(--e)">Photo</span>graphy</h2></div><p class="lede">${esc(d.photography?.intro)}</p></div>
   <div class="collage">${photos}</div>
   ${products ? `<div style="display:flex;flex-direction:column;gap:18px;padding-top:32px;border-top:2px solid var(--ink)">
-   <div class="pp-head">
-    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
-     <h3 class="serif">Product <em>portraits</em></h3>
-     ${d.photography?.featuredClient ? `<span class="mono chip" style="background:var(--c)">Featured — ${esc(d.photography.featuredClient)}</span>` : ''}
-    </div>
-    <div class="pp-ctrl">
-     <span class="mono pp-count" aria-live="polite"><span class="pp-now">01</span> / ${pad(prodItems.length)}</span>
-     <button type="button" class="pp-arrow pp-prev" aria-label="Previous product"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-     <button type="button" class="pp-arrow pp-next" aria-label="Next product"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
+   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px">
+    <h3 class="serif" style="margin:0;font-weight:700;font-size:44px;line-height:1">Product <em>portraits</em></h3>
+    ${d.photography?.featuredClient ? `<span class="mono chip" style="background:var(--c)">Featured — ${esc(d.photography.featuredClient)}</span>` : ''}
    </div>
-   <div class="pp-track" role="region" aria-label="Product portraits, scrolls sideways" tabindex="0">${products}</div>
+   <div class="strip" role="region" aria-label="Product portraits, scrolls sideways" tabindex="0">${products}</div>
   </div>` : ''}
  </div>
 </section>` : ''}
@@ -1385,8 +1306,7 @@ const lbOpen = (name, i, from) => {
   if (window.gtag) gtag('event', 'photo_open', { gallery: name, index: i + 1 });
 };
 const lbClose = () => { lb.hidden = true; lbImg.removeAttribute('src'); document.body.style.overflow = ''; if (lbReturn) lbReturn.focus(); };
-document.addEventListener('click', e => { const b = e.target.closest('.tile.zoom, .pp-card[data-gallery]'); if (b) lbOpen(b.dataset.gallery, +b.dataset.idx, b); });
-document.addEventListener('keydown', e => { const b = e.target.closest?.('.pp-card[data-gallery]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); b.click(); } });
+document.addEventListener('click', e => { const b = e.target.closest('.tile.zoom'); if (b) lbOpen(b.dataset.gallery, +b.dataset.idx, b); });
 lb.addEventListener('click', e => {
   if (e.target.closest('.lb-x') || e.target === lb) lbClose();
   else if (e.target.closest('.lb-p')) lbShow(lbI - 1);
