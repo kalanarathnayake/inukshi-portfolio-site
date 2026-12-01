@@ -170,6 +170,27 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
   .about-media.peek[data-view="photos"] .view-phone{transform:translateX(-50%) translateY(50px) rotate(6deg) scale(.9)}
   .about-media.peek[data-view="photos"] .ig-tab{left:50%}
 }
+/* phone: livelier Instagram button (only for people who haven't asked for reduced motion) */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .about-media.cue .ig-tab{animation:ig-bounce 2.6s cubic-bezier(.34,1.56,.64,1) 600ms infinite}
+  .about-media.cue .ig-tab::after{animation:ig-ring 2.6s ease-out 600ms infinite}
+  .about-media.cue .ig-tab svg{animation:ig-wiggle 2.6s ease-in-out 600ms infinite;transform-origin:50% 80%}
+  .about-media.cue .ig-tab-text{animation:ig-arrow 2.6s ease-in-out 600ms infinite}
+  .ig-hint span{display:inline-block}
+  .about-media.cue .ig-hint span{animation:ig-float 2.6s ease-in-out 600ms infinite}
+  .ig-hint::after{content:"↓";font:600 22px/1 'Cormorant Garamond',Georgia,serif;margin-top:2px}
+  .about-media.cue .ig-hint::after{animation:ig-bob 1.3s ease-in-out infinite}
+  .ig-tab{transition:left 650ms cubic-bezier(.34,1.3,.64,1),background-color 300ms ease,color 300ms ease,scale 180ms ease,box-shadow 180ms ease}
+  .ig-tab:active{scale:.93;box-shadow:1px 1px 0 var(--sh)}
+  /* the phone springs up out of the button when opened */
+  .view-phone{transform-origin:50% 100%;transform:translateX(-50%) translateY(150px) rotate(10deg) scale(.7)}
+  .about-media[data-view="phone"] .ig-grid .post{transition-duration:500ms}
+}
+@keyframes ig-bounce{0%,50%,100%{translate:0 0}12%{translate:0 -12px}24%{translate:0 0}34%{translate:0 -5px}44%{translate:0 0}}
+@keyframes ig-wiggle{0%,45%,100%{rotate:0deg}8%{rotate:-16deg}16%{rotate:14deg}24%{rotate:-9deg}32%{rotate:6deg}40%{rotate:0deg}}
+@keyframes ig-arrow{0%,45%,100%{translate:0 0}55%{translate:3px -3px}65%{translate:0 0}}
+@keyframes ig-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes ig-bob{0%,100%{translate:0 0}50%{translate:0 6px}}
 @media (prefers-reduced-motion:reduce){
   .about-media.cue .ig-tab,.about-media.cue .ig-tab::after{animation:none}
   .about-media.peek[data-view="photos"] .view-phone{transform:translateX(0) rotate(-4deg) scale(.92)}
