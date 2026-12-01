@@ -361,7 +361,7 @@
     "showMore": true
   },
   "news": {
-    "show": true,
+    "show": false,
     "intro": "Fashion bug Coming soon",
     "items": [
       {
