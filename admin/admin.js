@@ -64,7 +64,8 @@ const SECTIONS = [
       { key: 'lede', type: 'text', label: 'Intro' },
       { key: 'items', type: 'objects', label: 'Services', itemLabel: 'Service', addLabel: 'Add service', fields: [
         { key: 'title', type: 'string', label: 'Title' },
-        { key: 'body', type: 'text', label: 'Description' }
+        { key: 'body', type: 'text', label: 'Description' },
+        { key: 'image', type: 'image', label: 'Photo (optional)', hint: 'Shown at the top of the card. A landscape or square photo works best.' }
       ]},
       { key: 'closing', type: 'text', label: 'Closing line' }
     ]}

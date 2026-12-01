@@ -260,6 +260,8 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
 .card{padding:28px;min-height:300px;border-radius:28px;color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--sh);display:flex;flex-direction:column;gap:14px}
 .card .no{font-size:64px;font-weight:700;font-style:italic;line-height:.9}
+.card .pic{aspect-ratio:4/3;border-radius:18px;border:2px solid var(--ink);overflow:hidden;background:rgba(255,255,255,.4)}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .card h3{margin:auto 0 0;font-weight:700;font-size:32px;line-height:1.05}
 .card p{margin:0;font-size:15px;font-weight:500}
 .closing{margin:0;text-align:center;font-style:italic;font-size:clamp(24px,2.8vw,38px);line-height:1.25}
@@ -807,6 +809,31 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   if (LAST_DATA) render(LAST_DATA);
 });
 
+/* Product strip: drifts sideways by itself when there are more photos than fit; pauses when touched, hovered, focused, off-screen or when the lightbox is open */
+let stripRaf = 0;
+function initStripAuto() {
+  cancelAnimationFrame(stripRaf);
+  const strip = document.querySelector('.strip');
+  if (!strip || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let pos = strip.scrollLeft, pausedUntil = 0, visible = true, hold = 0, dir = 1;
+  const pause = ms => { pausedUntil = performance.now() + ms; };
+  ['pointerenter', 'pointerdown', 'touchstart', 'wheel', 'focusin', 'keydown'].forEach(ev => strip.addEventListener(ev, () => pause(ev === 'pointerenter' ? 4000 : 6000), { passive: true }));
+  strip.addEventListener('pointerleave', () => pause(1500));
+  strip.addEventListener('scroll', () => { if (performance.now() < pausedUntil) pos = strip.scrollLeft; }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.2 }).observe(strip);
+  const step = now => {
+    stripRaf = requestAnimationFrame(step);
+    const max = strip.scrollWidth - strip.clientWidth;
+    if (max < 8 || !visible || document.hidden || now < pausedUntil || document.querySelector('dialog[open]')) { pos = strip.scrollLeft; return; }
+    if (hold > now) return;
+    pos += 0.6 * dir;
+    if (pos >= max) { pos = max; dir = -1; hold = now + 1500; }
+    else if (pos <= 0) { pos = 0; dir = 1; hold = now + 1500; }
+    strip.scrollLeft = pos;
+  };
+  stripRaf = requestAnimationFrame(step);
+}
+
 /* ===== Structured data for Google (name, photo, social links) ===== */
 function structuredData(d) {
   const p = d.profile || {}, c = d.contact || {}, origin = 'https://inukshi.online/';
@@ -1142,7 +1169,7 @@ function render(d) {
 <section id="services" class="sec bt bb">
  <div class="wrap" style="display:flex;flex-direction:column;gap:56px">
   <div class="head"><div><span class="mono chip">02 — What I offer</span><h2 class="serif h2">Content that <em style="color:var(--c)">converts.</em></h2></div><p class="lede">${esc(d.services?.lede)}</p></div>
-  <div class="cards">${(d.services?.items || []).map((it, i) => `<article class="card" style="background:${[P.a, P.c, P.e, P.d][i % 4]}"><span class="serif no">${pad(i + 1)}</span><h3 class="serif">${esc(it.title)}</h3><p>${esc(it.body)}</p></article>`).join('')}</div>
+  <div class="cards">${(d.services?.items || []).map((it, i) => `<article class="card" style="background:${[P.a, P.c, P.e, P.d][i % 4]}"><span class="serif no">${pad(i + 1)}</span>${imgTag(it.image, '', '(max-width:860px) 90vw, 25vw') ? `<div class="pic">${imgTag(it.image, '', '(max-width:860px) 90vw, 25vw')}</div>` : ''}<h3 class="serif">${esc(it.title)}</h3><p>${esc(it.body)}</p></article>`).join('')}</div>
   <p class="serif closing">${esc(d.services?.closing)}</p>
  </div>
 </section>
@@ -1217,6 +1244,7 @@ ${showReviews ? `
 </section>`;
 
   initPostcard(PC);
+  initStripAuto();
 
   // work grid + tabs
   const reelBox = document.getElementById('reels');
