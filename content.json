@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Inukshi Senarathne — Content Creator",
+    "title": "Inukshiiiii — Content Creator",
     "palette": "blush",
     "gaId": "G-D2M02FESFK"
   },
@@ -40,7 +40,7 @@
     "about": true,
     "services": true,
     "work": true,
-    "casestudies": true,
+    "casestudies": false,
     "campaign": true,
     "news": true,
     "photos": true,
@@ -156,7 +156,7 @@
       "video": "images/uploads/1796113392760-snapgram-io-eldlfhn4zfjm.mp4"
     },
     {
-      "client": "B Classy Lifestyle ",
+      "client": "B Classy Lifestyle",
       "category": "Fashion",
       "link": "https://www.instagram.com/reel/DcyizmSNftt/?avpt=ZDIxZXZkZ2VyaHc5",
       "thumbnail": "images/uploads/1796111487215-dhnnwa-img-9824.jpg",
@@ -331,7 +331,7 @@
     ],
     "location": "Kandy / Colombo",
     "link": "linktr.ee/inukshiiiii",
-    "avatar": "images/uploads/1796108171132-ixnqsw-img-8792.jpg",
+    "avatar": "images/uploads/whatsapp-image-2026-12-01-at-16-02-21-mx4wz501jyx.jpg",
     "highlights": [
       {
         "label": "♡",
@@ -361,16 +361,8 @@
     "showMore": true
   },
   "news": {
-    "show": true,
+    "show": false,
     "intro": "Fashion bug Coming soon",
-    "items": [
-      {
-        "date": "December 5th",
-        "title": "",
-        "text": "",
-        "image": "",
-        "link": ""
-      }
-    ]
+    "items": []
   }
 }
