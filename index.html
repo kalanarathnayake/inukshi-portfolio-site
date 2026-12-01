@@ -494,8 +494,7 @@ function initMediaSwitch() {
   const text = tab.querySelector('.ig-tab-text');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cfg = window.IG_TAB_OPTIONS || {};            // { autoOpen: false, cue: true }
-  let seen = false;
-  try { seen = localStorage.getItem('igTabSeen') === '1'; } catch {}
+  const seen = false;   // hint + cue come back on every page load
   const setView = on => {
     media.dataset.view = on ? 'phone' : 'photos';
     tab.setAttribute('aria-pressed', on);
@@ -506,7 +505,6 @@ function initMediaSwitch() {
   };
   const markSeen = () => {
     media.classList.remove('cue', 'peek'); media.classList.add('seen');
-    try { localStorage.setItem('igTabSeen', '1'); } catch {}
   };
   tab.addEventListener('click', () => { markSeen(); setView(media.dataset.view !== 'phone'); });
 
