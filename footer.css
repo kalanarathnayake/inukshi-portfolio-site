@@ -1,38 +1,37 @@
 /* Site footer — "CTA card + columns" (design 2). No inline styles needed. */
 .ft {
   --ft-bg: var(--cream, #f8f3ec);     /* page background around the footer */
-  --ft-dark: var(--ink, #3a2228);     /* footer box: follows the site colour theme (and dark mode) */
+  --ft-dark: var(--ink, #3a2228);     /* footer: follows the site colour theme (and dark mode) */
   --ft-text: var(--cream, #f8f3ec);
   --ft-mute: color-mix(in srgb, var(--ft-text) 64%, transparent);
   --ft-line: color-mix(in srgb, var(--ft-text) 18%, transparent);
   --ft-accent: var(--a, #f2c4cf);     /* card + highlights: the theme's main tint */
-  --ft-shadow: var(--sh, #c9939d);    /* hard offset shadow, same as the photo cards */
   --ft-live: #7ed6a2;
   --ft-serif: 'Cormorant Garamond', Georgia, serif;
   --ft-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
-  background: var(--ft-bg);
-  text-align: left;
-  border-top: 2px solid var(--ft-dark);
-  padding: 56px clamp(16px, 4.5vw, 64px) 30px;
+  --ft-shadow: var(--sh, #b07a88);    /* card shadow (visible on the dark background) */
+  background: var(--ft-dark); color: var(--ft-text); text-align: left;
+  display: block; box-sizing: border-box; width: 100%; max-width: none; margin: 0; border-radius: 0;   /* full-bleed: edge to edge, no gap around it */
+  padding: 64px clamp(20px, 5vw, 80px) 28px;
 }
 .ft *, .ft *::before, .ft *::after { box-sizing: border-box; }
 .ft a { color: inherit; }
-.ft-inner { max-width: 1312px; margin: 0 auto; }
+.ft-inner { max-width: 1312px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
 .ft-ico { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ft-mono { font: 500 11px/1.4 var(--ft-mono); letter-spacing: .1em; text-transform: uppercase; }
 
 /* ---- pink CTA card ---- */
 .ft-cta {
-  position: relative; z-index: 2; margin-bottom: -90px;
+  position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between; gap: 24px 30px;
   padding: 32px 40px; border-radius: 28px;
   background: var(--ft-accent); color: var(--ft-dark);
-  border: 2px solid var(--ft-dark); box-shadow: -10px 10px 0 var(--ft-shadow);
+  border: 2px solid var(--ft-dark); box-shadow: 10px 10px 0 var(--ft-shadow);
   opacity: 0; transform: translateY(24px);
   transition: opacity .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
 }
 .ft.in .ft-cta { opacity: 1; transform: none; }
-.ft-cta:hover { box-shadow: -14px 14px 0 var(--ft-shadow); }
+.ft-cta:hover { box-shadow: 14px 14px 0 var(--ft-shadow); }
 .ft-who { display: flex; align-items: center; gap: 20px; min-width: 0; }
 .ft-avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 2px solid var(--ft-dark); flex: 0 0 auto; background: rgba(0, 0, 0, .06); }
 .ft-cta h2 { margin: 0; font: 700 clamp(30px, 3.2vw, 44px)/1 var(--ft-serif); color: var(--ft-dark); }
@@ -47,12 +46,12 @@
 .ft-btn:hover { transform: translateY(-2px); }
 .ft-btn.solid { background: var(--ft-dark); color: var(--ft-text); box-shadow: 4px 4px 0 var(--ft-text); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; font-family: var(--ft-mono); }
 .ft-btn.line { background: var(--ft-text); color: var(--ft-dark); }
-.ft-btn.line:hover { background: var(--ft-dark); color: var(--ft-text); }
+.ft-btn.line:hover { background: var(--ft-dark); color: var(--ft-accent); }
 .ft-btn .arr { transition: transform .2s; }
 .ft-btn:hover .arr { transform: translateX(4px); }
 
 /* ---- dark box ---- */
-.ft-box { background: var(--ft-dark); color: var(--ft-text); border-radius: 28px; padding: 130px 48px 28px; display: flex; flex-direction: column; gap: 34px; }
+.ft-box { display: flex; flex-direction: column; gap: 40px; }
 .ft-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; }
 .ft-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ft-col > .ft-mono { color: var(--ft-mute); margin-bottom: 2px; }
@@ -94,16 +93,17 @@
   .ft-cta { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 640px) {
-  .ft { padding: 28px 14px 18px; }
-  .ft-cta { padding: 24px 22px; border-radius: 22px; box-shadow: -6px 6px 0 var(--ft-shadow); margin-bottom: -70px; gap: 18px; }
-  .ft-cta:hover { box-shadow: -6px 6px 0 var(--ft-shadow); }
+  .ft { padding: 40px 18px 22px; }
+  .ft-inner { gap: 40px; }
+  .ft-cta { padding: 24px 22px; border-radius: 22px; box-shadow: 6px 6px 0 var(--ft-shadow); gap: 18px; }
+  .ft-cta:hover { box-shadow: 6px 6px 0 var(--ft-shadow); }
   .ft-who { align-items: flex-start; gap: 14px; }
   .ft-avatar { width: 56px; height: 56px; }
   .ft-actions, .ft-btn.solid { width: 100%; }
   .ft-btn { flex: 1 1 auto; }
-  .ft-box { padding: 100px 22px 22px; border-radius: 22px; gap: 28px; }
+  .ft-box { gap: 28px; }
   .ft-cols { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
-  .ft-col.about, .ft-col.follow { grid-column: 1 / -1; }
+  .ft-col.ft-about, .ft-col.follow { grid-column: 1 / -1; }
   .ft-name { font-size: 38px; }
   .ft-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
 }

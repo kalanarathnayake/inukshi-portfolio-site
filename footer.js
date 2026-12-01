@@ -73,7 +73,7 @@
         '</div>' +
         '<div class="ft-box">' +
           '<div class="ft-cols">' +
-            '<div class="ft-col about"><span class="ft-name">' + esc(first) + '<span>.</span></span>' +
+            '<div class="ft-col ft-about"><span class="ft-name">' + esc(first) + '<span>.</span></span>' +
               '<p class="ft-bio">' + esc(f.bio || p.intro || '') + '</p>' +
               (f.availability ? '<span class="ft-avail"><i aria-hidden="true"></i>' + esc(f.availability) + '</span>' : '') + '</div>' +
             (explore ? '<nav class="ft-col" aria-label="Footer"><span class="ft-mono">Explore</span>' + explore + '</nav>' : '') +
