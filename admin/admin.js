@@ -1632,7 +1632,7 @@ function fitFrames() {
   pv.stage.classList.toggle('phone', pv.mode === 'phone');
   for (const f of pv.frames) {
     if (pv.mode === 'desktop') {
-      const w = 1280, sc = W / w;
+      const w = 1440, sc = W / w;
       f.style.width = w + 'px'; f.style.height = (H / sc) + 'px'; f.style.transform = `scale(${sc})`; f.style.left = '0px';
     } else {
       const w = 390, sc = Math.min(1, W / (w + 24));
