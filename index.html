@@ -7,8 +7,9 @@
 <meta name="description" content="Freelance content creator in Sri Lanka — UGC, Reels and brand collaborations for fashion, food, beauty and travel. See my work and let’s collab.">
 <link rel="canonical" href="https://inukshi.online/">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- link previews (WhatsApp, Instagram, LinkedIn, Facebook, X) -->
 <meta property="og:type" content="website">
@@ -79,7 +80,7 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 #top>.hero{position:relative;z-index:1}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:64px 72px}
 .hero-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.hero h1{margin:0;font-weight:700;font-size:clamp(68px,12vw,176px);line-height:.86;letter-spacing:-.04em}
+.hero h1{margin:0;font-weight:700;overflow-wrap:break-word;font-size:clamp(48px,12vw,176px);line-height:.86;letter-spacing:-.04em}
 .hero h1 span{font-style:italic;font-weight:600}
 .hero p{margin:0;max-width:520px;font-size:20px;font-weight:500}
 .hero-pic{flex:1 1 340px;min-width:0;max-width:480px;position:relative;padding:24px}
@@ -313,7 +314,7 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 
 /* contact */
 #contact{background:var(--c)}
-#contact h2{margin:0;font-weight:700;font-size:clamp(72px,13vw,196px);line-height:.84;letter-spacing:-.045em}
+#contact h2{margin:0;font-weight:700;overflow-wrap:break-word;font-size:clamp(50px,13vw,196px);line-height:.84;letter-spacing:-.045em}
 .contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px)}
 /* ===== theme toggle, WhatsApp button, What's new ===== */
@@ -345,6 +346,24 @@ footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px
 .cookie-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px}
 
+/* iPad mini portrait / narrow windows: give the About photo block its own row, centred */
+@media (min-width:761px) and (max-width:1024px){.about-media{flex-basis:100%;max-width:600px;margin:0 auto}}
+
+/* lightbox */
+.tile.zoom{display:block;width:100%;padding:0;font:inherit;color:inherit;cursor:zoom-in}
+.tile.zoom:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.lb{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(12,10,9,.94);padding:56px 12px;touch-action:pan-y}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;user-select:none;-webkit-user-drag:none}
+.lb button{position:absolute;width:48px;height:48px;border-radius:999px;border:2px solid #f8f3ec;background:rgba(0,0,0,.4);color:#f8f3ec;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:focus-visible{outline:3px solid #f8f3ec;outline-offset:3px}
+.lb .lb-x{top:12px;right:12px}.lb .lb-p{left:12px;top:50%;transform:translateY(-50%)}.lb .lb-n{right:12px;top:50%;transform:translateY(-50%)}
+.lb .lb-c{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#f8f3ec;font-size:12px}
+@media (max-width:600px){.lb .lb-p,.lb .lb-n{top:auto;bottom:8px;transform:none}}
+.preview-bar{position:sticky;top:0;z-index:70;background:#e4572e;color:#fff;text-align:center;padding:8px 16px;font:600 13px/1.4 -apple-system,sans-serif}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--cream)}
+.skip:focus{top:12px}
+
 @media (max-width:860px){
   .menu-btn{display:inline-flex}
   .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--a);border-bottom:2px solid var(--ink);flex-direction:column;align-items:stretch;padding:8px 20px 20px;gap:0}
@@ -368,6 +387,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </style>
 </head>
 <body>
+<a class="skip" href="#app">Skip to content</a>
 <header>
 <nav class="nav" aria-label="Main">
 <a href="#top" class="logo serif" id="logo">Inukshi</a>
@@ -386,7 +406,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </div>
 </nav>
 </header>
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 <footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span><button type="button" class="mono cookie-link" id="cookieLink" hidden>Cookie settings</button></div></footer>
 
 <script>
@@ -400,9 +420,9 @@ const PALETTES = {
   blush:    { ink:'#3a2228', cream:'#fdf5f3', strong:'#a14a5f', a:'#f2c4cc', b:'#e3a3ae', c:'#f8dfe2', d:'#e8ccd0', e:'#fbe9e4', sh:'#c9939d' },
   sage:     { ink:'#1f2b24', cream:'#f5f7f2', strong:'#4f6b58', a:'#c9d8c5', b:'#a9bfa6', c:'#e1eadc', d:'#d2dccd', e:'#edf1e6', sh:'#93a98f' },
   ocean:    { ink:'#13263a', cream:'#f4f8fb', strong:'#2b6a9e', a:'#bcd7ec', b:'#94bddc', c:'#dcebf5', d:'#c9d9e6', e:'#e8f2f8', sh:'#7fa6c4' },
-  terracotta:{ ink:'#2f1d16', cream:'#fbf4ee', strong:'#b4572f', a:'#efc0a4', b:'#e09f7d', c:'#f6dccb', d:'#e6cbbb', e:'#f9e8da', sh:'#c98d6c' },
+  terracotta:{ ink:'#2f1d16', cream:'#fbf4ee', strong:'#a44d29', a:'#efc0a4', b:'#e09f7d', c:'#f6dccb', d:'#e6cbbb', e:'#f9e8da', sh:'#c98d6c' },
   lavender: { ink:'#261f38', cream:'#f8f6fc', strong:'#6b55b0', a:'#d4c8f0', b:'#b9a8e3', c:'#e8e1f7', d:'#d9d2ea', e:'#f1ecfa', sh:'#a596cf' },
-  sunset:   { ink:'#2d1a2e', cream:'#fff6ef', strong:'#d2453d', a:'#ffb38a', b:'#ff8f7a', c:'#ffd9a8', d:'#f7b8c9', e:'#ffe7b8', sh:'#2d1a2e' }
+  sunset:   { ink:'#2d1a2e', cream:'#fff6ef', strong:'#bb3a33', a:'#ffb38a', b:'#ff8f7a', c:'#ffd9a8', d:'#f7b8c9', e:'#ffe7b8', sh:'#2d1a2e' }
 };
 const ICON = {
   image: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
@@ -423,11 +443,22 @@ const handle = h => String(h || '').trim().replace(/^@/, '');
 let FOCUS = {};
 const FOCUS_RE = /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/;
 const focusStyle = src => FOCUS_RE.test(FOCUS[src] || '') ? ` style="object-position:${FOCUS[src]}"` : '';
-function tile(src, label, bg, extraClass = '', style = '') {
-  const url = safeUrl(src);
-  const inner = url
-    ? `<img src="${esc(url)}" alt="${esc(label)}" loading="lazy"${focusStyle(src)}>`
-    : `<div class="ph">${ICON.image}<span class="mono">${esc(label)}</span></div>`;
+// uploads get a 640px "-sm" copy from the admin; phones load that instead of the full photo
+const SM_RE = /^images\/uploads\/[^/]+\.jpg$/;
+const smallOf = src => SM_RE.test(src || '') ? src.replace(/\.jpg$/, '-sm.jpg') : '';
+const PREVIEW_IMG = {};   // admin preview: freshly uploaded images as blob: URLs
+function imgTag(src, alt, sizes = '(max-width:860px) 50vw, 33vw', lazy = true) {
+  const url = PREVIEW_IMG[src] || safeUrl(src);
+  if (!url) return '';
+  const sm = PREVIEW_IMG[src] ? '' : smallOf(src);
+  const set = sm ? ` srcset="${esc(sm)} 640w, ${esc(url)} 1600w" sizes="${sizes}"` : '';
+  return `<img src="${esc(url)}"${set} alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}${focusStyle(src)}>`;
+}
+// a missing -sm file falls back to the full image
+document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && t.srcset) { t.removeAttribute('srcset'); t.removeAttribute('sizes'); } }, true);
+function tile(src, label, bg, extraClass = '', style = '', zoom = null) {
+  const inner = imgTag(src, label) || `<div class="ph">${ICON.image}<span class="mono">${esc(label)}</span></div>`;
+  if (zoom && imgTag(src, label)) return `<button type="button" class="tile zoom ${extraClass}" data-gallery="${zoom[0]}" data-idx="${zoom[1]}" aria-label="${esc(label)} — open full size" style="background:${bg};${style}">${inner}</button>`;
   return `<div class="tile ${extraClass}" style="background:${bg};${style}">${inner}</div>`;
 }
 
@@ -746,11 +777,23 @@ function render(d) {
 
   // ---------- photos ----------
   const shapes = [[5,8],[4,5],[3,5],[7,3],[4,6],[4,6],[4,6],[8,4],[4,4]];
+  const who = [p.firstName, p.lastName].filter(Boolean).join(' ');
+  const galPhotos = (d.photography?.photos || []).filter(src => PREVIEW_IMG[src] || safeUrl(src));
+  const galProducts = (d.photography?.products || []).filter(src => PREVIEW_IMG[src] || safeUrl(src));
+  const brandName = d.photography?.featuredClient;
+  GALLERIES = {
+    photos: galPhotos.map((src, i) => ({ src, alt: `Photo ${i + 1} of ${galPhotos.length}${who ? ' by ' + who : ''}` })),
+    products: galProducts.map((src, i) => ({ src, alt: `Product photo ${i + 1} of ${galProducts.length}${brandName ? ' for ' + brandName : ''}` }))
+  };
   const photos = (d.photography?.photos || []).map((src, i) => {
     const [w, h] = shapes[i % shapes.length];
-    return tile(src, `Frame ${pad(i + 1)}`, cycle[i % cycle.length], '', `grid-column:span ${w};grid-row:span ${h}`);
+    const gi = galPhotos.indexOf(src);
+    return tile(src, gi >= 0 ? GALLERIES.photos[gi].alt : `Frame ${pad(i + 1)}`, cycle[i % cycle.length], '', `grid-column:span ${w};grid-row:span ${h}`, gi >= 0 ? ['photos', gi] : null);
   }).join('');
-  const products = (d.photography?.products || []).map((src, i) => tile(src, `Product ${pad(i + 1)}`, cycle[(i + 2) % cycle.length])).join('');
+  const products = (d.photography?.products || []).map((src, i) => {
+    const gi = galProducts.indexOf(src);
+    return tile(src, gi >= 0 ? GALLERIES.products[gi].alt : `Product ${pad(i + 1)}`, cycle[(i + 2) % cycle.length], '', '', gi >= 0 ? ['products', gi] : null);
+  }).join('');
 
   const reelTile = (r, label, bg, cls = '') => {
     const url = safeUrl(r.link);
@@ -949,12 +992,74 @@ menuBtn.addEventListener('click', () => {
 });
 links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
 
+/* ===== Lightbox: full photo, arrows / swipe / Esc ===== */
+let GALLERIES = {};
+const lb = document.createElement('div');
+lb.className = 'lb'; lb.hidden = true;
+lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
+lb.innerHTML = '<img alt=""><button type="button" class="lb-x" aria-label="Close">✕</button><button type="button" class="lb-p" aria-label="Previous photo">‹</button><button type="button" class="lb-n" aria-label="Next photo">›</button><span class="lb-c mono" aria-live="polite"></span>';
+document.body.append(lb);
+let lbList = [], lbI = 0, lbReturn = null;
+const lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.lb-c');
+const lbShow = i => {
+  lbI = (i + lbList.length) % lbList.length;
+  const it = lbList[lbI];
+  lbImg.src = PREVIEW_IMG[it.src] || safeUrl(it.src); lbImg.alt = it.alt;
+  lbCount.textContent = `${lbI + 1} / ${lbList.length}`;
+  lb.querySelectorAll('.lb-p,.lb-n').forEach(b => { b.hidden = lbList.length < 2; });
+};
+const lbOpen = (name, i, from) => {
+  lbList = GALLERIES[name] || []; if (!lbList.length) return;
+  lbReturn = from; lb.hidden = false; document.body.style.overflow = 'hidden';
+  lbShow(i); lb.querySelector('.lb-x').focus();
+  if (window.gtag) gtag('event', 'photo_open', { gallery: name, index: i + 1 });
+};
+const lbClose = () => { lb.hidden = true; lbImg.removeAttribute('src'); document.body.style.overflow = ''; if (lbReturn) lbReturn.focus(); };
+document.addEventListener('click', e => { const b = e.target.closest('.tile.zoom'); if (b) lbOpen(b.dataset.gallery, +b.dataset.idx, b); });
+lb.addEventListener('click', e => {
+  if (e.target.closest('.lb-x') || e.target === lb) lbClose();
+  else if (e.target.closest('.lb-p')) lbShow(lbI - 1);
+  else if (e.target.closest('.lb-n')) lbShow(lbI + 1);
+});
+document.addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') lbClose();
+  else if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+  else if (e.key === 'ArrowRight') lbShow(lbI + 1);
+  else if (e.key === 'Tab') {   // keep focus inside the viewer
+    const f = [...lb.querySelectorAll('button:not([hidden])')], k = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+});
+let lbX = null;
+lb.addEventListener('touchstart', e => { lbX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 40) lbShow(lbI + (dx < 0 ? 1 : -1)); });
+
+/* ===== Admin preview: ?preview=1 renders the admin's unsaved draft from this browser ===== */
+const PREVIEW_KEY = 'portfolio-admin-preview';
+const IS_PREVIEW = new URLSearchParams(location.search).has('preview');
+function readPreview() {
+  try {
+    const v = JSON.parse(localStorage.getItem(PREVIEW_KEY) || 'null');
+    if (!v || typeof v.data !== 'object') return null;
+    for (const [k, u] of Object.entries(v.previews || {})) if (/^blob:/.test(u)) PREVIEW_IMG[k] = u;
+    return v.data;
+  } catch { return null; }
+}
+if (IS_PREVIEW) {
+  const bar = document.createElement('div');
+  bar.className = 'preview-bar'; bar.setAttribute('role', 'status');
+  bar.textContent = 'Preview of unsaved changes — not live yet. Updates as you edit in the admin.';
+  document.body.prepend(bar);
+  addEventListener('storage', e => { if (e.key === PREVIEW_KEY) { const d = readPreview(); if (d) render(d); } });
+}
+
 const PARTS = ['profile', 'services', 'work', 'campaign', 'photography', 'brands', 'reviews', 'instagram', 'news'];
 const OPTIONAL = new Set(['instagram', 'news']);   // the site still works if these files are missing
 Promise.all(PARTS.map(n => fetch(`content/${n}.json`, { cache: 'no-store' })
   .then(r => { if (!r.ok) { if (OPTIONAL.has(n)) return {}; throw new Error(n + ': ' + r.status); } return r.json(); })
   .catch(e => { if (OPTIONAL.has(n)) return {}; throw e; })))
-  .then(parts => render(Object.assign({}, ...parts)))
+  .then(parts => render((IS_PREVIEW && readPreview()) || Object.assign({}, ...parts)))
   .catch(err => {
     document.getElementById('app').innerHTML = `<section class="sec"><div class="wrap"><h1 class="serif h2">Couldn’t load the content</h1><p>Open this site through a web server (GitHub Pages, or <code>python3 -m http.server</code> locally), not by double-clicking the file.</p></div></section>`;
     console.error(err);

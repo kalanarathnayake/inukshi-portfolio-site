@@ -14,6 +14,7 @@ const LOCK_AFTER_MS = 20 * 60 * 1000; // auto-lock after 20 minutes without acti
 const PBKDF2_ROUNDS = 600000;
 const MAX_IMAGE_INPUT = 20 * 1024 * 1024;
 const MAX_IMAGE_SIDE = 1600;
+const SMALL_SIDE = 640;
 
 // What can be edited, section by section. Each section is one file in /content.
 const SECTIONS = [
@@ -303,6 +304,7 @@ $('forgetBtn').addEventListener('click', () => {
 });
 
 function lock() {
+  try { localStorage.removeItem(PREVIEW_KEY); } catch {}
   TOKEN = null;
   clearTimeout(idleTimer);
   show(hasSavedToken() ? 'unlockView' : 'setupView');
@@ -350,7 +352,17 @@ function renderTabs() {
   })));
 }
 
+// Live preview: the site opened with ?preview=1 in this browser reads the draft from here.
+const PREVIEW_KEY = 'portfolio-admin-preview';
+let previewTimer;
+function pushPreview() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    try { localStorage.setItem(PREVIEW_KEY, JSON.stringify({ data: Object.assign({}, ...Object.values(state.data)), previews: state.previews, at: Date.now() })); } catch {}
+  }, 300);
+}
 function changed() {
+  pushPreview();
   const f = SECTIONS[state.current].file;
   const d = isDirty(f);
   $('saveBtn').disabled = !d;
@@ -544,6 +556,16 @@ async function uploadImage(f) {
     const path = `images/uploads/${Date.now()}-${rand}-${base}.${keepPng ? 'png' : 'jpg'}`;
     const bytes = new Uint8Array(await blob.arrayBuffer());
     await putFile(path, bytesToB64(bytes), `Upload ${path.split('/').pop()}`);
+    // phone-sized copy (640px wide) next to it: the site loads this on small screens
+    if (!keepPng && canvas.width > SMALL_SIDE) {
+      busy('Making a phone-sized copy…');
+      const k = SMALL_SIDE / canvas.width;
+      const sm = el('canvas', { width: SMALL_SIDE, height: Math.round(canvas.height * k) });
+      sm.getContext('2d').drawImage(canvas, 0, 0, sm.width, sm.height);
+      const smBlob = await new Promise(r => sm.toBlob(r, 'image/jpeg', 0.8));
+      const smPath = path.replace(/\.jpg$/, '-sm.jpg');
+      if (smBlob) await putFile(smPath, bytesToB64(new Uint8Array(await smBlob.arrayBuffer())), `Upload ${smPath.split('/').pop()}`);
+    }
     state.previews[path] = URL.createObjectURL(blob);
     return path;
   } finally { busy(); }
