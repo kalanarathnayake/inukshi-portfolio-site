@@ -367,5 +367,16 @@
     "show": false,
     "intro": "Fashion bug Coming soon",
     "items": []
+  },
+  "footer": {
+    "ctaTitle": "Got a brand to grow?",
+    "ctaEm": "Let’s talk.",
+    "ctaSub": "I reply within 24 hours · UGC, reels, brand collabs",
+    "bio": "",
+    "availability": "",
+    "linkedinSub": "Work with me",
+    "privacyUrl": "",
+    "creditName": "KGRDevelopmentS",
+    "creditUrl": ""
   }
 }

@@ -351,7 +351,6 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 /* contact */
 /* postcard look: always a mocha table with a cream card, in light and dark mode */
 #contact{--ink:#1e1220;--cream:#fdf5f0;--a:#f6d9c7;--strong:#f0b08a;--sh:#3a2a2c;background:#5a4a47;color:#fdf5f0}
-footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px)}
 /* ===== theme toggle, WhatsApp button, What's new ===== */
 .theme-btn{width:44px;height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
 .nav-right{display:flex;align-items:center;gap:10px;order:3}
@@ -384,9 +383,6 @@ footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px
 .consent p{margin:0;flex:1 1 260px;font-size:14px;line-height:1.5}
 .consent div{display:flex;gap:8px}
 .consent button{min-height:40px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);font:inherit;font-size:12px;cursor:pointer}
-.cookie-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px}
-.dev-credit{margin:16px 0 0;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 
 /* iPad mini portrait / narrow windows: give the About photo block its own row, centred */
 @media (min-width:761px) and (max-width:1024px){.about-media{flex-basis:100%;max-width:600px;margin:0 auto}}
@@ -518,6 +514,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;flex-wrap:wrap;width:auto}.tile,.btn{transition:none}.tile:hover,.btn:hover{transform:none}}
 </style>
+<link rel="stylesheet" href="footer.css">
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
@@ -541,9 +538,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </header>
 <main id="app" tabindex="-1"></main>
 <button type="button" class="to-top" id="toTop" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span><button type="button" class="mono cookie-link" id="cookieLink" hidden>Cookie settings</button></div><p class="mono dev-credit">Developed by KGRDevelopmentS</p></footer>
+<footer id="siteFooter" class="ft"></footer>
 
 <script src="site-hooks.js"></script>
+<script src="footer.js"></script>
 <script>
 const PALETTES = {
   latte:    { ink:'#2e2823', cream:'#f8f3ec', strong:'#6f5e4f', a:'#dccbb7', b:'#c8ad90', c:'#ebe1d3', d:'#d3c9bc', e:'#f1e6d6', sh:'#b9a68f' },
@@ -790,6 +788,7 @@ function initAnalytics(rawId) {
     document.body.classList.add('consent-open');
   };
   if (link) { link.hidden = false; link.onclick = banner; }
+  window.openCookieSettings = banner;   // used by the footer's “Cookie settings” button
   const c = getConsent();
   if (c === 'yes') loadGA(id); else if (c !== 'no') banner();
 
@@ -1146,8 +1145,6 @@ function render(d) {
   document.title = d.site?.title || `${p.firstName} ${p.lastName}`;
   { const li = document.querySelector('.logo-img'); if (li) li.src = PREVIEW_IMG[d.site?.logo] || safeUrl(d.site?.logo) || 'icon-192.png'; }
   document.getElementById('logo').textContent = String(p.headerName || '').trim() || p.firstName || '';
-  document.getElementById('footName').innerHTML = `${esc(p.firstName)}<span style="color:var(--a);font-style:normal">.</span>`;
-  document.getElementById('footNote').textContent = `Content creator — Sri Lanka — © ${new Date().getFullYear()}`;
 
   const email = String(c.email || '').trim();
   const words = (d.niches || []);
@@ -1480,7 +1477,11 @@ lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.ch
 })();
 Object.assign(PREVIEW_IMG, SiteHooks.images);
 SiteHooks.load()
-  .then(d => { render(d); SiteHooks.afterRender(d); })
+  .then(d => {
+    render(d); renderFooter(d);
+    const cs = document.querySelector('#siteFooter [data-cookie-settings]'); if (cs && typeof window.openCookieSettings !== 'function') cs.hidden = true;   // no analytics = no cookie banner
+    SiteHooks.afterRender(d);
+  })
   .catch(err => {
     document.getElementById('app').innerHTML = `<section class="sec"><div class="wrap"><h1 class="serif h2">Couldn’t load the content</h1><p>Open this site through a web server (GitHub Pages, or <code>python3 -m http.server</code> locally), not by double-clicking the file.</p></div></section>`;
     console.error(err);

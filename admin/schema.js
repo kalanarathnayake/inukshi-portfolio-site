@@ -254,6 +254,23 @@ window.ADMIN_SCHEMA = {
       ],
     },
     {
+      id: 'footer', label: 'Footer', icon: 'heart', anchor: 'siteFooter',
+      blurb: 'The pink “Let’s talk” card and the bottom of every page.',
+      groups: [
+        { fields: [
+          { path: 'footer.ctaTitle', type: 'text', label: 'Card heading', max: 40, hint: 'e.g. Got a brand to grow?' },
+          { path: 'footer.ctaEm', type: 'text', label: 'Heading — italic ending', max: 24, hint: 'e.g. Let’s talk.' },
+          { path: 'footer.ctaSub', type: 'text', label: 'Small line under the heading', max: 80 },
+          { path: 'footer.bio', type: 'textarea', label: 'Short bio', max: 160, hint: 'Leave empty to use your intro.' },
+          { path: 'footer.availability', type: 'text', label: 'Availability', max: 40, hint: 'e.g. Booking collabs for January — leave empty to hide the green dot.' },
+          { path: 'footer.linkedinSub', type: 'text', label: 'LinkedIn button small text', max: 24, hint: 'e.g. Work with me' },
+          { path: 'footer.privacyUrl', type: 'url', label: 'Privacy page link (optional)' },
+          { path: 'footer.creditName', type: 'text', label: 'Developer credit', max: 40 },
+          { path: 'footer.creditUrl', type: 'url', label: 'Developer link (optional)' },
+        ]},
+      ],
+    },
+    {
       id: 'settings', label: 'Look & settings', icon: 'gear', anchor: 'top',
       blurb: 'Colours, browser tab title and analytics.',
       groups: [
