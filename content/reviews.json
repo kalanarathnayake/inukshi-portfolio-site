@@ -1,6 +1,8 @@
 {
   "reviews": {
-    "show": false,
-    "screenshots": []
+    "show": true,
+    "screenshots": [
+      ""
+    ]
   }
 }
