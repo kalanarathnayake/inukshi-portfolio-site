@@ -360,6 +360,12 @@ footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px
   box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
 .wa-float:hover{transform:translate(-2px,-2px) scale(1.05)}
 .consent-open .wa-float{display:none}
+.to-top{display:none;position:fixed;right:18px;bottom:18px;z-index:39;width:48px;height:48px;border-radius:999px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:-3px 3px 0 var(--sh);align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:760px){.to-top{display:flex}body:has(.wa-float) .to-top{bottom:88px}}
+.consent-open .to-top{display:none}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+
 #news{background:var(--e)}
 .news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
 .news article{background:var(--cream);border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 var(--sh);display:flex;flex-direction:column}
@@ -532,6 +538,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </nav>
 </header>
 <main id="app" tabindex="-1"></main>
+<button type="button" class="to-top" id="toTop" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer><div class="wrap"><span class="serif" id="footName" style="font-size:26px;font-weight:700;font-style:italic"></span><span class="mono" id="footNote"></span><button type="button" class="mono cookie-link" id="cookieLink" hidden>Cookie settings</button></div></footer>
 
 <script src="site-hooks.js"></script>
@@ -1135,7 +1142,7 @@ function render(d) {
   const P = pal, p = d.profile || {}, s = d.stats || {}, c = d.contact || {};
   const cycle = [P.a, P.c, P.e, P.b, P.cream];
   document.title = d.site?.title || `${p.firstName} ${p.lastName}`;
-  document.getElementById('logo').textContent = p.firstName || '';
+  document.getElementById('logo').textContent = String(p.headerName || '').trim() || p.firstName || '';
   document.getElementById('footName').innerHTML = `${esc(p.firstName)}<span style="color:var(--a);font-style:normal">.</span>`;
   document.getElementById('footNote').textContent = `Content creator — Sri Lanka — © ${new Date().getFullYear()}`;
 
@@ -1438,6 +1445,12 @@ lb.addEventListener('touchstart', e => { lbX = e.touches[0].clientX; }, { passiv
 lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 40) lbShow(lbI + (dx < 0 ? 1 : -1)); });
 
 /* ===== Admin preview: ?preview=1 renders the admin's unsaved draft from this browser ===== */
+(() => {
+  const b = document.getElementById('toTop'); if (!b) return;
+  const upd = () => b.classList.toggle('show', scrollY > 600);
+  addEventListener('scroll', upd, { passive: true }); upd();
+  b.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }));
+})();
 Object.assign(PREVIEW_IMG, SiteHooks.images);
 SiteHooks.load()
   .then(d => { render(d); SiteHooks.afterRender(d); })

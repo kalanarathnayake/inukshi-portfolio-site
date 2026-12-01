@@ -53,6 +53,7 @@ window.ADMIN_SCHEMA = {
         { label: 'About you', fields: [
           { path: 'profile.firstName', type: 'text', label: 'First name', max: 30, required: true },
           { path: 'profile.lastName', type: 'text', label: 'Last name', max: 30 },
+          { path: 'profile.headerName', type: 'text', label: 'Name in the top bar', max: 24, hint: 'The name next to your logo at the top of every page. Leave empty to use your first name.' },
           { path: 'profile.heroLabel', type: 'text', label: 'Small label above your name', max: 60, hint: 'e.g. Freelance content creator • Sri Lanka' },
           { path: 'profile.intro', type: 'textarea', label: 'Short intro', max: 300, required: true },
           { path: 'profile.about', type: 'textarea', label: 'About me', max: 500, rows: 4 },
