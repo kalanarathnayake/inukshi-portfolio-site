@@ -14,7 +14,56 @@
       "images/uploads/1796119091972-lygz3w-c7a965bf-12ca-4e10-bc2b-c84448d87a33.jpg"
     ],
     "featuredClient": "",
-    "products": []
+    "products": [
+      {
+        "image": "images/instagram/post-2.jpg",
+        "tag": "Fashion",
+        "brand": "Fashion Bug",
+        "title": "Branch opening look",
+        "note": "Reel + story for the new branch launch.",
+        "link": ""
+      },
+      {
+        "image": "images/instagram/post-3.jpg",
+        "tag": "Event",
+        "brand": "Wedding styling",
+        "title": "Sage saree moments",
+        "note": "Soft-light portraits at a floral venue.",
+        "link": ""
+      },
+      {
+        "image": "images/instagram/post-1.jpg",
+        "tag": "Lifestyle",
+        "brand": "Garden shoot",
+        "title": "Golden-hour garden",
+        "note": "Natural light and greenery, shot on iPhone.",
+        "link": ""
+      },
+      {
+        "image": "images/uploads/1796118807535-5bupgw-img-2583.jpg",
+        "tag": "Fashion",
+        "brand": "Evening wear",
+        "title": "Red-carpet ready",
+        "note": "Full-length portrait for a launch night.",
+        "link": ""
+      },
+      {
+        "image": "images/uploads/1796118822876-twlxyw-img-9861.jpg",
+        "tag": "Studio",
+        "brand": "Personal brand",
+        "title": "Clean studio portrait",
+        "note": "White-backdrop shot for profiles & press.",
+        "link": ""
+      },
+      {
+        "image": "",
+        "tag": "Coming soon",
+        "brand": "Your brand",
+        "title": "Your product here",
+        "note": "Let’s create something together.",
+        "link": "#contact"
+      }
+    ]
   },
   "focus": {
     "images/uploads/1796118849341-aihmca-img-1330.jpg": "50% 37%",
