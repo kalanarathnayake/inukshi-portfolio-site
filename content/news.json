@@ -2,6 +2,14 @@
   "news": {
     "show": true,
     "intro": "Fashion bug Coming soon",
-    "items": []
+    "items": [
+      {
+        "date": "December 5th",
+        "title": "",
+        "text": "",
+        "image": "",
+        "link": ""
+      }
+    ]
   }
 }
