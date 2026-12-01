@@ -363,15 +363,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .case .res span{padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:12px}
 .case .more{align-self:flex-start}
 /* contact form */
-.cform{margin-top:40px;max-width:640px;display:grid;gap:14px;padding:24px;border:2px solid var(--ink);border-radius:22px;background:var(--cream);box-shadow:6px 6px 0 var(--sh)}
-.cform h3{margin:0;font-size:30px}
-.cform label{display:grid;gap:6px;font-size:12px}
-.cform input,.cform select,.cform textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);width:100%;box-sizing:border-box}
-.cform textarea{min-height:120px;resize:vertical}
-.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:600px){.cform .two{grid-template-columns:1fr}}
+.cform{margin-top:8px;width:100%;max-width:600px;display:grid;gap:10px;padding:18px 20px 16px;border:2px solid var(--ink);border-radius:20px;background:var(--cream);box-shadow:5px 5px 0 var(--sh)}
+.cform .ch{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cform h3{margin:0;font-size:24px;line-height:1.1}
+.cform .sub{font-size:11px;opacity:.7}
+.cform label{display:grid;gap:4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;min-width:0}
+.cform input,.cform select,.cform textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;padding:9px 12px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);width:100%;box-sizing:border-box;min-height:42px}
+.cform select{appearance:none;-webkit-appearance:none;padding-right:34px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+.cform select option{color:#222}
+.cform textarea{min-height:84px;resize:vertical;line-height:1.45}
+.cform input:focus-visible,.cform select:focus-visible,.cform textarea:focus-visible{outline:none;border-color:var(--strong);box-shadow:0 0 0 3px color-mix(in srgb,var(--strong) 35%,transparent)}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.cform{padding:16px}.cform .two{grid-template-columns:1fr}}
+.cform .foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+.cform .foot .btn{min-height:44px;padding:0 24px;font-size:12px;flex:none}
+.cform .fmsg{margin:0;flex:1 1 180px;min-height:1.2em;font-size:13px;line-height:1.35}
 .cform .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.cform .fmsg{margin:0;min-height:1.4em;font-size:14px}
 .cform button[disabled]{opacity:.6;cursor:wait}
 .statnote{margin:4px 0 0;font-size:11px;opacity:.75}
 /* lightbox */
@@ -803,16 +810,15 @@ function caseStudies(list) {
 }
 function contactForm(key, name) {
   if (!/^[0-9a-f-]{36}$/i.test(key || '')) return '';
-  return `<form class="cform" id="cform" novalidate>
-    <h3 class="serif">Send an enquiry</h3>
-    <div class="two"><label><span class="mono">Your name</span><input name="name" required autocomplete="name" maxlength="100"></label>
-    <label><span class="mono">Brand / company</span><input name="brand" autocomplete="organization" maxlength="100"></label></div>
-    <div class="two"><label><span class="mono">Email</span><input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+  return `<form class="cform" id="cform" novalidate aria-label="Send an enquiry">
+    <div class="ch"><h3 class="serif">Send an enquiry</h3><span class="mono sub">Usually replies within 1–2 days</span></div>
+    <div class="two"><label><span class="mono">Name</span><input name="name" required autocomplete="name" maxlength="100"></label>
+    <label><span class="mono">Email</span><input name="email" type="email" required autocomplete="email" maxlength="120"></label></div>
+    <div class="two"><label><span class="mono">Brand / company</span><input name="brand" autocomplete="organization" maxlength="100"></label>
     <label><span class="mono">Budget (optional)</span><select name="budget"><option value="">Not sure yet</option><option>Under $100</option><option>$100 – $300</option><option>$300 – $1,000</option><option>$1,000+</option><option>Product exchange</option></select></label></div>
-    <label><span class="mono">What would you like to create?</span><textarea name="message" required maxlength="2000"></textarea></label>
+    <label><span class="mono">What would you like to create?</span><textarea name="message" required maxlength="2000" placeholder="A few lines about the product, timing and ideas"></textarea></label>
     <label class="hp" aria-hidden="true">Leave empty<input name="botcheck" tabindex="-1" autocomplete="off"></label>
-    <button class="btn dark mono" type="submit" style="box-shadow:5px 5px 0 var(--a)">Send enquiry</button>
-    <p class="fmsg" role="status" aria-live="polite"></p></form>`;
+    <div class="foot"><button class="btn dark mono" type="submit" style="box-shadow:4px 4px 0 var(--a)">Send enquiry →</button><p class="fmsg" role="status" aria-live="polite"></p></div></form>`;
 }
 function initContactForm(key, name) {
   const f = document.getElementById('cform'); if (!f) return;
