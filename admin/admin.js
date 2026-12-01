@@ -39,7 +39,9 @@ const SECTIONS = [
     { key: 'contact', type: 'group', label: 'Contact', fields: [
       { key: 'email', type: 'email', label: 'Email' },
       { key: 'instagram', type: 'handle', label: 'Instagram username', hint: 'Without the @' },
-      { key: 'tiktok', type: 'handle', label: 'TikTok username', hint: 'Without the @' }
+      { key: 'tiktok', type: 'handle', label: 'TikTok username', hint: 'Without the @' },
+      { key: 'whatsapp', type: 'string', label: 'WhatsApp number', hint: 'With country code, e.g. 94771234567. Shows a floating WhatsApp button. Leave empty to hide it.' },
+      { key: 'whatsappMessage', type: 'text', label: 'WhatsApp first message (optional)', hint: 'Text that is pre-filled when someone taps the button.' }
     ]},
     { key: 'site', type: 'group', label: 'Look', fields: [
       { key: 'palette', type: 'select', label: 'Colour theme', options: ['latte', 'stone', 'olive', 'blush', 'sage', 'ocean', 'terracotta', 'lavender', 'pop', 'tropical', 'candy', 'sunset'] },
@@ -64,7 +66,7 @@ const SECTIONS = [
       { key: 'category', type: 'string', label: 'Category', hint: 'e.g. Fashion, Food, Travel' },
       { key: 'link', type: 'url', label: 'Reel link', hint: 'Paste the Instagram or TikTok link' },
       { key: 'thumbnail', type: 'image', label: 'Cover image', hint: 'A screenshot of the reel' },
-      { key: 'video', type: 'video', label: 'Preview clip (optional)', hint: 'A short 5–10 second MP4 of the reel. Plays silently on a loop when visitors scroll to Work. Under 25 MB.' }
+      { key: 'video', type: 'video', label: 'Preview clip (optional)', hint: 'A short 5–15 second MP4 of the reel (not the full reel). Plays silently on a loop. Keep it under 5 MB so the site stays fast.' }
     ]}
   ]},
   { file: 'campaign', title: 'Featured campaign', fields: [
@@ -119,6 +121,19 @@ const SECTIONS = [
         { key: 'image', type: 'image', label: 'Cover' }
       ]},
       { key: 'grid', type: 'images', label: 'Recent posts', hint: 'Screenshots of your latest posts, newest first.', addLabel: 'Add post' }
+    ]}
+  ]},
+  { file: 'news', title: "What's new", fields: [
+    { key: 'news', type: 'group', label: "What's new section", fields: [
+      { key: 'show', type: 'bool', label: 'Show this section on the site' },
+      { key: 'intro', type: 'text', label: 'Short intro (optional)' },
+      { key: 'items', type: 'objects', label: 'Updates', itemLabel: 'Update', addLabel: 'Add update', hint: 'Newest first — use ↑ ↓ to reorder.', fields: [
+        { key: 'date', type: 'string', label: 'Date', hint: 'e.g. Dec 2026' },
+        { key: 'title', type: 'string', label: 'Title', hint: 'e.g. New collab with Jovees' },
+        { key: 'text', type: 'text', label: 'Short description' },
+        { key: 'image', type: 'image', label: 'Photo (optional)' },
+        { key: 'link', type: 'url', label: 'Link (optional)', hint: 'e.g. the reel on Instagram' }
+      ]}
     ]}
   ]},
   { file: 'reviews', title: 'Reviews', fields: [
@@ -463,6 +478,7 @@ function videoPicker(holder, key) {
       try {
         if (!['video/mp4', 'video/webm'].includes(f.type)) throw Object.assign(new Error(), { userMessage: 'Please choose an MP4 or WebM video.' });
         if (f.size > MAX_VIDEO) throw Object.assign(new Error(), { userMessage: `That video is ${(f.size / 1048576).toFixed(0)} MB. Please use one under 25 MB — trim it shorter or export at 1080p.` });
+        if (f.size > 6 * 1048576 && !confirm(`This video is ${(f.size / 1048576).toFixed(1)} MB — large clips make the site slow on phones. A short 5–15 second clip is best. Upload anyway?`)) return;
         busy('Uploading video… this can take a minute');
         const base = (f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)) || 'video';
         const path = `images/uploads/${Date.now()}-${base}.${f.type === 'video/webm' ? 'webm' : 'mp4'}`;
@@ -495,8 +511,10 @@ async function uploadImage(f) {
     const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bmp.width, bmp.height));
     const canvas = el('canvas', { width: Math.round(bmp.width * scale), height: Math.round(bmp.height * scale) });
     canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    const keepPng = f.type === 'image/png';   // logos often need transparency
-    const blob = await new Promise(r => canvas.toBlob(r, keepPng ? 'image/png' : 'image/jpeg', 0.85));
+    // keep PNG only when the image really has transparent pixels (logos); everything else becomes a small JPEG
+    let keepPng = false;
+    if (f.type === 'image/png') { const px = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data; for (let i = 3; i < px.length; i += 4) if (px[i] < 255) { keepPng = true; break; } }
+    const blob = await new Promise(r => canvas.toBlob(r, keepPng ? 'image/png' : 'image/jpeg', 0.82));
     if (!blob) throw fail('Could not process that image.');
     const base = (f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)) || 'image';
     const rand = bytesToB64(crypto.getRandomValues(new Uint8Array(4))).replace(/[^a-z0-9]/gi, '').toLowerCase();

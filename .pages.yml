@@ -38,6 +38,8 @@ content:
           - { name: email, label: "Email", type: string }
           - { name: instagram, label: "Instagram username", type: string, description: "Without the @" }
           - { name: tiktok, label: "TikTok username", type: string, description: "Without the @" }
+          - { name: whatsapp, label: "WhatsApp number (with country code)", type: string }
+          - { name: whatsappMessage, label: "WhatsApp first message", type: text }
       - name: site
         label: "Look"
         type: object
@@ -186,3 +188,26 @@ content:
               - { name: label, label: "Label", type: string }
               - { name: image, label: "Cover", type: image }
           - { name: grid, label: "Recent posts", type: image, list: true }
+
+  - name: news
+    label: "9. What's new"
+    type: file
+    path: content/news.json
+    format: json
+    fields:
+      - name: news
+        label: "What's new"
+        type: object
+        fields:
+          - { name: show, label: "Show this section", type: boolean }
+          - { name: intro, label: "Intro", type: text }
+          - name: items
+            label: "Updates"
+            type: object
+            list: true
+            fields:
+              - { name: date, label: "Date", type: string }
+              - { name: title, label: "Title", type: string }
+              - { name: text, label: "Description", type: text }
+              - { name: image, label: "Photo", type: image }
+              - { name: link, label: "Link", type: string }

@@ -6,6 +6,7 @@
 <title>Inukshi Senarathne — Content Creator</title>
 <meta name="description" content="Freelance content creator in Sri Lanka — UGC, Reels and brand collaborations for fashion, food, beauty and travel. See my work and let’s collab.">
 <link rel="canonical" href="https://inukshi.online/">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -279,6 +280,25 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 #contact h2{margin:0;font-weight:700;font-size:clamp(72px,13vw,196px);line-height:.84;letter-spacing:-.045em}
 .contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px)}
+/* ===== theme toggle, WhatsApp button, What's new ===== */
+.theme-btn{width:44px;height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
+.nav-right{display:flex;align-items:center;gap:10px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:999px;background:#25d366;color:#fff;border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
+.wa-float:hover{transform:translate(-2px,-2px) scale(1.05)}
+.consent-open .wa-float{display:none}
+#news{background:var(--e)}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
+.news article{background:var(--cream);border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 var(--sh);display:flex;flex-direction:column}
+.news .pic{aspect-ratio:4/3;background:var(--c);border-bottom:2px solid var(--ink)}
+.news .pic img{width:100%;height:100%;object-fit:cover}
+.news .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.news time{align-self:flex-start;font-size:11px;padding:6px 10px;border-radius:999px;border:2px solid var(--ink);background:var(--a)}
+.news h3{margin:0;font-size:30px;line-height:1.05;font-weight:700}
+.news p{margin:0;font-size:15px;line-height:1.6}
+.news a.more{margin-top:auto;align-self:flex-start;font-size:12px;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}}
+
 /* cookie consent (only shown when analytics is configured) */
 .consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;border-radius:20px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:6px 6px 0 var(--sh)}
 .consent p{margin:0;flex:1 1 260px;font-size:14px;line-height:1.5}
@@ -313,9 +333,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <header>
 <nav class="nav" aria-label="Main">
 <a href="#top" class="logo serif" id="logo">Inukshi</a>
+<div class="nav-right"><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode"></button>
 <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
 </button>
+</div>
 <div class="links" id="links">
 <a class="mono" href="#about">About</a>
 <a class="mono" href="#services">Services</a>
@@ -529,11 +551,12 @@ function initAnalytics(rawId) {
       + '<div><button type="button" class="mono light" data-c="no">Decline</button><button type="button" class="mono dark" data-c="yes">Accept</button></div>';
     box.addEventListener('click', e => {
       const b = e.target.closest('button[data-c]'); if (!b) return;
-      setConsent(b.dataset.c); box.remove();
+      setConsent(b.dataset.c); box.remove(); document.body.classList.remove('consent-open');
       if (b.dataset.c === 'yes') loadGA(id);
       else if (window.gtag) location.reload();          // turn tracking off for this visit too
     });
     document.body.append(box);
+    document.body.classList.add('consent-open');
   };
   if (link) { link.hidden = false; link.onclick = banner; }
   const c = getConsent();
@@ -548,6 +571,7 @@ function initAnalytics(rawId) {
     else if (el.closest('.view-phone')) track('instagram_phone_click', { item: el.textContent.trim().slice(0, 40) || 'profile' });
     else if (el.matches('#reels a.tile')) track('reel_click', { client: el.closest('figure')?.querySelector('figcaption .serif')?.textContent || '' });
     else if (el.matches('.camp-reels a.tile')) track('campaign_reel_click', {});
+    else if (href.includes('wa.me/')) track('whatsapp_click', { from: el.id === 'waFloat' ? 'floating' : 'contact' });
     else if (href.startsWith('mailto:')) track('email_click', {});
     else if (href.includes('instagram.com')) track('instagram_link_click', {});
     else if (href.includes('tiktok.com')) track('tiktok_click', {});
@@ -575,8 +599,66 @@ function initReelClips() {
   clips.forEach(v => { v.dataset.watched = '1'; clipObserver.observe(v); });
 }
 
+/* ===== Dark mode: derived from the chosen theme ===== */
+const THEME_KEY = 'theme';
+const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b);
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+function darkPalette(P) {
+  const bg = mix(P.ink, '#000000', 0.35);
+  const t = c => mix(c, bg, 0.72);
+  return { ink: P.cream, cream: bg, strong: mix(P.strong, P.cream, 0.5), a: t(P.a), b: t(P.b), c: t(P.c), d: t(P.d), e: t(P.e), sh: mix(P.a, bg, 0.55) };
+}
+const prefersDark = () => { try { const v = localStorage.getItem(THEME_KEY); if (v) return v === 'dark'; } catch {} return matchMedia('(prefers-color-scheme: dark)').matches; };
+let LAST_DATA = null, DARK = prefersDark();
+const SUN = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+document.getElementById('themeBtn').addEventListener('click', () => {
+  DARK = !DARK; try { localStorage.setItem(THEME_KEY, DARK ? 'dark' : 'light'); } catch {}
+  if (window.gtag) gtag('event', 'theme_toggle', { mode: DARK ? 'dark' : 'light' });
+  if (LAST_DATA) render(LAST_DATA);
+});
+
+/* ===== Structured data for Google (name, photo, social links) ===== */
+function structuredData(d) {
+  const p = d.profile || {}, c = d.contact || {}, origin = 'https://inukshi.online/';
+  const abs = u => { u = safeUrl(u); return u && !/^https?:/i.test(u) ? origin + u : u; };
+  const photo = abs((p.aboutPhotos || []).find(x => safeUrl(x)) || p.aboutPhoto || p.heroPhoto);
+  const sameAs = [handle(c.instagram) && `https://www.instagram.com/${handle(c.instagram)}/`,
+    handle(c.tiktok) && `https://www.tiktok.com/@${handle(c.tiktok)}`,
+    handle(d.instagram?.threads) && `https://www.threads.net/@${handle(d.instagram.threads)}`].filter(Boolean);
+  const data = { '@context': 'https://schema.org', '@type': 'Person', name: `${p.firstName || ''} ${p.lastName || ''}`.trim(), url: origin,
+    jobTitle: 'Content Creator', description: p.about || undefined, image: photo || origin + 'images/og-image.jpg',
+    address: { '@type': 'PostalAddress', addressCountry: 'LK' }, knowsAbout: (d.niches || []).filter(Boolean),
+    email: String(c.email || '').trim() || undefined, sameAs };
+  let el = document.getElementById('ld-person');
+  if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'ld-person'; document.head.append(el); }
+  el.textContent = JSON.stringify(data);
+}
+
+/* ===== Floating WhatsApp button ===== */
+const WA_ICON = '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>';
+function waLink(c, name) {
+  const num = String(c.whatsapp || '').replace(/[^\d]/g, '');
+  if (num.length < 8 || num.length > 15) return '';
+  const msg = String(c.whatsappMessage || '').trim() || `Hi ${name}! I found your portfolio and would love to talk about a collab.`;
+  return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+}
+function initWhatsApp(href) {
+  let el = document.getElementById('waFloat');
+  if (!href) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('a'); el.id = 'waFloat'; el.className = 'wa-float'; el.target = '_blank'; el.rel = 'noopener';
+    el.setAttribute('aria-label', 'Chat on WhatsApp'); el.title = 'Chat on WhatsApp'; el.innerHTML = WA_ICON; document.body.append(el); }
+  el.href = href;
+}
+
 function render(d) {
-  const pal = PALETTES[d.site?.palette] || PALETTES.latte;
+  LAST_DATA = d;
+  const base = PALETTES[d.site?.palette] || PALETTES.latte;
+  const pal = DARK ? darkPalette(base) : base;
+  document.documentElement.dataset.theme = DARK ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = DARK ? 'dark' : 'light';
+  const tb = document.getElementById('themeBtn');
+  tb.innerHTML = DARK ? SUN : MOON; tb.setAttribute('aria-label', DARK ? 'Switch to light mode' : 'Switch to dark mode');
   const root = document.documentElement.style;
   Object.entries(pal).forEach(([k, v]) => root.setProperty('--' + k, v));
   const brandColor = /^#[0-9a-f]{3,8}$/i.test(d.campaign?.brandColor || '') ? d.campaign.brandColor : 'inherit';
@@ -628,8 +710,12 @@ function render(d) {
   const reviews = (d.reviews?.screenshots || []).filter(Boolean);
   const showReviews = d.reviews?.show && reviews.length;
   const showPhotos = d.photography?.show !== false;
+  const news = d.news || {};
+  const newsItems = news.show === false ? [] : (news.items || []).filter(n => n && String(n.title || '').trim());
 
+  const wa = waLink(c, p.firstName || '');
   const contactLinks = [
+    wa ? `<a class="btn light mono" href="${esc(wa)}" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">${WA_ICON.replace('width="28" height="28"', 'width="18" height="18"')}WhatsApp</a>` : '',
     email ? `<a class="btn dark serif" href="mailto:${esc(email)}?subject=Collab%20enquiry" style="min-height:64px;font-size:clamp(20px,2.4vw,32px);font-weight:600;box-shadow:6px 6px 0 var(--a);overflow-wrap:anywhere">${ICON.mail}${esc(email)}</a>` : '',
     handle(c.instagram) ? `<a class="btn light mono" href="https://www.instagram.com/${encodeURIComponent(handle(c.instagram))}/" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">${ICON.ig}Instagram — @${esc(handle(c.instagram))}</a>` : '',
     handle(c.tiktok) ? `<a class="btn light mono" href="https://www.tiktok.com/@${encodeURIComponent(handle(c.tiktok))}" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">${ICON.tt}TikTok — @${esc(handle(c.tiktok))}</a>` : ''
@@ -714,6 +800,17 @@ ${showCamp ? `
  </div>
 </section>` : ''}
 
+${newsItems.length ? `
+<section id="news" class="sec bt bb">
+ <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+  <div class="head"><div><span class="mono chip">Latest</span><h2 class="serif h2">What’s <em>new</em></h2></div>${news.intro ? `<p class="lede">${esc(news.intro)}</p>` : ''}</div>
+  <div class="news">${newsItems.map(n => {
+    const img = safeUrl(n.image), link = safeUrl(n.link);
+    return `<article>${img ? `<div class="pic"><img src="${esc(img)}" alt="" loading="lazy"></div>` : ''}<div class="body">${n.date ? `<time class="mono">${esc(n.date)}</time>` : ''}<h3 class="serif">${esc(n.title)}</h3>${n.text ? `<p>${esc(n.text)}</p>` : ''}${link ? `<a class="mono more" href="${esc(link)}" target="_blank" rel="noopener">See more ↗</a>` : ''}</div></article>`;
+  }).join('')}</div>
+ </div>
+</section>` : ''}
+
 ${showPhotos ? `
 <section id="photos" class="sec">
  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
@@ -774,6 +871,10 @@ ${showReviews ? `
   initMediaSwitch();
   initReelClips();
   initAnalytics(d.site?.gaId);
+  initWhatsApp(wa);
+  structuredData(d);
+  const hv = document.querySelector('.hero-bg video');
+  if (hv && matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
 }
 
 // mobile menu
@@ -785,14 +886,12 @@ menuBtn.addEventListener('click', () => {
 });
 links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
 
-const PARTS = ['profile', 'services', 'work', 'campaign', 'photography', 'brands', 'reviews', 'instagram'];
+const PARTS = ['profile', 'services', 'work', 'campaign', 'photography', 'brands', 'reviews', 'instagram', 'news'];
+const OPTIONAL = new Set(['instagram', 'news']);   // the site still works if these files are missing
 Promise.all(PARTS.map(n => fetch(`content/${n}.json`, { cache: 'no-store' })
-  .then(r => { if (!r.ok) throw new Error(n + ': ' + r.status); return r.json(); })))
-  .then(parts => {
-    render(Object.assign({}, ...parts));
-    const v = document.querySelector('.hero-bg video');
-    if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
-  })
+  .then(r => { if (!r.ok) { if (OPTIONAL.has(n)) return {}; throw new Error(n + ': ' + r.status); } return r.json(); })
+  .catch(e => { if (OPTIONAL.has(n)) return {}; throw e; })))
+  .then(parts => render(Object.assign({}, ...parts)))
   .catch(err => {
     document.getElementById('app').innerHTML = `<section class="sec"><div class="wrap"><h1 class="serif h2">Couldn’t load the content</h1><p>Open this site through a web server (GitHub Pages, or <code>python3 -m http.server</code> locally), not by double-clicking the file.</p></div></section>`;
     console.error(err);
