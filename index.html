@@ -1453,6 +1453,29 @@ lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.ch
   addEventListener('scroll', upd, { passive: true }); upd();
   b.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }));
 })();
+// Smooth mouse-wheel scrolling (desktop mice only: touch and trackpads are already smooth)
+(() => {
+  if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches || location.search.includes('preview=1')) return;
+  let target = 0, cur = 0, raf = 0;
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  const tick = () => {
+    cur += (target - cur) * 0.14;
+    if (Math.abs(target - cur) < 0.5) { cur = target; raf = 0; }
+    scrollTo({ top: cur, behavior: 'instant' });
+    if (raf) raf = requestAnimationFrame(tick);
+  };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const mouse = e.deltaMode === 1 || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0);   // notched wheel, not a trackpad
+    if (!mouse || document.body.style.overflow === 'hidden') return;                  // image viewer open
+    for (let n = e.target; n && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return;
+    e.preventDefault();
+    if (!raf) { cur = target = scrollY; }
+    target = Math.max(0, Math.min(maxY(), target + (e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY)));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: false });
+  addEventListener('scroll', () => { if (!raf) cur = target = scrollY; }, { passive: true });   // keys, anchors, scrollbar drag
+})();
 Object.assign(PREVIEW_IMG, SiteHooks.images);
 SiteHooks.load()
   .then(d => { render(d); SiteHooks.afterRender(d); })
