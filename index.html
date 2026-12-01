@@ -137,6 +137,42 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 .ig-tab:hover{background:var(--c)}
 .ig-tab:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .about-media[data-view="phone"] .ig-tab{left:562px;z-index:0;background:var(--ink);color:var(--cream)}
+/* ---------- attention cues for the Instagram tab (first visit only) ---------- */
+.ig-tab::after{content:"";position:absolute;inset:-2px -2px 0 -2px;border-radius:16px 16px 0 0;border:2px solid var(--ink);opacity:0;pointer-events:none}
+.about-media.cue .ig-tab{animation:ig-nudge 1.8s cubic-bezier(.34,1.56,.64,1) 400ms 3}
+.about-media.cue .ig-tab::after{animation:ig-ring 1.8s ease-out 400ms 3}
+@keyframes ig-nudge{0%,55%,100%{translate:0 0}20%{translate:10px 0}35%{translate:2px 0}45%{translate:6px 0}}
+@keyframes ig-ring{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.25,1.4)}}
+.ig-hint{position:absolute;left:500px;top:40px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:2px;pointer-events:none;
+  opacity:0;transform:translateY(10px) rotate(-4deg);transition:opacity 500ms ease,transform 700ms cubic-bezier(.34,1.56,.64,1);color:var(--ink)}
+.ig-hint span{font-size:24px;font-style:italic;font-weight:600;line-height:1;white-space:nowrap}
+.ig-hint svg{margin-left:-36px;transform:rotate(8deg)}
+.about-media.cue .ig-hint{opacity:1;transform:translateY(0) rotate(-4deg)}
+.about-media.seen .ig-hint,.about-media[data-view="phone"] .ig-hint{opacity:0!important;transform:translateY(-8px) rotate(-4deg)!important}
+/* peek: the phone slides out a little and back (tab follows its edge) */
+.about-media.peek[data-view="photos"] .view-phone{transform:translateX(64px) rotate(1deg);transition:transform 600ms cubic-bezier(.34,1.56,.64,1)}
+.about-media.peek[data-view="photos"] .ig-tab{left:460px}
+@media (hover:hover) and (min-width:761px){
+  .about-media[data-view="photos"]:not(.peek):has(.ig-tab:hover) .view-phone{transform:translateX(34px) rotate(-1deg);transition:transform 450ms cubic-bezier(.34,1.56,.64,1)}
+  .about-media[data-view="photos"]:not(.peek):has(.ig-tab:hover) .ig-tab{left:430px}
+}
+@media (max-width:760px){
+  .ig-tab::after{border-radius:999px;inset:-2px}
+  @keyframes ig-nudge{0%,55%,100%{translate:0 0}20%{translate:0 -8px}35%{translate:0 -1px}45%{translate:0 -4px}}
+  .about-media{padding-bottom:130px!important}
+  .ig-hint{left:50%;top:auto;bottom:62px;align-items:center;transform:translate(-50%,10px)}
+  .ig-hint span{font-size:20px}
+  .ig-hint svg{display:none}
+  .about-media.cue .ig-hint{transform:translate(-50%,0)}
+  .about-media.seen .ig-hint,.about-media[data-view="phone"] .ig-hint{transform:translate(-50%,-8px)!important}
+  .about-media.peek[data-view="photos"] .view-phone{transform:translateX(-50%) translateY(50px) rotate(6deg) scale(.9)}
+  .about-media.peek[data-view="photos"] .ig-tab{left:50%}
+}
+@media (prefers-reduced-motion:reduce){
+  .about-media.cue .ig-tab,.about-media.cue .ig-tab::after{animation:none}
+  .about-media.peek[data-view="photos"] .view-phone{transform:translateX(0) rotate(-4deg) scale(.92)}
+  .about-media.peek[data-view="photos"] .ig-tab{left:396px}
+}
 /* closed: tab sits on top of the pack, overlapping the tilted card edge (354–365px) a little. open: a dark "tongue" tucks under the phone so no gap shows */
 .about-media[data-view="phone"] .ig-tab::before{content:"";position:absolute;left:-2px;right:-2px;top:100%;height:44px;background:var(--ink);pointer-events:none}
 @media (max-width:760px){.about-media[data-view="phone"] .ig-tab::before{display:none}}
@@ -282,7 +318,9 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 footer{background:var(--ink);color:var(--cream);padding:24px clamp(20px,5vw,64px)}
 /* ===== theme toggle, WhatsApp button, What's new ===== */
 .theme-btn{width:44px;height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
-.nav-right{display:flex;align-items:center;gap:10px}
+.nav-right{display:flex;align-items:center;gap:10px;order:3}
+.nav>.links{order:2;margin-left:auto}
+.nav>.logo{order:1}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:999px;background:#25d366;color:#fff;border:2px solid var(--ink);
   box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
 .wa-float:hover{transform:translate(-2px,-2px) scale(1.05)}
@@ -450,15 +488,37 @@ function initMediaSwitch() {
   const phone = media.querySelector('.view-phone');
   const tab = media.querySelector('.ig-tab');
   const text = tab.querySelector('.ig-tab-text');
-  tab.addEventListener('click', () => {
-    const on = media.dataset.view !== 'phone';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cfg = window.IG_TAB_OPTIONS || {};            // { autoOpen: false, cue: true }
+  let seen = false;
+  try { seen = localStorage.getItem('igTabSeen') === '1'; } catch {}
+  const setView = on => {
     media.dataset.view = on ? 'phone' : 'photos';
     tab.setAttribute('aria-pressed', on);
     tab.setAttribute('aria-label', on ? 'Back to photos' : 'Show Instagram profile');
     text.textContent = on ? 'Back to photos' : 'Instagram ↗';
     phone.setAttribute('aria-hidden', !on);
     phone.querySelectorAll('a[href]').forEach(a => { a.tabIndex = on ? 0 : -1; });
-  });
+  };
+  const markSeen = () => {
+    media.classList.remove('cue', 'peek'); media.classList.add('seen');
+    try { localStorage.setItem('igTabSeen', '1'); } catch {}
+  };
+  tab.addEventListener('click', () => { markSeen(); setView(media.dataset.view !== 'phone'); });
+
+  // attention cue: the first time the About section scrolls into view (first-time visitors only)
+  if (seen || cfg.cue === false || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    if (cfg.autoOpen) { setTimeout(() => setView(true), 500); return; }
+    media.classList.add('cue');
+    if (!reduce) {
+      setTimeout(() => { if (!media.classList.contains('seen')) media.classList.add('peek'); }, 700);
+      setTimeout(() => media.classList.remove('peek'), 1900);
+    }
+  }, { threshold: 0.55 });
+  io.observe(media);
 }
 
 function cardStack(photos, name) {
@@ -754,7 +814,7 @@ function render(d) {
     ${cardStack((p.aboutPhotos && p.aboutPhotos.length) ? p.aboutPhotos : [p.aboutPhoto], p.firstName)}
     <span class="sticker serif" style="top:-30px;right:-24px;transform:rotate(8deg);background:var(--a);font-size:28px;font-weight:700;font-style:italic;padding:10px 20px">hey there!</span>
    </div></div>
-   <button type="button" class="ig-tab mono" aria-pressed="false" aria-label="Show Instagram profile"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span class="ig-tab-text">Instagram ↗</span></button>
+   <button type="button" class="ig-tab mono" aria-pressed="false" aria-label="Show Instagram profile"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span class="ig-tab-text">Instagram ↗</span></button><span class="ig-hint" aria-hidden="true"><span class="serif">psst… my Instagram</span><svg width="70" height="60" viewBox="0 0 70 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 4 C 52 30, 34 46, 8 52"/><path d="M18 42 L 8 52 L 21 56"/></svg></span>
   </div>
   <div class="about-text">
    <span class="mono chip">01 — About me</span>
