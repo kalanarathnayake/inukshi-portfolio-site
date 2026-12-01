@@ -1007,9 +1007,11 @@ async function addUpload(file, f) {
   idb.put(path, rec);
   return path;
 }
+/* upload size limit for a file field: an editable setting in the content (f.maxMBPath), else the schema default */
+function maxMBOf(f) { const v = f.maxMBPath ? parseFloat(get(st.data, f.maxMBPath)) : NaN; return v > 0 ? v : (f.maxMB || 10); }
 async function addFileUpload(file, f) {
   if (f.accept && !file.type.match(f.accept.replace('*', '.*'))) throw new Error('Please choose a ' + (f.accept.includes('pdf') ? 'PDF' : f.accept.includes('video') ? 'MP4 video' : 'file of the right type'));
-  const maxMB = f.maxMB || 10;
+  const maxMB = maxMBOf(f);
   if (file.size > maxMB * 1e6) throw new Error('Keep files under ' + maxMB + ' MB');
   const ext = (file.name.match(/\.(\w+)$/) || [, 'bin'])[1].toLowerCase();
   const path = `${C.uploadDir}/${slug(file.name)}-${Date.now().toString(36)}.${ext}`;
@@ -1092,7 +1094,7 @@ function fileEl(f, path, id) {
   const pend = v && st.pending.get(v);
   const body = v ? h('div', { class: 'filef' }, ic('file', 's22'), h('span', { class: 'name', text: pend ? pend.name : v.split('/').pop() }), pend ? h('span', { class: 'pill changed', text: 'Not saved' }) : h('a', { class: 'btn sm', href: srcFor(v), target: '_blank', rel: 'noopener' }, 'Open'),
     h('button', { type: 'button', class: 'btn sm', onclick: pick }, 'Replace'), h('button', { type: 'button', class: 'btn sm icon', 'aria-label': 'Remove file', onclick: () => setVal(path, '', { rerender: true }) }, ic('del', 's16')))
-    : h('button', { type: 'button', class: 'drop', id, dataset: { fk: id }, onclick: pick }, ic('upload', 's22'), 'Upload ' + (f.accept && f.accept.includes('pdf') ? 'PDF' : f.accept && f.accept.includes('video') ? 'video' : 'file'), h('small', { text: 'Up to ' + (f.maxMB || 10) + ' MB' }));
+    : h('button', { type: 'button', class: 'drop', id, dataset: { fk: id }, onclick: pick }, ic('upload', 's22'), 'Upload ' + (f.accept && f.accept.includes('pdf') ? 'PDF' : f.accept && f.accept.includes('video') ? 'video' : 'file'), h('small', { text: 'Up to ' + maxMBOf(f) + ' MB' }));
   if (!v) dropTarget(body, async ([file]) => { try { const p = await addFileUpload(file, f); setVal(path, p, { rerender: true }); } catch (e) { toast(e.message, { type: 'err' }); } });
   return h('div', { class: 'field' + (isChanged(path) ? ' changed' : ''), dataset: { path } }, h('div', { class: 'field-top' }, h('span', { class: 'field-label', text: f.label })), f.hint ? h('span', { class: 'hint', text: f.hint }) : null, body);
 }

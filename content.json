@@ -3,7 +3,9 @@
     "title": "Inukshiiiii — Content Creator",
     "palette": "blush",
     "gaId": "G-D2M02FESFK",
-    "logo": "images/uploads/whatsapp-image-2026-12-01-at-16-02-21-mx4zhv4b9yc.png"
+    "logo": "images/uploads/whatsapp-image-2026-12-01-at-16-02-21-mx4zhv4b9yc.png",
+    "clipMaxMB": "10",
+    "videoMaxMB": "25"
   },
   "profile": {
     "firstName": "Inukshi",
