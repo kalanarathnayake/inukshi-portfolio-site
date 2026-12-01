@@ -1087,10 +1087,8 @@ function render(d) {
     handle(c.tiktok) ? `<a class="pc-social mono" href="https://www.tiktok.com/@${encodeURIComponent(handle(c.tiktok))}" target="_blank" rel="noopener">${ICON.tt}TikTok — @${esc(handle(c.tiktok))}</a>` : ''
   ].join('');
 
-  const pcUrl = u => PREVIEW_IMG[u] || safeUrl(u);
-  const pcPool = [...(c.stamps || []), p.heroPhoto, ...(p.aboutPhotos || []), p.aboutPhoto, ...(d.photography?.photos || [])].map(pcUrl).filter(Boolean);
   const PC = { first: String(p.firstName || '').trim() || 'Inukshi', email, links: contactLinks, reply: String(c.replyTime || '1–2 days'),
-    stamps: [...new Set((c.stamps || []).map(pcUrl).filter(Boolean).length ? (c.stamps || []).map(pcUrl).filter(Boolean) : pcPool)].slice(0, 3),
+    stamps: ['icon-512.png'],
     ejs: (/^service_\w+$/.test(c.emailjsService || '') && /^template_\w+$/.test(c.emailjsTemplate || '') && /^[\w-]{10,}$/.test(c.emailjsKey || ''))
       ? { service: c.emailjsService, template: c.emailjsTemplate, key: c.emailjsKey } : null,
     formKey: /^[0-9a-f-]{36}$/i.test(c.formKey || '') ? c.formKey : '', num: showReviews ? '08' : '07' };

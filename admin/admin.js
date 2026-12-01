@@ -44,7 +44,6 @@ const SECTIONS = [
       { key: 'tiktok', type: 'handle', label: 'TikTok username', hint: 'Without the @' },
       { key: 'whatsapp', type: 'string', label: 'WhatsApp number', hint: 'With country code, e.g. 94771234567. Shows a floating WhatsApp button. Leave empty to hide it.' },
       { key: 'replyTime', type: 'string', label: 'Reply time on the postcard', hint: 'e.g. 1–2 days' },
-      { key: 'stamps', type: 'images', label: 'Postcard stamp photos', hint: 'Up to 3 small photos visitors can pick as their stamp. Leave empty to use your main photos.', addLabel: 'Add stamp' },
       { key: 'emailjsService', type: 'string', label: 'EmailJS Service ID', hint: 'From emailjs.com → Email Services, looks like service_abc123. Fill all three EmailJS fields to send enquiries through EmailJS.' },
       { key: 'emailjsTemplate', type: 'string', label: 'EmailJS Template ID', hint: 'From emailjs.com → Email Templates, looks like template_abc123.' },
       { key: 'emailjsKey', type: 'string', label: 'EmailJS Public Key', hint: 'From emailjs.com → Account → API keys.' },
