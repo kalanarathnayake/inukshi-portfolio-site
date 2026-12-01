@@ -349,6 +349,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 /* iPad mini portrait / narrow windows: give the About photo block its own row, centred */
 @media (min-width:761px) and (max-width:1024px){.about-media{flex-basis:100%;max-width:600px;margin:0 auto}}
 
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.case{background:var(--cream);border:2px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--sh);display:flex;flex-direction:column}
+.case .cimg{aspect-ratio:16/10;background:var(--b);overflow:hidden}
+.case .cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.case .cbody{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.case h3{margin:0;font-size:28px;line-height:1.1}
+.case h4{margin:0;font-size:11px}
+.case p{margin:0;line-height:1.55}
+.case .res{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.case .res span{padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:12px}
+.case .more{align-self:flex-start}
+/* contact form */
+.cform{margin-top:40px;max-width:640px;display:grid;gap:14px;padding:24px;border:2px solid var(--ink);border-radius:22px;background:var(--cream);box-shadow:6px 6px 0 var(--sh)}
+.cform h3{margin:0;font-size:30px}
+.cform label{display:grid;gap:6px;font-size:12px}
+.cform input,.cform select,.cform textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);width:100%;box-sizing:border-box}
+.cform textarea{min-height:120px;resize:vertical}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.cform .two{grid-template-columns:1fr}}
+.cform .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.cform .fmsg{margin:0;min-height:1.4em;font-size:14px}
+.cform button[disabled]{opacity:.6;cursor:wait}
+.statnote{margin:4px 0 0;font-size:11px;opacity:.75}
 /* lightbox */
 .tile.zoom{display:block;width:100%;padding:0;font:inherit;color:inherit;cursor:zoom-in}
 .tile.zoom:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
@@ -525,7 +549,8 @@ function initMediaSwitch() {
   const text = tab.querySelector('.ig-tab-text');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cfg = window.IG_TAB_OPTIONS || {};            // { autoOpen: false, cue: true }
-  const seen = false;   // hint + cue come back on every page load
+  let seen = false;     // hidden for the rest of this visit only; back next visit
+  try { seen = sessionStorage.getItem('igTabSeen') === '1'; } catch {}
   const setView = on => {
     media.dataset.view = on ? 'phone' : 'photos';
     tab.setAttribute('aria-pressed', on);
@@ -536,9 +561,11 @@ function initMediaSwitch() {
   };
   const markSeen = () => {
     media.classList.remove('cue', 'peek'); media.classList.add('seen');
+    try { sessionStorage.setItem('igTabSeen', '1'); } catch {}
   };
   tab.addEventListener('click', () => { markSeen(); setView(media.dataset.view !== 'phone'); });
 
+  if (seen) media.classList.add('seen');
   // attention cue: the first time the About section scrolls into view (first-time visitors only)
   if (seen || cfg.cue === false || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(entries => {
@@ -664,6 +691,7 @@ function initAnalytics(rawId) {
     else if (el.closest('.view-phone')) track('instagram_phone_click', { item: el.textContent.trim().slice(0, 40) || 'profile' });
     else if (el.matches('#reels a.tile')) track('reel_click', { client: el.closest('figure')?.querySelector('figcaption .serif')?.textContent || '' });
     else if (el.matches('.camp-reels a.tile')) track('campaign_reel_click', {});
+    else if (href.endsWith('.pdf')) track('media_kit_download');
     else if (href.includes('wa.me/')) track('whatsapp_click', { from: el.id === 'waFloat' ? 'floating' : 'contact' });
     else if (href.startsWith('mailto:')) track('email_click', {});
     else if (href.includes('instagram.com')) track('instagram_link_click', {});
@@ -718,6 +746,7 @@ function structuredData(d) {
   const photo = abs((p.aboutPhotos || []).find(x => safeUrl(x)) || p.aboutPhoto || p.heroPhoto);
   const sameAs = [handle(c.instagram) && `https://www.instagram.com/${handle(c.instagram)}/`,
     handle(c.tiktok) && `https://www.tiktok.com/@${handle(c.tiktok)}`,
+    /^https:\/\//.test(c.googleProfile || '') && c.googleProfile,
     handle(d.instagram?.threads) && `https://www.threads.net/@${handle(d.instagram.threads)}`].filter(Boolean);
   const data = { '@context': 'https://schema.org', '@type': 'Person', name: `${p.firstName || ''} ${p.lastName || ''}`.trim(), url: origin,
     jobTitle: 'Content Creator', description: p.about || undefined, image: photo || origin + 'images/og-image.jpg',
@@ -742,6 +771,68 @@ function initWhatsApp(href) {
   if (!el) { el = document.createElement('a'); el.id = 'waFloat'; el.className = 'wa-float'; el.target = '_blank'; el.rel = 'noopener';
     el.setAttribute('aria-label', 'Chat on WhatsApp'); el.title = 'Chat on WhatsApp'; el.innerHTML = WA_ICON; document.body.append(el); }
   el.href = href;
+}
+
+function updatedNote(v) {
+  const m = /^(\d{4})-(\d{2})$/.exec(v || '');
+  if (!m || +m[2] < 1 || +m[2] > 12) return '';
+  const name = new Date(Date.UTC(+m[1], +m[2] - 1, 1)).toLocaleString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return `<p class="mono statnote">Updated ${esc(name)}</p>`;
+}
+function caseStudies(list) {
+  const items = (Array.isArray(list) ? list : []).filter(c => c && (String(c.brand || '').trim()));
+  if (!items.length) return '';
+  const cards = items.map(c => {
+    const img = imgTag(c.image, `${c.brand} campaign`, '(max-width:860px) 100vw, 33vw');
+    const link = safeUrl(c.link);
+    const res = (c.results || []).map(r => String(r || '').trim()).filter(Boolean);
+    return `<article class="case">
+      ${img ? `<div class="cimg">${img}</div>` : ''}
+      <div class="cbody">
+        <div><span class="mono" style="font-size:11px">${esc(c.category || 'Collab')}</span><h3 class="serif">${esc(c.brand)}</h3></div>
+        ${c.brief ? `<div><h4 class="mono">The brief</h4><p>${esc(c.brief)}</p></div>` : ''}
+        ${c.made ? `<div><h4 class="mono">What I made</h4><p>${esc(c.made)}</p></div>` : ''}
+        ${res.length ? `<div class="res" aria-label="Results">${res.map(r => `<span class="mono">${esc(r)}</span>`).join('')}</div>` : ''}
+        ${link ? `<a class="mono more" href="${esc(link)}" target="_blank" rel="noopener">See the post ↗</a>` : ''}
+      </div></article>`;
+  }).join('');
+  return `<section id="cases" class="sec bt bb"><div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+    <div class="head"><div><span class="mono chip">Case studies</span><h2 class="serif h2">Results <em>that speak</em></h2></div></div>
+    <div class="cases">${cards}</div></div></section>`;
+}
+function contactForm(key, name) {
+  if (!/^[0-9a-f-]{36}$/i.test(key || '')) return '';
+  return `<form class="cform" id="cform" novalidate>
+    <h3 class="serif">Send an enquiry</h3>
+    <div class="two"><label><span class="mono">Your name</span><input name="name" required autocomplete="name" maxlength="100"></label>
+    <label><span class="mono">Brand / company</span><input name="brand" autocomplete="organization" maxlength="100"></label></div>
+    <div class="two"><label><span class="mono">Email</span><input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+    <label><span class="mono">Budget (optional)</span><select name="budget"><option value="">Not sure yet</option><option>Under $100</option><option>$100 – $300</option><option>$300 – $1,000</option><option>$1,000+</option><option>Product exchange</option></select></label></div>
+    <label><span class="mono">What would you like to create?</span><textarea name="message" required maxlength="2000"></textarea></label>
+    <label class="hp" aria-hidden="true">Leave empty<input name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <button class="btn dark mono" type="submit" style="box-shadow:5px 5px 0 var(--a)">Send enquiry</button>
+    <p class="fmsg" role="status" aria-live="polite"></p></form>`;
+}
+function initContactForm(key, name) {
+  const f = document.getElementById('cform'); if (!f) return;
+  const msg = f.querySelector('.fmsg'), btn = f.querySelector('button');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(f);
+    if (fd.get('botcheck')) return;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    btn.disabled = true; msg.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: key, subject: `Portfolio enquiry from ${fd.get('name')}${fd.get('brand') ? ' (' + fd.get('brand') + ')' : ''}`, from_name: name || 'Portfolio',
+          name: fd.get('name'), brand: fd.get('brand'), email: fd.get('email'), budget: fd.get('budget') || 'Not sure yet', message: fd.get('message') }) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.success === false) throw new Error();
+      f.reset(); msg.textContent = 'Thank you! Your enquiry was sent. I will reply soon.';
+      if (window.gtag) gtag('event', 'contact_form_sent');
+    } catch { msg.textContent = 'Sorry, that did not send. Please try again or email directly.'; }
+    btn.disabled = false;
+  });
 }
 
 function render(d) {
@@ -824,6 +915,8 @@ function render(d) {
     wa ? `<a class="btn light mono" href="${esc(wa)}" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">${WA_ICON.replace('width="28" height="28"', 'width="18" height="18"')}WhatsApp</a>` : '',
     email ? `<a class="btn dark serif" href="mailto:${esc(email)}?subject=Collab%20enquiry" style="min-height:64px;font-size:clamp(20px,2.4vw,32px);font-weight:600;box-shadow:6px 6px 0 var(--a);overflow-wrap:anywhere">${ICON.mail}${esc(email)}</a>` : '',
     handle(c.instagram) ? `<a class="btn light mono" href="https://www.instagram.com/${encodeURIComponent(handle(c.instagram))}/" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">${ICON.ig}Instagram — @${esc(handle(c.instagram))}</a>` : '',
+    /^images\/uploads\/[\w.-]+\.pdf$/.test(c.mediaKit || '') ? `<a class="btn light mono" id="mediaKit" href="${esc(c.mediaKit)}" target="_blank" rel="noopener" download style="box-shadow:4px 4px 0 var(--sh)">↓ Download media kit (PDF)</a>` : '',
+    /^https:\/\/(g\.page|maps\.app\.goo\.gl|www\.google\.com\/maps|goo\.gl\/maps|share\.google)\//.test(c.googleProfile || '') ? `<a class="btn light mono" href="${esc(c.googleProfile)}" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">★ Google reviews</a>` : '',
     handle(c.tiktok) ? `<a class="btn light mono" href="https://www.tiktok.com/@${encodeURIComponent(handle(c.tiktok))}" target="_blank" rel="noopener" style="box-shadow:4px 4px 0 var(--sh)">${ICON.tt}TikTok — @${esc(handle(c.tiktok))}</a>` : ''
   ].join('');
 
@@ -872,6 +965,7 @@ function render(d) {
     <div class="stat" style="background:var(--strong);color:var(--cream)"><span class="serif" style="font-style:italic">${esc(s.instagramReach)}</span><span class="mono">Instagram reach</span></div>
     <div class="stat" style="background:var(--b)"><span class="serif">${esc(s.tiktokFollowers)}</span><span class="mono">TikTok followers</span></div>
    </div>
+   ${updatedNote(s.updated)}
   </div>
  </div>
 </section>
@@ -892,6 +986,8 @@ function render(d) {
   <div class="reels" id="reels"></div>
  </div>
 </section>
+
+${caseStudies(d.caseStudies)}
 
 ${showCamp ? `
 <section id="campaign" class="sec bt bb">
@@ -953,8 +1049,11 @@ ${showReviews ? `
   <span class="mono chip">${showReviews ? '08' : '07'} — Contact me</span>
   <h2 class="serif">Let’s work <em style="font-weight:600">together.</em></h2>
   <div class="contact-links">${contactLinks || `<span class="mono">Contact details coming soon</span>`}</div>
+  ${contactForm(c.formKey)}
  </div>
 </section>`;
+
+  initContactForm(c.formKey, `${p.firstName || ''} ${p.lastName || ''}`.trim());
 
   // work grid + tabs
   const reelBox = document.getElementById('reels');
@@ -1054,8 +1153,8 @@ if (IS_PREVIEW) {
   addEventListener('storage', e => { if (e.key === PREVIEW_KEY) { const d = readPreview(); if (d) render(d); } });
 }
 
-const PARTS = ['profile', 'services', 'work', 'campaign', 'photography', 'brands', 'reviews', 'instagram', 'news'];
-const OPTIONAL = new Set(['instagram', 'news']);   // the site still works if these files are missing
+const PARTS = ['profile', 'services', 'work', 'casestudies', 'campaign', 'photography', 'brands', 'reviews', 'instagram', 'news'];
+const OPTIONAL = new Set(['instagram', 'news', 'casestudies']);   // the site still works if these files are missing
 Promise.all(PARTS.map(n => fetch(`content/${n}.json`, { cache: 'no-store' })
   .then(r => { if (!r.ok) { if (OPTIONAL.has(n)) return {}; throw new Error(n + ': ' + r.status); } return r.json(); })
   .catch(e => { if (OPTIONAL.has(n)) return {}; throw e; })))

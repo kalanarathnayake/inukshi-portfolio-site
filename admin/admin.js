@@ -35,13 +35,17 @@ const SECTIONS = [
     { key: 'stats', type: 'group', label: 'Social numbers', fields: [
       { key: 'instagramFollowers', type: 'string', label: 'Instagram followers', hint: 'e.g. 3.6K+' },
       { key: 'instagramReach', type: 'string', label: 'Instagram reach' },
-      { key: 'tiktokFollowers', type: 'string', label: 'TikTok followers' }
+      { key: 'tiktokFollowers', type: 'string', label: 'TikTok followers' },
+      { key: 'updated', type: 'month', label: 'Numbers last checked', hint: 'Shown on the site as “Updated Nov 2026”. Update the numbers at least every few months.' }
     ]},
     { key: 'contact', type: 'group', label: 'Contact', fields: [
       { key: 'email', type: 'email', label: 'Email' },
       { key: 'instagram', type: 'handle', label: 'Instagram username', hint: 'Without the @' },
       { key: 'tiktok', type: 'handle', label: 'TikTok username', hint: 'Without the @' },
       { key: 'whatsapp', type: 'string', label: 'WhatsApp number', hint: 'With country code, e.g. 94771234567. Shows a floating WhatsApp button. Leave empty to hide it.' },
+      { key: 'formKey', type: 'string', label: 'Contact form key (Web3Forms)', hint: 'Get a free key at web3forms.com using the email that should receive enquiries, then paste it here. Leave empty to hide the form.' },
+      { key: 'googleProfile', type: 'url', label: 'Google Business Profile link', hint: 'Your profile’s share link (https://g.page/… or https://maps.app.goo.gl/…). Shows a “Google reviews” button.' },
+      { key: 'mediaKit', type: 'pdf', label: 'Media kit (PDF)', hint: 'Shows a “Download media kit” button in the Contact section. Leave empty to hide it. Max 10 MB.' },
       { key: 'whatsappMessage', type: 'text', label: 'WhatsApp first message (optional)', hint: 'Text that is pre-filled when someone taps the button.' }
     ]},
     { key: 'site', type: 'group', label: 'Look', fields: [
@@ -68,6 +72,17 @@ const SECTIONS = [
       { key: 'link', type: 'url', label: 'Reel link', hint: 'Paste the Instagram or TikTok link' },
       { key: 'thumbnail', type: 'image', label: 'Cover image', hint: 'A screenshot of the reel' },
       { key: 'video', type: 'video', label: 'Preview clip (optional)', hint: 'A short 5–15 second MP4 of the reel (not the full reel). Plays silently on a loop. Keep it under 5 MB so the site stays fast.' }
+    ]}
+  ]},
+  { file: 'casestudies', title: 'Case studies', fields: [
+    { key: 'caseStudies', type: 'objects', label: 'Case studies', hint: '2–3 of your best collabs: what the brand wanted, what you made, and what happened.', itemLabel: 'Case study', addLabel: 'Add case study', fields: [
+      { key: 'brand', type: 'string', label: 'Brand' },
+      { key: 'category', type: 'string', label: 'Category', hint: 'e.g. Food, Beauty' },
+      { key: 'image', type: 'image', label: 'Cover image' },
+      { key: 'brief', type: 'text', label: 'The brief', hint: 'What the brand asked for' },
+      { key: 'made', type: 'text', label: 'What I made' },
+      { key: 'results', type: 'strings', label: 'Results', hint: 'Short numbers, e.g. “48K views”, “6.2% engagement”, “+300 followers for the brand”', addLabel: 'Add result' },
+      { key: 'link', type: 'url', label: 'Link to the post (optional)' }
     ]}
   ]},
   { file: 'campaign', title: 'Featured campaign', fields: [
@@ -393,6 +408,8 @@ function field(def, obj) {
         oninput: e => set(def.type === 'handle' ? e.target.value.trim().replace(/^@/, '') : e.target.value) });
       return el('label', {}, def.label, hint, input);
     }
+    case 'month':
+      return el('label', {}, def.label, hint, el('input', { type: 'month', value: obj[def.key] ?? '', oninput: e => set(e.target.value) }));
     case 'text':
       return el('label', {}, def.label, hint, el('textarea', { value: obj[def.key] ?? '', oninput: e => set(e.target.value) }));
     case 'bool':
@@ -405,6 +422,8 @@ function field(def, obj) {
       return el('div', { className: 'item' }, el('strong', { text: def.label }), hint, imagePicker(obj, def.key));
     case 'video':
       return el('div', { className: 'item' }, el('strong', { text: def.label }), hint, videoPicker(obj, def.key));
+    case 'pdf':
+      return el('div', { className: 'item' }, el('strong', { text: def.label }), hint, pdfPicker(obj, def.key));
     case 'strings': case 'images': case 'objects':
       return listField(def, obj);
   }
@@ -433,7 +452,7 @@ function listItem(def, arr, i, redraw) {
     return el('div', { className: 'row' }, el('input', { type: 'text', value: arr[i] ?? '', 'aria-label': def.label, oninput: e => { arr[i] = e.target.value; changed(); } }), tools);
   }
   if (def.type === 'images') {
-    return el('div', { className: 'item' }, el('div', { className: 'itembar' }, el('span', { text: `#${i + 1}` }), tools), imagePicker(arr, i, def.focus));
+    return el('div', { className: 'item' }, el('div', { className: 'itembar' }, el('span', { text: `#${i + 1}` }), tools), imagePicker(arr, i, def.focus && def.key));
   }
   if (!arr[i] || typeof arr[i] !== 'object') arr[i] = {};
   return el('div', { className: 'item' },
@@ -447,6 +466,25 @@ function focusMap() {
   const d = state.data.photography;
   if (!d.focus || typeof d.focus !== 'object') d.focus = {};
   return d.focus;
+}
+// How the photo is cropped on the site: same tile shapes as index.html's collage / product strip.
+const COLLAGE_SHAPES = [[5,8],[4,5],[3,5],[7,3],[4,6],[4,6],[4,6],[8,4],[4,4]];
+function cropPreview(kind, i, src, pos) {
+  let desk, phone;
+  if (kind === 'photos') {
+    const [w, h] = COLLAGE_SHAPES[i % COLLAGE_SHAPES.length];
+    const col = 84, gap = 16;                       // ~1180px wide grid, 12 columns, 56px rows
+    desk = (w * col + (w - 1) * gap) / (h * 56 + (h - 1) * gap);
+    phone = i % 3 === 0 ? 320 / 180 : 154 / 180;    // phone grid: every 3rd photo is full width
+  } else { desk = phone = 1; }                      // product strip tiles are square
+  const box = (label, ratio) => {
+    const im = el('img', { src, alt: '' });
+    im.style.objectPosition = pos;
+    const f = el('div', { className: 'crop' }, im);
+    f.style.aspectRatio = String(ratio);
+    return el('div', { className: 'cropbox' }, f, el('span', { text: label }));
+  };
+  return el('div', { className: 'crops', title: 'How it shows on the site' }, box('Desktop', desk), box('Phone', phone));
 }
 function imagePicker(holder, key, withFocus = false) {
   const thumb = el('div', { className: 'thumb' + (withFocus ? ' focusable' : '') });
@@ -468,9 +506,10 @@ function imagePicker(holder, key, withFocus = false) {
       const m = focusMap();
       if (fx === 50 && fy === 50) delete m[p]; else m[p] = `${fx}% ${fy}%`;
       dot.style.left = fx + '%'; dot.style.top = fy + '%';
+      thumb.querySelectorAll('.crop img').forEach(im => { im.style.objectPosition = `${fx}% ${fy}%`; });
       changed();
     });
-    thumb.replaceChildren(frame);
+    thumb.replaceChildren(frame, cropPreview(withFocus, key, src, x + ' ' + y));
   };
   draw();
   const file = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: true,
@@ -497,6 +536,42 @@ function imagePicker(holder, key, withFocus = false) {
 
 // Video: preview + upload + remove. Stored as-is (no re-encoding in the browser).
 const MAX_VIDEO = 25 * 1024 * 1024;
+// PDF (media kit): upload as-is, show the file name.
+function pdfPicker(holder, key) {
+  const box = el('div', { className: 'thumb wide' });
+  const draw = () => {
+    const p = holder[key];
+    box.replaceChildren(p ? el('span', { className: 'pdfname', text: '📄 ' + p.split('/').pop().replace(/^\d+-/, '') }) : document.createTextNode('No PDF'));
+  };
+  draw();
+  const file = el('input', { type: 'file', accept: 'application/pdf', hidden: true,
+    onchange: async e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      try {
+        const head = new Uint8Array(await f.slice(0, 5).arrayBuffer());
+        if (f.type !== 'application/pdf' || String.fromCharCode(...head) !== '%PDF-') throw Object.assign(new Error(), { userMessage: 'Please choose a PDF file.' });
+        if (f.size > 10 * 1048576) throw Object.assign(new Error(), { userMessage: 'That PDF is over 10 MB. Please export a smaller version.' });
+        busy('Uploading PDF…');
+        const base = (f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)) || 'media-kit';
+        const path = `images/uploads/${Date.now()}-${base}.pdf`;
+        await putFile(path, bytesToB64(new Uint8Array(await f.arrayBuffer())), `Upload ${path.split('/').pop()}`);
+        holder[key] = path;
+        draw();
+        changed();
+        showMsg('appMsg', 'PDF uploaded. Press “Save changes” to put it on the site.', true);
+      } catch (err) {
+        showMsg('appMsg', err.userMessage || (err.status ? explain(err) : 'Could not upload that PDF.'));
+      } finally { busy(); }
+    } });
+  return el('div', { className: 'img' }, box,
+    el('div', { className: 'tools' },
+      el('button', { type: 'button', text: holder[key] ? 'Replace' : 'Upload', onclick: () => file.click() }),
+      el('button', { type: 'button', text: 'Remove', className: 'danger', onclick: () => { holder[key] = ''; draw(); changed(); } })),
+    file);
+}
+
 function videoPicker(holder, key) {
   const box = el('div', { className: 'thumb wide' });
   const draw = () => {
@@ -571,6 +646,40 @@ async function uploadImage(f) {
   } finally { busy(); }
 }
 
+// ---------------------------------------------------------------------------
+// Version history: every save is a GitHub commit, so any earlier version can be loaded back.
+// ---------------------------------------------------------------------------
+async function openHistory() {
+  const s = SECTIONS[state.current];
+  const panel = $('history');
+  panel.hidden = false;
+  panel.replaceChildren(el('p', { className: 'muted', text: 'Loading earlier versions…' }));
+  try {
+    const commits = await gh(`/commits?path=${encodeURIComponent(`content/${s.file}.json`)}&sha=${BRANCH}&per_page=15`);
+    const when = iso => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    const rows = commits.map((c, i) => el('li', {},
+      el('span', { text: when(c.commit.committer.date) + (i === 0 ? ' — current' : '') }),
+      i === 0 ? null : el('button', { type: 'button', text: 'Restore', onclick: () => restore(s, c.sha, when(c.commit.committer.date)) })));
+    panel.replaceChildren(
+      el('div', { className: 'histhead' }, el('strong', { text: `Earlier versions of “${s.title}”` }), el('button', { type: 'button', text: 'Close', onclick: () => { panel.hidden = true; } })),
+      el('p', { className: 'hint', text: 'Restore loads that version into the editor. Nothing changes on the site until you press “Save changes”. Photos are not deleted, so old versions still show them.' }),
+      rows.length ? el('ol', { className: 'histlist' }, rows) : el('p', { text: 'No earlier versions yet.' }));
+  } catch (err) { panel.replaceChildren(el('p', { className: 'msg', text: explain(err) })); }
+}
+async function restore(s, sha, label) {
+  if (isDirty(s.file) && !confirm('You have unsaved changes in this section. Replace them with the older version?')) return;
+  busy('Loading that version…');
+  try {
+    const f = await gh(`/contents/content/${s.file}.json?ref=${sha}`);
+    state.data[s.file] = JSON.parse(dec.decode(b64ToBytes(f.content)));
+    $('history').hidden = true;
+    renderSection();
+    showMsg('appMsg', `Loaded the version from ${label}. Check it, then press “Save changes” to put it back on the site.`, true);
+  } catch (err) { showMsg('appMsg', err.status ? explain(err) : 'Could not read that version.'); }
+  finally { busy(); }
+}
+$('historyBtn').addEventListener('click', openHistory);
+
 // Check the section before saving so nothing broken goes live.
 function validate(sectionFile) {
   const problems = [];
@@ -580,6 +689,8 @@ function validate(sectionFile) {
       const name = where ? `${where} → ${d.label}` : d.label;
       if (d.type === 'group') walk(d.fields, v, name);
       else if (d.type === 'objects') (v || []).forEach((it, i) => walk(d.fields, it, `${d.itemLabel || 'Item'} ${i + 1}`));
+      else if (d.type === 'month' && v && !/^\d{4}-\d{2}$/.test(v)) problems.push(`${name}: pick a month`);
+      else if (d.key === 'formKey' && v && !/^[0-9a-f-]{36}$/i.test(v.trim())) problems.push(`${name}: that doesn’t look like a Web3Forms key`);
       else if (d.type === 'url' && v && !/^https:\/\//i.test(v.trim())) problems.push(`${name}: links must start with https://`);
       else if (d.type === 'email' && v && !EMAIL.test(v.trim())) problems.push(`${name}: that doesn’t look like an email address`);
       else if (d.type === 'color' && v && !HEX.test(v.trim())) problems.push(`${name}: use a colour code like #e31e24`);
@@ -596,6 +707,10 @@ $('saveBtn').addEventListener('click', async () => {
   if (problems.length) return showMsg('appMsg', 'Please fix: ' + problems.join(' • '));
   busy('Saving…');
   try {
+    if (s.file === 'photography') {
+      const ph = state.data.photography, used = new Set([...(ph.photography?.photos || []), ...(ph.photography?.products || [])]);
+      for (const k of Object.keys(ph.focus || {})) if (!used.has(k)) delete ph.focus[k];
+    }
     const json = JSON.stringify(state.data[s.file], null, 2) + '\n';
     const res = await putFile(`content/${s.file}.json`, bytesToB64(enc.encode(json)), `Update ${s.title}`, state.sha[s.file]);
     state.sha[s.file] = res.content.sha;

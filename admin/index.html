@@ -70,10 +70,12 @@
       <h1 id="sectionTitle"></h1>
       <div>
         <span id="saveState" class="muted"></span>
+        <button id="historyBtn" type="button" title="See and restore earlier saved versions of this section">History</button>
         <button id="saveBtn" class="primary" type="button" disabled>Save changes</button>
       </div>
     </div>
     <p id="appMsg" class="msg" role="alert"></p>
+    <section id="history" class="card history" hidden aria-label="Version history"></section>
     <form id="editor" autocomplete="off"></form>
   </main>
 </div>
