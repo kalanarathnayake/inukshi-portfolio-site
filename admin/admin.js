@@ -43,6 +43,8 @@ const SECTIONS = [
       { key: 'instagram', type: 'handle', label: 'Instagram username', hint: 'Without the @' },
       { key: 'tiktok', type: 'handle', label: 'TikTok username', hint: 'Without the @' },
       { key: 'whatsapp', type: 'string', label: 'WhatsApp number', hint: 'With country code, e.g. 94771234567. Shows a floating WhatsApp button. Leave empty to hide it.' },
+      { key: 'replyTime', type: 'string', label: 'Reply time on the postcard', hint: 'e.g. 1–2 days' },
+      { key: 'stamps', type: 'images', label: 'Postcard stamp photos', hint: 'Up to 3 small photos visitors can pick as their stamp. Leave empty to use your main photos.', addLabel: 'Add stamp' },
       { key: 'formKey', type: 'string', label: 'Contact form key (Web3Forms)', hint: 'Get a free key at web3forms.com using the email that should receive enquiries, then paste it here. Leave empty to hide the form.' },
       { key: 'googleProfile', type: 'url', label: 'Google Business Profile link', hint: 'Your profile’s share link (https://g.page/… or https://maps.app.goo.gl/…). Shows a “Google reviews” button.' },
       { key: 'mediaKit', type: 'pdf', label: 'Media kit (PDF)', hint: 'Shows a “Download media kit” button in the Contact section. Leave empty to hide it. Max 10 MB.' },
