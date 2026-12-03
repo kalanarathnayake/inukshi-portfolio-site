@@ -33,7 +33,7 @@
 <style>
 :root{--ink:#2e2823;--cream:#f8f3ec;--strong:#6f5e4f;--a:#dccbb7;--b:#c8ad90;--c:#ebe1d3;--d:#d3c9bc;--e:#f1e6d6;--sh:#b9a68f;--brand:#e31e24}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:'Geist','Inter',-apple-system,sans-serif;font-size:16px;line-height:1.5;letter-spacing:-0.005em}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -1178,8 +1178,8 @@ function render(d) {
 
   // ---------- work ----------
   // tidy categories so "Fashion " and "Fashion" count as one filter
-  const work = (d.work || []).map(w => ({ ...w, category: String(w.category || '').trim().replace(/\s+/g, ' ') }));
-  const cats = ['All', ...new Set(work.map(w => w.category).filter(Boolean))];
+  const work = (d.work || []).map(w => ({ ...w, category: String(w.category || '').trim().replace(/\s+/g, ' ') || 'Other' }));   // uncategorised work still counts, under "Other"
+  const cats = ['All', ...new Set(work.map(w => w.category))];
 
   // ---------- photos ----------
   const shapes = [[5,8],[4,5],[3,5],[7,3],[4,6],[4,6],[4,6],[8,4],[4,4]];
@@ -1480,7 +1480,7 @@ lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.ch
 // Smooth mouse-wheel scrolling (desktop mice only: touch and trackpads are already smooth)
 (() => {
   if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches || location.search.includes('preview=1')) return;
-  let target = 0, cur = 0, raf = 0;
+  let target = 0, cur = 0, raf = 0, lastSmooth = -1e3;
   const maxY = () => document.documentElement.scrollHeight - innerHeight;
   const tick = () => {
     cur += (target - cur) * 0.14;
@@ -1490,8 +1490,10 @@ lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.ch
   };
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const mouse = e.deltaMode === 1 || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0);   // notched wheel, not a trackpad
-    if (!mouse || document.body.style.overflow === 'hidden') return;                  // image viewer open
+    const now = performance.now(), notched = e.deltaMode === 1 || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0 && Number.isInteger(e.deltaY));
+    if (!notched) lastSmooth = now;                                                    // trackpad / free-spinning wheel event seen
+    const mouse = raf ? now - lastSmooth > 400 : notched && now - lastSmooth > 400;   // never flip mid-glide: that is what made fast scrolling jump
+    if (!mouse || document.body.style.overflow === 'hidden') { if (raf) { cancelAnimationFrame(raf); raf = 0; } return; }   // trackpad, or image viewer open
     for (let n = e.target; n && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return;
     e.preventDefault();
     if (!raf) { cur = target = scrollY; }

@@ -1010,12 +1010,19 @@ async function addUpload(file, f) {
 /* upload size limit for a file field: an editable setting in the content (f.maxMBPath), else the schema default */
 function maxMBOf(f) { const v = f.maxMBPath ? parseFloat(get(st.data, f.maxMBPath)) : NaN; return v > 0 ? v : (f.maxMB || 10); }
 async function addFileUpload(file, f) {
-  if (f.accept && !file.type.match(f.accept.replace('*', '.*'))) throw new Error('Please choose a ' + (f.accept.includes('pdf') ? 'PDF' : f.accept.includes('video') ? 'MP4 video' : 'file of the right type'));
+  /* phones (WhatsApp, Telegram…) often hand over videos with an empty or odd MIME type, so also trust the file extension */
+  const nameExt = (file.name.match(/\.(\w+)$/) || [, ''])[1].toLowerCase();
+  const isVideo = f.accept && f.accept.includes('video'), isPdf = f.accept && f.accept.includes('pdf');
+  let mime = file.type;
+  if (isVideo && (!mime || mime === 'application/octet-stream' || /^video\/(mp4|x-m4v|quicktime)$/.test(mime) || ['mp4', 'm4v', 'mov'].includes(nameExt))) {
+    if (!/^video\//.test(mime) || mime === 'video/quicktime' || mime === 'video/x-m4v') mime = 'video/mp4';
+  } else if (isPdf && (!mime || mime === 'application/octet-stream') && nameExt === 'pdf') mime = 'application/pdf';
+  else if (f.accept && !mime.match(f.accept.replace('*', '.*'))) throw new Error('Please choose a ' + (isPdf ? 'PDF' : isVideo ? 'MP4 video' : 'file of the right type'));
   const maxMB = maxMBOf(f);
   if (file.size > maxMB * 1e6) throw new Error('Keep files under ' + maxMB + ' MB');
-  const ext = (file.name.match(/\.(\w+)$/) || [, 'bin'])[1].toLowerCase();
+  const ext = isVideo ? 'mp4' : (file.name.match(/\.(\w+)$/) || [, 'bin'])[1].toLowerCase();
   const path = `${C.uploadDir}/${slug(file.name)}-${Date.now().toString(36)}.${ext}`;
-  const rec = { blob: file, mime: file.type, name: file.name, size: file.size };
+  const rec = { blob: file, mime, name: file.name, size: file.size };
   st.pending.set(path, { ...rec, url: URL.createObjectURL(file) });
   idb.put(path, rec);
   return path;
