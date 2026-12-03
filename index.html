@@ -1480,7 +1480,7 @@ lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.ch
 // Smooth mouse-wheel scrolling (desktop mice only: touch and trackpads are already smooth)
 (() => {
   if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches || location.search.includes('preview=1')) return;
-  let target = 0, cur = 0, raf = 0, lastSmooth = -1e3;
+  let target = 0, cur = 0, raf = 0, lastSmooth = -1e3, lastT = 0, streak = 0;
   const maxY = () => document.documentElement.scrollHeight - innerHeight;
   const tick = () => {
     cur += (target - cur) * 0.14;
@@ -1490,9 +1490,12 @@ lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.ch
   };
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const now = performance.now(), notched = e.deltaMode === 1 || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0 && Number.isInteger(e.deltaY));
-    if (!notched) lastSmooth = now;                                                    // trackpad / free-spinning wheel event seen
-    const mouse = raf ? now - lastSmooth > 400 : notched && now - lastSmooth > 400;   // never flip mid-glide: that is what made fast scrolling jump
+    const now = performance.now(), gap = now - lastT; lastT = now;
+    const notched = e.deltaMode === 1 || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0);        // classic notched wheel (Windows/Linux)
+    // trackpads / Magic Mouse stream many tiny events a few ms apart; a Mac mouse wheel sends spaced-out bursts
+    streak = !notched && gap < 25 && Math.abs(e.deltaY) < 40 ? streak + 1 : (notched || gap > 80 ? 0 : streak);
+    if (streak >= 4) lastSmooth = now;
+    const mouse = raf ? now - lastSmooth > 400 : now - lastSmooth > 400;                       // never flip mid-glide: that is what made fast scrolling jump
     if (!mouse || document.body.style.overflow === 'hidden') { if (raf) { cancelAnimationFrame(raf); raf = 0; } return; }   // trackpad, or image viewer open
     for (let n = e.target; n && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return;
     e.preventDefault();
