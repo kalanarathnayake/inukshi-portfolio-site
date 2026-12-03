@@ -1,7 +1,7 @@
 /* Offline shell for the admin. Serves the editor's own files from cache when
    offline and refreshes them in the background. Never touches GitHub API
    calls or the public site. Bump VERSION when you change admin files. */
-const VERSION = 'inukshi-admin-v13';
+const VERSION = 'inukshi-admin-v14';
 const SHELL = [
   './', 'index.html', 'admin.css', 'admin.js', 'schema.js',
   'fonts/cormorant-garamond-latin-600-normal.woff2', 'fonts/cormorant-garamond-latin-700-normal.woff2',

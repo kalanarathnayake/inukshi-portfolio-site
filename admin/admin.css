@@ -162,6 +162,7 @@ svg.i.s14 { width: 14px; height: 14px; } svg.i.s16 { width: 16px; height: 16px; 
 .mainwrap { margin-left: var(--side); min-height: 100vh; }
 .main { padding: 32px 36px 140px; max-width: 1200px; display: flex; flex-direction: column; gap: 22px; }
 .has-preview .main { margin-right: var(--prev); max-width: none; }
+.main:has(.dash) { max-width: none; }   /* dashboard uses the full width instead of leaving a gap on the right */
 .topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
 .topbar h1 { font-size: 44px; }
 .topbar h1 em { font-style: italic; }
