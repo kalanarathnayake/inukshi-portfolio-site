@@ -1297,7 +1297,8 @@ function listEl(f, path, id) {
     !full && !f.cards ? h('button', { type: 'button', class: 'addlink', onclick: add }, ic('plus', 's14'), 'Add ' + singular(f.label)) : h('span', { class: 'count', text: f.max ? `${arr.length} / ${f.max}` : '' }));
 
   if (f.cards) {
-    const grid = h('div', { class: 'cards' + (f.logo ? ' logos' : '') + (f.fields.some(x => x.aspect && x.aspect[0] === '1/1') && !f.logo ? ' square' : ''), role: 'list', 'aria-label': f.label });
+    const cover = f.fields.find(x => x.path === f.itemImage);   // the card shape follows the cover image, not other images (e.g. a logo)
+    const grid = h('div', { class: 'cards' + (f.logo ? ' logos' : '') + (cover && cover.aspect && cover.aspect[0] === '1/1' && !f.logo ? ' square' : ''), role: 'list', 'aria-label': f.label });
     arr.forEach((it, i) => {
       const img = f.itemImage && it[f.itemImage];
       const missingLink = f.fields.some(x => x.path === 'link') && !it.link;

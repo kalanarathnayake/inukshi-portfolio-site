@@ -173,7 +173,15 @@ const SECTIONS = [
   { file: 'reviews', title: 'Reviews', fields: [
     { key: 'reviews', type: 'group', label: 'Client reviews', fields: [
       { key: 'show', type: 'bool', label: 'Show this section on the site' },
-      { key: 'screenshots', type: 'images', label: 'Review screenshots', addLabel: 'Add screenshot' }
+      { key: 'items', type: 'objects', label: 'Messages from brands', itemLabel: 'Message', addLabel: 'Add message', hint: 'A screenshot plus the words typed out. Upload the original screenshot from your phone.', fields: [
+        { key: 'brand', type: 'string', label: 'Brand name', max: 40 },
+        { key: 'handle', type: 'string', label: 'Instagram handle', max: 40, hint: 'e.g. @thebritishstore' },
+        { key: 'tag', type: 'string', label: 'What you made', max: 40, hint: 'e.g. Gifted collab · Reel' },
+        { key: 'quote', type: 'text', label: 'What they said', max: 220, hint: 'Type the nicest part of the message — it is shown big next to the screenshot.' },
+        { key: 'screenshot', type: 'image', label: 'Chat screenshot' },
+        { key: 'logo', type: 'image', label: 'Brand logo (optional)' }
+      ]},
+      { key: 'screenshots', type: 'images', label: 'Screenshots only (old style)', hint: 'Used only when there are no messages above.', addLabel: 'Add screenshot' }
     ]}
   ]}
 ];

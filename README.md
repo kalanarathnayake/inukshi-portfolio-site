@@ -32,7 +32,7 @@ You can also edit `the files in content/` directly on github.com (open it → pe
 - `work[].link` — paste the Instagram/TikTok URL of each reel; `thumbnail` is its cover image. Tiles become clickable once a link is added.
 - `campaign.reels` — same, for the Fashion Bug reels/story.
 - `photography.photos` / `products` — replace the empty slots with images. Remove slots you don't need.
-- `reviews.screenshots` and set `reviews.show` to `true` to turn on **Client love**.
+- `reviews.items` — one per message from a brand (`brand`, `handle`, `tag`, `quote`, `screenshot`, optional `logo`) — and set `reviews.show` to `true` to turn on **Client love**. The old `reviews.screenshots` list still works (screenshots only, no quotes).
 
 Empty image slots show a neutral placeholder tile.
 

@@ -40,7 +40,7 @@ A small, private content editor for the portfolio site **inukshi.online** (a fre
 **Brands:** list — brand name + logo.
 **Instagram (phone mock in About):** username, profile name, posts/followers/following, bio, mentions, location, link in bio, profile picture, "… more" toggle, Threads username, "own profile" toggle, views in last 30 days, story highlights (label + cover), recent posts (images).
 **What's new:** show on/off, intro (≤160), updates list — date (calendar), title (required, ≤80), description (≤300), optional photo, optional link. Site sorts newest first.
-**Reviews:** show on/off, review screenshots (image list).
+**Reviews:** show on/off, messages from brands (brand, Instagram handle, what was made, quote, chat screenshot, optional logo), plus the old screenshots-only list as a fallback.
 
 ## Field types the UI must support
 - Text input, long text (textarea), email, URL (must be https), handle (username without @), colour (hex), month picker, date picker (with Clear), dropdown, checkbox/switch.

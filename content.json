@@ -350,11 +350,39 @@
   ],
   "reviews": {
     "show": true,
-    "screenshots": [
-      "images/uploads/1796134833489-2n3l3g-img-9875.jpg",
-      "images/uploads/1796135617965-r63lwq-img-9876.jpg",
-      "images/uploads/img-9898-mx4zltuany0.jpg",
-      "images/uploads/img-9927-mx68v3gynix.jpg"
+    "items": [
+      {
+        "brand": "The British Store",
+        "handle": "@thebritishstore",
+        "tag": "Gifted collab · Reel",
+        "quote": "Thank you so much for sharing this lovely video and collaborating with us! We truly appreciate your time, effort, and support.",
+        "screenshot": "images/uploads/1796134833489-2n3l3g-img-9875.jpg",
+        "logo": ""
+      },
+      {
+        "brand": "Jewels Ceylon",
+        "handle": "@jewelsceylon",
+        "tag": "Story feature",
+        "quote": "Love it 💛",
+        "screenshot": "images/uploads/1796135617965-r63lwq-img-9876.jpg",
+        "logo": ""
+      },
+      {
+        "brand": "Krishel",
+        "handle": "@krishel.lk",
+        "tag": "Collab reel",
+        "quote": "Wowww love 💕 You look so pretty!",
+        "screenshot": "images/uploads/img-9898-mx4zltuany0.jpg",
+        "logo": ""
+      },
+      {
+        "brand": "Yatraa",
+        "handle": "@yatraa.ldn",
+        "tag": "Product video · Giveaway",
+        "quote": "We absolutely loved the video you created for Yatraa. You captured one of our best-selling pieces so beautifully and made the video feel so lovely and natural.",
+        "screenshot": "images/uploads/img-9927-mx68v3gynix.jpg",
+        "logo": ""
+      }
     ]
   },
   "instagram": {

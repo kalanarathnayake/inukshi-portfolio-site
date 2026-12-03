@@ -365,13 +365,8 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 .logos div{aspect-ratio:3/2;background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
 .logos img{max-width:100%;max-height:100%;object-fit:contain}
 
-/* reviews */
+/* reviews (the deck itself is in client-love.css) */
 #love{background:var(--e)}
-.revs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:32px}
-.revs .tile{flex:0 1 260px;background:var(--cream);box-shadow:6px 6px 0 var(--sh)}
-.revs .tile:nth-child(odd){transform:rotate(-2deg)}.revs .tile:nth-child(even){transform:rotate(2deg)}
-.revs .tile{height:auto;align-self:flex-start}
-.revs img{height:auto!important;object-fit:contain}
 
 /* contact */
 /* postcard look: always a mocha table with a cream card, in light and dark mode */
@@ -540,6 +535,7 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;flex-wrap:wrap;width:auto}.tile,.btn{transition:none}.tile:hover,.btn:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="client-love.css">
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
@@ -567,6 +563,7 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 
 <script src="site-hooks.js"></script>
 <script src="footer.js"></script>
+<script src="client-love.js"></script>
 <script>
 const PALETTES = {
   latte:    { ink:'#2e2823', cream:'#f8f3ec', strong:'#6f5e4f', a:'#dccbb7', b:'#c8ad90', c:'#ebe1d3', d:'#d3c9bc', e:'#f1e6d6', sh:'#b9a68f' },
@@ -605,6 +602,8 @@ const focusStyle = src => FOCUS_RE.test(FOCUS[src] || '') ? ` style="object-posi
 const SM_RE = /^images\/uploads\/[^/]+\.jpg$/;
 const smallOf = src => SM_RE.test(src || '') ? src.replace(/\.jpg$/, '-sm.jpg') : '';
 const PREVIEW_IMG = {};   // admin preview: freshly uploaded images as blob: URLs
+// Client love deck (client-love.js): same image rules as imgTag()
+const CL_OPTS = { src: u => PREVIEW_IMG[u] || safeUrl(u), small: u => PREVIEW_IMG[u] ? '' : smallOf(u) };
 function imgTag(src, alt, sizes = '(max-width:860px) 50vw, 33vw', lazy = true) {
   const url = PREVIEW_IMG[src] || safeUrl(src);
   if (!url) return '';
@@ -1220,7 +1219,7 @@ function render(d) {
   const on = k => d.sections?.[k] !== false;   // admin “Sections on the site” switches
   const camp = d.campaign || {};
   const showCamp = on('campaign') && camp.show !== false && camp.brand;
-  const reviews = (d.reviews?.screenshots || []).filter(Boolean);
+  const reviews = renderClientLove.items(d, CL_OPTS);   // reviews.items, or the old reviews.screenshots
   const showReviews = on('reviews') && d.reviews?.show && reviews.length;
   const showPhotos = on('photos') && d.photography?.show !== false;
   const news = d.news || {};
@@ -1377,8 +1376,8 @@ ${on('clients') ? `<section id="clients" class="sec">
 ${showReviews ? `
 <section id="love" class="sec bb">
  <div class="wrap" style="display:flex;flex-direction:column;gap:56px">
-  <div style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center"><span class="mono chip" style="align-self:center">07 — Testimonials</span><h2 class="serif h2">Client <span class="hl" style="background:var(--a)">love</span></h2></div>
-  <div class="revs">${reviews.map((src, i) => `<div class="tile"><img src="${esc(safeUrl(src))}" alt="Client review ${i + 1}" loading="lazy"></div>`).join('')}</div>
+  <div style="display:flex;flex-direction:column;gap:20px"><span class="mono chip">07 — Testimonials</span><h2 class="serif h2">Client <span class="hl" style="background:var(--a)">love</span></h2></div>
+  <div id="clientLove" class="cl"></div>
  </div>
 </section>` : ''}
 
@@ -1386,6 +1385,7 @@ ${on('contact') ? `<section id="contact" class="sec">${postcardHTML(c, PC)}
 </section>` : ''}`;
 
   initPostcard(PC);
+  renderClientLove(d, CL_OPTS);   // also stops the previous deck when render() runs again (theme switch, admin preview)
   initStripAuto();
   initServices();
   hideDeadLinks();

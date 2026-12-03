@@ -246,10 +246,19 @@ window.ADMIN_SCHEMA = {
     },
     {
       id: 'reviews', label: 'Reviews', icon: 'heart', anchor: 'love', showPath: 'reviews.show',
-      blurb: 'Screenshots of nice messages from brands.',
+      blurb: 'Messages from brands — a screenshot plus the words typed out.',
       groups: [
         { fields: [
-          { path: 'reviews.screenshots', type: 'images', label: 'Review screenshots', aspect: ['9/16'], max: 12 },
+          { path: 'reviews.items', type: 'list', label: 'Messages', max: 12, itemTitle: 'brand', itemSub: 'quote', itemImage: 'screenshot', cards: true,
+            hint: 'Upload the original screenshot from your phone. Drag to change the order.',
+            fields: [
+              { path: 'brand', type: 'text', label: 'Brand name', max: 40, required: true },
+              { path: 'handle', type: 'text', label: 'Instagram handle', max: 40, hint: 'e.g. @thebritishstore' },
+              { path: 'tag', type: 'text', label: 'What you made', max: 40, hint: 'e.g. Gifted collab · Reel' },
+              { path: 'quote', type: 'textarea', label: 'What they said', max: 220, hint: 'Type the nicest part of the message — it is shown big next to the screenshot.' },
+              { path: 'screenshot', type: 'image', label: 'Chat screenshot', aspect: ['9/16'], required: true },
+              { path: 'logo', type: 'image', label: 'Brand logo (optional)', kind: 'logo', aspect: ['1/1'] },
+            ] },
         ]},
       ],
     },
@@ -292,7 +301,7 @@ window.ADMIN_SCHEMA = {
     { label: 'Add covers to all work reels', section: 'work', count: d => (d.work || []).filter(w => !w.thumbnail).length, test: d => (d.work || []).every(w => w.thumbnail) },
     { label: 'Add links to all work reels', section: 'work', count: d => (d.work || []).filter(w => !w.link).length, test: d => (d.work || []).every(w => w.link) },
     { label: 'Fill the photo grid', section: 'photos', test: d => ((d.photography && d.photography.photos) || []).filter(Boolean).length >= 6 },
-    { label: 'Add review screenshots, then switch Reviews on', section: 'reviews', test: d => !!(d.reviews && d.reviews.show && d.reviews.screenshots && d.reviews.screenshots.length) },
+    { label: 'Add messages from brands, then switch Reviews on', section: 'reviews', test: d => !!(d.reviews && d.reviews.show && (d.reviews.items || []).length) },
     { label: 'Update your social numbers (older than 30 days)', section: 'profile', test: d => {
         const t = d.stats && Date.parse(d.stats.updated || '');
         return !!t && (Date.now() - t) < 30 * 864e5;
