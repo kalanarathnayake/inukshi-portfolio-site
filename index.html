@@ -1251,7 +1251,7 @@ function render(d) {
   const heroTint = { light: .35, medium: .55, strong: .75 }[p.heroVideoOverlay] ?? .55;
   document.getElementById('app').innerHTML = `
 <section id="top" class="sec">
- ${heroVideo ? `<div class="hero-bg" style="--tint:${heroTint}${vpos(p.heroVideoFocus) ? ';--vpos:' + vpos(p.heroVideoFocus) : ''}${vpos(p.heroVideoFocusMobile) ? ';--vposm:' + vpos(p.heroVideoFocusMobile) : ''}" aria-hidden="true"><video src="${esc(heroVideo)}" muted loop playsinline autoplay preload="metadata"></video></div>` : ''}
+ ${heroVideo ? `<div class="hero-bg" style="--tint:${heroTint}${vpos(p.heroVideoFocus) ? ';--vpos:' + vpos(p.heroVideoFocus) : ''}${vpos(p.heroVideoFocusMobile) ? ';--vposm:' + vpos(p.heroVideoFocusMobile) : ''}" aria-hidden="true"><video src="${esc(heroVideo)}" muted loop playsinline autoplay preload="auto"></video></div>` : ''}
  <div class="wrap hero">
   <div class="hero-text">
    <span class="mono chip light" style="border-color:var(--ink)">${esc(p.heroLabel)}</span>
