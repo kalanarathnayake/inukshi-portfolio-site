@@ -184,13 +184,16 @@ window.ADMIN_SCHEMA = {
     },
     {
       id: 'brands', label: 'Brands', icon: 'tag', anchor: 'clients', showPath: 'sections.clients',
-      blurb: 'Logos of brands you have created for.',
+      blurb: 'Brands you have created for — shown as Instagram story highlights.',
       groups: [
         { fields: [
-          { path: 'brands', type: 'list', label: 'Brands', max: 40, itemTitle: 'name', itemImage: 'logo', cards: true, logo: true,
+          { path: 'brands', type: 'list', label: 'Brands', max: 40, itemTitle: 'name', itemSub: 'category', itemImage: 'logo', cards: true, logo: true,
+            hint: 'Drag to change the order — the stories play in this order.',
             fields: [
               { path: 'name', type: 'text', label: 'Brand name', max: 40, required: true },
-              { path: 'logo', type: 'image', label: 'Logo', kind: 'logo', aspect: ['3/2'] },
+              { path: 'logo', type: 'image', label: 'Logo', kind: 'logo', aspect: ['3/2'], hint: 'PNG with a transparent or white background works best. No logo? The initials are shown.' },
+              { path: 'category', type: 'text', label: 'Category', max: 20, hint: 'e.g. Fashion, Beauty, Food (optional)' },
+              { path: 'link', type: 'url', label: 'Link to the collab post (optional)', hint: 'Adds a “See the collab ↗” button on the story.' },
             ] },
         ]},
       ],

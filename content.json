@@ -285,67 +285,99 @@
   "brands": [
     {
       "name": "Fashion Bug",
-      "logo": "images/logos/fashion-bug.png"
+      "logo": "images/logos/fashion-bug.png",
+      "category": "Fashion",
+      "link": ""
     },
     {
       "name": "Zoul Clothing",
-      "logo": "images/logos/zoul-clothing.jpg"
+      "logo": "images/logos/zoul-clothing.jpg",
+      "category": "Fashion",
+      "link": "https://www.instagram.com/reel/DbvbpKvNF13/?jplx=MWdlMHkyZDE0ODY2cg=="
     },
     {
       "name": "The British Store",
-      "logo": "images/logos/the-british-store.png"
+      "logo": "images/logos/the-british-store.png",
+      "category": "Lifestyle",
+      "link": "https://www.instagram.com/reel/De6otOUNyKV/?lqvp=YWNieGp5ZWo4OTUx"
     },
     {
       "name": "Airmate",
-      "logo": "images/logos/airmate.png"
+      "logo": "images/logos/airmate.png",
+      "category": "Home",
+      "link": "https://www.instagram.com/reel/Dc6bveLNgv1/?cnvx=MWRyYXo3dWcwaTdqMA=="
     },
     {
       "name": "Tea Avenue",
-      "logo": "images/logos/tea-avenue.jpg"
+      "logo": "images/logos/tea-avenue.jpg",
+      "category": "Food",
+      "link": "https://www.instagram.com/reel/DbX2ZvjNSnQ/?avpt=MWQxc3ZmOWJ1MXhmdw=="
     },
     {
       "name": "Orionxo",
-      "logo": "images/logos/orionxo.png"
+      "logo": "images/logos/orionxo.png",
+      "category": "",
+      "link": ""
     },
     {
       "name": "Great Wall Restaurant",
-      "logo": "images/logos/great-wall-restaurant.png"
+      "logo": "images/logos/great-wall-restaurant.png",
+      "category": "Food",
+      "link": "https://www.instagram.com/reel/DWWvf2zDfsh/?bqrl=NDZsbXg5enZ2cDJ0"
     },
     {
       "name": "Fox Resorts",
-      "logo": "images/logos/fox-resorts.png"
+      "logo": "images/logos/fox-resorts.png",
+      "category": "Travel",
+      "link": "https://www.instagram.com/reel/DUU9E_ujXlR/?gwpx=bDh4a2RkNHVidWh3"
     },
     {
       "name": "Jovees",
-      "logo": "images/logos/jovees.png"
+      "logo": "images/logos/jovees.png",
+      "category": "Beauty",
+      "link": "https://www.instagram.com/reel/DfehF9QNs2E/?dmpr=Y2NreThjcTJucGpu"
     },
     {
       "name": "Blush and Buff",
-      "logo": "images/uploads/blush-and-buff-mx5iubb8a88.png"
+      "logo": "images/uploads/blush-and-buff-mx5iubb8a88.png",
+      "category": "Beauty",
+      "link": "https://www.instagram.com/reel/DbqQ0ceNNJQ/?evlk=MWlxdDA4b2ZydjdwNQ=="
     },
     {
       "name": "Spring and Summer",
-      "logo": "images/uploads/monogram-logo-mx5iukymyar.png"
+      "logo": "images/uploads/monogram-logo-mx5iukymyar.png",
+      "category": "Fashion",
+      "link": "https://www.instagram.com/reel/DWURtPEDR-D/?fqnt=bXAwYTh1eTEzbW96"
     },
     {
       "name": "Jewel Ceylon",
-      "logo": "images/uploads/jewels-ceylon-mx5iutu6hi8.png"
+      "logo": "images/uploads/jewels-ceylon-mx5iutu6hi8.png",
+      "category": "Jewellery",
+      "link": "https://www.instagram.com/reel/DaW7mo-IReS/?gwpx=bWM0N3B4bjVwNTI2"
     },
     {
       "name": "Yatraa",
-      "logo": "images/uploads/img-9902-mx5iv0met6q.png"
+      "logo": "images/uploads/img-9902-mx5iv0met6q.png",
+      "category": "Fashion",
+      "link": "https://www.instagram.com/reel/DYumis_NWPx/?hvrq=d3FrOXRvMHF6ZDJ1"
     },
     {
       "name": "Manicured Nail Studio",
-      "logo": "images/uploads/img-9882-mx5ivvfkwc9.png"
+      "logo": "images/uploads/img-9882-mx5ivvfkwc9.png",
+      "category": "Beauty",
+      "link": "https://www.instagram.com/reel/DVbkduSje8X/?hvrq=czg2emtoOWJ0NXln"
     },
     {
       "name": "Curated by D",
-      "logo": "images/uploads/img-9907-mx5ji790drj.png"
+      "logo": "images/uploads/img-9907-mx5ji790drj.png",
+      "category": "",
+      "link": "https://www.instagram.com/reel/DXPcspRjXPS/?lqvp=MWRsaWI3ZDdsOHI0ag=="
     },
     {
       "name": "The Paw Street",
-      "logo": "images/uploads/img-9909-mx5jjebjmmy.png"
+      "logo": "images/uploads/img-9909-mx5jjebjmmy.png",
+      "category": "Pets",
+      "link": "https://www.instagram.com/reel/DUi641EDVR5/?cnvx=MWc5ejd5cnZ4Y3ZjMQ=="
     }
   ],
   "reviews": {

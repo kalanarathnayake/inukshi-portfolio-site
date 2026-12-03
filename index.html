@@ -356,14 +356,8 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 
 /* brands */
 #clients{background:var(--ink);color:var(--cream)}
-.names{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 0}
-.names li{font-size:clamp(28px,3.6vw,52px);font-weight:600;line-height:1.15;letter-spacing:-.015em}
-.names li:nth-child(even){font-style:italic}
-.names li:not(:last-child)::after{content:"•";font-style:normal;color:var(--cream);padding:0 .4em}
 .logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);flex:none}
-.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
-.logos div{aspect-ratio:3/2;background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
-.logos img{max-width:100%;max-height:100%;object-fit:contain}
+/* the brand highlights + story phone are in brand-stories.css */
 
 /* reviews (the deck itself is in client-love.css) */
 #love{background:var(--e)}
@@ -529,13 +523,13 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
   .collage>*{grid-column:span 1!important;grid-row:span 2!important}
   .collage>*:nth-child(3n+1){grid-column:span 2!important}
   .strip .tile{flex-basis:160px}
-  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .card{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;flex-wrap:wrap;width:auto}.tile,.btn{transition:none}.tile:hover,.btn:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="client-love.css">
+<link rel="stylesheet" href="brand-stories.css">
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
@@ -564,6 +558,7 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2p
 <script src="site-hooks.js"></script>
 <script src="footer.js"></script>
 <script src="client-love.js"></script>
+<script src="brand-stories.js"></script>
 <script>
 const PALETTES = {
   latte:    { ink:'#2e2823', cream:'#f8f3ec', strong:'#6f5e4f', a:'#dccbb7', b:'#c8ad90', c:'#ebe1d3', d:'#d3c9bc', e:'#f1e6d6', sh:'#b9a68f' },
@@ -1368,8 +1363,7 @@ ${showPhotos ? `
 ${on('clients') ? `<section id="clients" class="sec">
  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
   <div style="display:flex;flex-direction:column;gap:20px"><span class="mono chip">06 — Partnered with</span><h2 class="serif h2">Brands I’ve <em style="color:var(--a)">created for.</em></h2></div>
-  <ul class="names serif">${(d.brands || []).map((b, i) => `<li style="color:${[P.a, P.c, P.e, P.d, P.b][i % 5]}">${esc(b.name)}</li>`).join('')}</ul>
-  <div class="logos">${(d.brands || []).filter(b => safeUrl(b.logo)).map(b => `<div><img src="${esc(safeUrl(b.logo))}" alt="${esc(b.name)} logo"></div>`).join('')}</div>
+  <div id="brandStories" class="bs"></div>
  </div>
 </section>` : ''}
 
@@ -1385,7 +1379,8 @@ ${on('contact') ? `<section id="contact" class="sec">${postcardHTML(c, PC)}
 </section>` : ''}`;
 
   initPostcard(PC);
-  renderClientLove(d, CL_OPTS);   // also stops the previous deck when render() runs again (theme switch, admin preview)
+  renderClientLove(d, CL_OPTS);
+  renderBrandStories(d, CL_OPTS);   // same image rules; also stops the previous player   // also stops the previous deck when render() runs again (theme switch, admin preview)
   initStripAuto();
   initServices();
   hideDeadLinks();

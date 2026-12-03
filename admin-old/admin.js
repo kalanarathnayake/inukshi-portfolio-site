@@ -131,7 +131,9 @@ const SECTIONS = [
   { file: 'brands', title: 'Brands', fields: [
     { key: 'brands', type: 'objects', label: "Brands I've worked with", itemLabel: 'Brand', addLabel: 'Add brand', fields: [
       { key: 'name', type: 'string', label: 'Brand name' },
-      { key: 'logo', type: 'image', label: 'Logo' }
+      { key: 'logo', type: 'image', label: 'Logo' },
+      { key: 'category', type: 'string', label: 'Category', max: 20, hint: 'e.g. Fashion, Beauty, Food (optional)' },
+      { key: 'link', type: 'url', label: 'Link to the collab post (optional)', hint: 'Adds a “See the collab ↗” button on the story.' }
     ]}
   ]},
   { file: 'instagram', title: 'Instagram', fields: [

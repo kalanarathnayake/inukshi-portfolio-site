@@ -37,7 +37,7 @@ A small, private content editor for the portfolio site **inukshi.online** (a fre
 **Case studies:** list — brand, category, cover image, the brief, what I made, results (list of strings), optional link.
 **Featured campaign:** show on/off, brand name, rest of heading, description, tags (list), reels (name, link, cover, preview clip), brand-name colour (hex).
 **Photos:** show on/off, intro, photo list and product photo list (both support **choosing a focal point** by clicking the thumbnail), product brand name.
-**Brands:** list — brand name + logo.
+**Brands:** list — brand name, logo, category and collab link (shown as Instagram story highlights).
 **Instagram (phone mock in About):** username, profile name, posts/followers/following, bio, mentions, location, link in bio, profile picture, "… more" toggle, Threads username, "own profile" toggle, views in last 30 days, story highlights (label + cover), recent posts (images).
 **What's new:** show on/off, intro (≤160), updates list — date (calendar), title (required, ≤80), description (≤300), optional photo, optional link. Site sorts newest first.
 **Reviews:** show on/off, messages from brands (brand, Instagram handle, what was made, quote, chat screenshot, optional logo), plus the old screenshots-only list as a fallback.
