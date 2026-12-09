@@ -95,8 +95,8 @@
     {
       "client": "Fashion Bug",
       "category": "Fashion",
-      "link": "",
-      "thumbnail": "images/uploads/1796112062476-etabrq-coming-soon-vector-17.jpg"
+      "link": "https://www.instagram.com/reel/DguuICWNvZi/?hvrq=MXF5N3RhbDN3cmlmNg==",
+      "thumbnail": "images/uploads/img-0252-mxg6yrvblhz.jpg"
     },
     {
       "client": "Great Wall Restaurant",
@@ -264,8 +264,8 @@
       "images/uploads/1796118881093-xrmwkq-img-5065.jpg",
       "images/uploads/1796118899780-ymxvsg-img-8295.jpg",
       "images/uploads/1796118952730-c0v52w-img-5785.jpg",
-      "images/uploads/1796137176830-ecvefq-img-2597.jpg",
-      "images/uploads/1796137157969-vkhica-img-5744.jpg"
+      "images/uploads/1796137157969-vkhica-img-5744.jpg",
+      "images/uploads/img-4457-mxg6zdxubd4.jpg"
     ],
     "featuredClient": "",
     "products": []
@@ -420,9 +420,9 @@
   "instagram": {
     "handle": "inukshiiiii",
     "name": "INUKSHI",
-    "posts": "356",
-    "followers": "3,718",
-    "following": "1,782",
+    "posts": "359",
+    "followers": "3,727",
+    "following": "1,810",
     "bio": "~Romanticizing my life while thriving in the 9-5 hustle ♡",
     "mentions": [
       "@digitaljunkdrawerofinukshi",
@@ -463,7 +463,7 @@
       "images/instagram/post-3.jpg"
     ],
     "threads": "inukshiiiii",
-    "views30d": "80.9K",
+    "views30d": "89.9K",
     "ownerView": true,
     "showMore": true
   },
